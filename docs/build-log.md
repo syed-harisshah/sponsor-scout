@@ -415,3 +415,5 @@ Reviewed every section by asking "does this help a brand decide?". Four changes:
 - **A preview that was never rebuilt:** a check in a chained command "failed" (it matched 0 lines), which silently skipped the rebuild, so I was looking at a stale page. Lesson: verify the output file, not just the success message.
 
 **Still to do:** deploy to Vercel (needs a GitHub repo and a Vercel account), then the locked live-run button.
+
+**Deployed (1 Dec 2026):** pushed to GitHub (`syed-harisshah/sponsor-scout`) after a secret scan of all 86 files (no API keys, no email addresses, raw data excluded by `.gitignore`), and deployed on Vercel from the `dashboard/` folder (preset "Other", no build step). The live site was checked: all 7 tabs, 8 charts, 52 creators and 34 competitor sponsorships render, with no console errors. **Live: https://sponsor-scout-sepia.vercel.app**

@@ -2,8 +2,10 @@
 
 **Tells a brand which YouTube creators to sponsor next, by showing who its competitors are paying, how those videos performed, and which good-fit creators are still available.**
 
+### 🌐 [Live dashboard → sponsor-scout-sepia.vercel.app](https://sponsor-scout-sepia.vercel.app) · 📧 [Sample digest](https://sponsor-scout-sepia.vercel.app/#digest)
+
 > Portfolio project · Python, SQL, YouTube Data API, Claude API · one-time demo run on public data (Jun–Nov 2026)
-> Status: analysis, email and dashboard ✅ · Vercel deployment and live-run button 🚧
+> Status: analysis, email and live dashboard ✅ · locked live-run button 🚧
 
 ---
 
