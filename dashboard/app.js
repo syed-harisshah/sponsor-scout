@@ -181,7 +181,7 @@ function competitors() {
     text: n.sp + n.af ? `${n.sp + n.af} creator${n.sp + n.af === 1 ? "" : "s"}` : "none found on YouTube",
     segs: [{ v: n.sp, c: C.s1, tip: `${s.competitor}: ${n.sp} paid sponsorships` }, { v: n.af, c: C.s3, tip: `${s.competitor}: ${n.af} affiliate / partner links` }] }; }),
     { legendItems: [[C.s1, "Paid sponsorship"], [C.s3, "Affiliate / partner link"]], labelWidth: 100 });
-  $("#comp-summary").innerHTML = sum.map(s => s.creators ? `<div class="comp"><b class="name">${esc(s.competitor)}</b>: ${s.creators} creator${s.creators > 1 ? "s" : ""} (${esc(s.size_range)}), mostly ${esc(s.niches.toLowerCase())}, ${esc(s.deal)}.<br>
+  $("#comp-summary").innerHTML = sum.map(s => s.creators ? `<div class="comp"><b class="name">${esc(s.competitor)}</b>: ${s.creators} creator${s.creators > 1 ? "s" : ""} (${esc(s.size_range)}), mostly ${esc(s.niches)}, ${esc(s.deal)}.<br>
       <span class="muted">Typical deal: ${esc(s.offers)} · views vs usual: ${s.views_vs_usual ?? "–"}× · ${esc(s.reaction)}</span><br><span class="muted">e.g. ${esc(s.creator_list)}</span></div>`
     : `<div class="comp"><b class="name">${esc(s.competitor)}</b>: <span class="muted">not sponsoring on YouTube right now.</span></div>`).join("");
   const res = {}; K.activity.filter(a => a.perf_index != null).forEach(a => { const k = a.channel + "|" + a.competitor; (res[k] = res[k] || []).push(a.perf_index); });
@@ -238,3 +238,66 @@ function categories() {
 
 overview(); creators(); competitors(); market(); categories();
 const start = location.hash.slice(1); if (start && $("#" + start)?.classList.contains("panel")) show(start);
+
+/* ---------- live run ---------- */
+const liveStatus = (html, err = false) => { const el = $("#live-status"); el.innerHTML = html; el.classList.toggle("err", err); };
+function renderRun(r) {
+  const sum = r.summary || [], sp = r.sponsorships || [];
+  const card = s => s.creators ? `<div class="comp-card"><b>${esc(s.competitor)}</b><div class="big">${s.creators} creator${s.creators > 1 ? "s" : ""}</div>
+      ${s.paid} paid · ${s.affiliate} affiliate · ${esc(s.size_range)} subscribers<br><span class="muted">Mostly ${esc(s.niches || "")}</span><br>
+      Views vs creator's usual: <b>${s.views_vs_usual != null ? s.views_vs_usual + "×" : "not enough unbiased data"}</b>
+      <span class="muted">(${s.views_sample} newest-first video${s.views_sample === 1 ? "" : "s"})</span><br>
+      <span class="muted">Viewers: ${esc(s.reaction)}</span></div>`
+    : `<div class="comp-card"><b>${esc(s.competitor)}</b><div class="big">0</div><span class="muted">No YouTube sponsorships found in the last 90 days.</span></div>`;
+  $("#live-result").innerHTML = `
+    <div class="card"><h3>Results for ${esc(r.brand)}${r.description ? ` <span class="muted">(${esc(r.description)})</span>` : ""}</h3>
+      <p class="muted">Competitors: ${r.competitors.map(esc).join(", ")} · run ${esc(r.run_id)} · ${r.cost ? `${r.cost.seconds}s, ${r.cost.youtube_units} YouTube units, ${r.cost.claude_calls} small AI checks` : ""}</p>
+      ${r.note ? `<p><b>${esc(r.note)}</b></p>` : ""}
+      <div class="comp-cards">${sum.map(card).join("")}</div>
+      <div class="hchart" id="live-chart"></div></div>
+    ${sp.length ? `<div class="card"><h3>Every sponsorship found (${sp.length})</h3><div class="table-wrap"><table class="data"><thead><tr>
+      <th>Date</th><th>Competitor</th><th>Creator</th><th>Niche</th><th>Deal</th><th class="num">Views vs usual</th><th class="num">Viewer comments</th><th>Video</th></tr></thead><tbody>
+      ${sp.map(s => `<tr><td>${esc(s.published)}</td><td><b>${esc(s.competitor)}</b></td><td>${esc(s.creator)}<span class="sub">${fmtSubs(s.subscribers)}</span></td>
+        <td>${esc(s.niche)}</td><td>${esc((s.deal_type || "").replace("_", " / "))}</td>
+        <td class="num">${s.views_vs_usual != null ? s.views_vs_usual + "×" + (s.unbiased_sample ? "" : " *") : "too new / few"}</td>
+        <td class="num">${s.comments ? `${s.positive}+ / ${s.negative}−` : "–"}</td>
+        <td><a href="https://www.youtube.com/watch?v=${esc(s.video_id)}" target="_blank" rel="noopener">${esc((s.title || "").slice(0, 55))}</a></td></tr>`).join("")}
+      </tbody></table></div>
+      <p class="foot">* Found by "most relevant" search, which favours popular videos, so it's shown but not used for the competitor's typical result. Views vs usual needs the video to be 14+ days old and the creator to have 6+ recent videos.</p></div>` : ""}
+    ${(r.still_free || []).length ? `<div class="card"><h3>Tracked creators none of these competitors have sponsored</h3>
+      <p class="muted">From the 42 tech creators Sponsor Scout tracks, ranked by fit score.</p>
+      <div class="table-wrap"><table class="data"><thead><tr><th>Creator</th><th>Segment</th><th class="num">Subscribers</th><th class="num">Fit</th><th class="num">Videos sponsored</th></tr></thead><tbody>
+      ${r.still_free.map(c => `<tr><td><a href="https://www.youtube.com/${esc(c.handle)}" target="_blank" rel="noopener"><b>${esc(c.creator)}</b></a></td><td>${esc(c.segment)}</td>
+        <td class="num">${fmtSubs(c.subscribers)}</td><td class="num">${c.fit}</td><td class="num">${c.pct_sponsored != null ? c.pct_sponsored + "%" : "–"}</td></tr>`).join("")}
+      </tbody></table></div></div>` : ""}`;
+  const withCreators = sum.filter(s => s.creators);
+  if (withCreators.length) stackH($("#live-chart"), sum.map(s => ({ label: s.competitor,
+    text: s.creators ? `${s.creators} creator${s.creators > 1 ? "s" : ""}` : "none found",
+    segs: [{ v: s.paid || 0, c: C.s1, tip: `${s.competitor}: ${s.paid || 0} paid sponsorships` }, { v: s.affiliate || 0, c: C.s3, tip: `${s.competitor}: ${s.affiliate || 0} affiliate / partner links` }] })),
+    { legendItems: [[C.s1, "Paid sponsorship"], [C.s3, "Affiliate / partner link"]], labelWidth: 110 });
+  $("#live-result").scrollIntoView({ behavior: "smooth" });
+}
+$("#live-example").addEventListener("click", async () => {
+  try { renderRun(await (await fetch("runs/example-vpn.json")).json()); liveStatus(""); }
+  catch { liveStatus("The example can only load on the live website.", true); }
+});
+$("#live-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target));
+  $("#live-go").disabled = true;
+  liveStatus(`<span class="spinner"></span>Starting…`);
+  try {
+    const r = await fetch("api/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(f) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || "Could not start the run.");
+    const t0 = Date.now(), labels = { starting: "Starting", queued: "Waiting in line", in_progress: "Analysing YouTube", saving: "Saving results" };
+    const poll = async () => {
+      const s = await (await fetch(`api/status?id=${encodeURIComponent(j.runId)}`)).json();
+      if (s.state === "done") { liveStatus(`✅ Done in ${Math.round((Date.now() - t0) / 1000)}s.`); renderRun(s.result); $("#live-go").disabled = false; return; }
+      if (s.state === "failed") throw new Error("The run failed (" + (s.detail || "unknown") + "). Please try again later.");
+      liveStatus(`<span class="spinner"></span>${labels[s.state] || s.state}… ${Math.round((Date.now() - t0) / 1000)}s (usually 3–5 minutes)`);
+      setTimeout(() => poll().catch(err => { liveStatus(err.message, true); $("#live-go").disabled = false; }), 10000);
+    };
+    await poll();
+  } catch (err) { liveStatus(esc(err.message), true); $("#live-go").disabled = false; }
+});

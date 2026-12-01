@@ -102,3 +102,14 @@ table.data.small td { padding: 7px 4px; }
 .tip { position: fixed; pointer-events: none; background: #1d1d1b; color: #fff; font-size: 12.5px; padding: 6px 9px; border-radius: 6px;
   opacity: 0; transition: opacity .1s; z-index: 20; max-width: 280px; line-height: 1.4; }
 .tip.show { opacity: 1; }
+/* live run */
+.fld { display: block; font-size: 13px; color: var(--ink2); margin-bottom: 10px; }
+.fld input { display: block; width: 100%; margin-top: 4px; font: inherit; font-size: 14px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; }
+.live-status { margin-top: 14px; font-size: 14px; }
+.live-status.err { color: var(--bad); }
+.spinner { display: inline-block; width: 12px; height: 12px; border: 2px solid var(--line); border-top-color: var(--s1); border-radius: 50%;
+  animation: spin 0.8s linear infinite; vertical-align: -1px; margin-right: 6px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.comp-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.comp-card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; font-size: 13.5px; }
+.comp-card .big { font-size: 22px; font-weight: 700; }

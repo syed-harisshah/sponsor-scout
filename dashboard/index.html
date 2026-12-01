@@ -23,6 +23,7 @@
     <button role="tab" data-tab="categories">Category guide</button>
     <button role="tab" data-tab="digest">Sample digest</button>
     <button role="tab" data-tab="how">How it works</button>
+    <button role="tab" data-tab="live">▶ Live run</button>
   </nav>
 </header>
 
@@ -85,7 +86,8 @@
     <div class="card"><h3>What each competitor does</h3><div id="comp-summary"></div></div>
   </div>
   <div class="card"><h3>Is it working for them?</h3>
-    <p class="muted">Views on each competitor-sponsored video ÷ that creator's usual views. 1.0× = normal for that creator. Views show reach, not sales.</p>
+    <p class="muted">Views on each competitor-sponsored video ÷ that creator's usual views. 1.0× = normal for that creator. Views show reach, not sales.
+      <b>Caution:</b> videos found by YouTube search lean towards popular ones, so these may look better than a typical sponsorship.</p>
     <div class="hchart" id="ch-results"></div></div>
   <div class="card"><h3>Every competitor sponsorship we found</h3>
     <div class="table-wrap"><table class="data" id="act-table"><thead><tr><th>Date</th><th>Competitor</th><th>Creator</th><th>Niche</th>
@@ -168,6 +170,31 @@
   </div>
   <p class="muted">Built with Python, SQLite, pandas, statsmodels, the YouTube Data API and Claude Haiku (about US$0.50 of AI in total).
     Figures are this project's own analysis of public data, not YouTube metrics. Disclosure findings are reported in aggregate only.</p>
+</section>
+
+<!-- LIVE RUN -->
+<section id="live" class="panel">
+  <h2>Live run: try it for any brand</h2>
+  <p class="muted">Enter a brand and up to 5 competitors. Sponsor Scout searches YouTube for the competitors' sponsorships,
+    has Claude double-check each one, measures how those videos did and how viewers reacted, then shows which tracked creators are still free.
+    Takes about 3–5 minutes. Runs are locked with an access code to keep costs down.</p>
+  <div class="grid2">
+    <form class="card" id="live-form" autocomplete="off">
+      <h3>Start a run</h3>
+      <label class="fld">Brand name<input name="brand" maxlength="40" required placeholder="e.g. Shieldly"></label>
+      <label class="fld">What it does (optional)<input name="description" maxlength="120" placeholder="e.g. VPN app for privacy"></label>
+      <label class="fld">Competitors (comma-separated, max 5)<input name="competitors" required placeholder="e.g. NordVPN, Surfshark, ExpressVPN"></label>
+      <label class="fld">Access code<input name="code" type="password" required placeholder="Ask the author for a code"></label>
+      <button class="btn" type="submit" id="live-go">Run analysis</button>
+      <p class="foot">Limits: 5 competitors, about 15 creators, one run at a time, 6 runs a day. About US$0.02–0.10 of AI per run.</p>
+    </form>
+    <div class="card"><h3>No code? See an example</h3>
+      <p class="muted">A real run for a fictional VPN app, "Shieldly", against NordVPN, Surfshark and ExpressVPN.</p>
+      <button class="btn" id="live-example" type="button">Show example run</button>
+      <div id="live-status" class="live-status"></div>
+    </div>
+  </div>
+  <div id="live-result"></div>
 </section>
 
 </main>

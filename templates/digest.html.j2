@@ -58,7 +58,7 @@
       {% if new %}{% for d in new %}{{ d.competitor }} → <b>{{ d.creator }}</b> ({{ d.subscribers }}, {{ d.deal }}, {{ d.date }}){% if not loop.last %} · {% endif %}{% endfor %}
       {% else %}no new competitor deals.{% endif %}
     </div>
-    <div style="{{ a }}">{% for c in b.competitor_summary if c.creators %}<b>{{ c.competitor }}</b>: {{ c.creators }} creator{{ "s" if c.creators != 1 }} ({{ c.size_range }}), mostly {{ c.niches | lower }}, {{ c.deal }}. Typical deal: {{ c.offers }}.<br>{% endfor %}
+    <div style="{{ a }}">{% for c in b.competitor_summary if c.creators %}<b>{{ c.competitor }}</b>: {{ c.creators }} creator{{ "s" if c.creators != 1 }} ({{ c.size_range }}), mostly {{ c.niches }}, {{ c.deal }}. Typical deal: {{ c.offers }}.<br>{% endfor %}
       {% set quiet = b.competitor_summary | selectattr("creators", "equalto", 0) | map(attribute="competitor") | list %}{% if quiet %}<span style="color:#52514e;">{{ quiet | join(" and ") }}: not sponsoring on YouTube.</span>{% endif %}</div>
     <img src="{{ img('d1_competitor_reach.png') }}" width="584" alt="Creators per competitor" style="width:100%;max-width:584px;height:auto;display:block;border:0;">
   </td></tr>
@@ -67,7 +67,7 @@
   <tr><td style="padding:24px 28px 0 28px;">
     <div style="{{ q }}">3. Is it working for them?</div>
     <div style="{{ a }}"><b>Mostly yes, on views:</b> {{ worked }} of {{ results | length }} competitor-sponsored creators got at least their usual views. Weakest: {{ weakest }}.
-      <span style="color:#52514e;">Views show reach, not sales or sign-ups.</span></div>
+      <span style="color:#52514e;">Views show reach, not sales or sign-ups. Search finds popular videos more easily, so this may look better than typical.</span></div>
     <img src="{{ img('d2_competitor_results.png') }}" width="584" alt="Competitor sponsored videos vs creators' usual views" style="width:100%;max-width:584px;height:auto;display:block;border:0;">
   </td></tr>
 
