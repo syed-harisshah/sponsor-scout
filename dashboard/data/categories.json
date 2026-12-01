@@ -1,0 +1,140 @@
+[
+ {
+  "key": "ai_tool",
+  "name": "AI tool",
+  "definition": "AI apps, chatbots, AI models and AI APIs (e.g. Claude, Kimi, Granola, Wispr Flow)",
+  "sponsorships": 108,
+  "examples": [
+   "Wispr Flow",
+   "Granola",
+   "Higgsfield",
+   "Hyperagent",
+   "Genspark",
+   "SpaceX AI (Grok)"
+  ]
+ },
+ {
+  "key": "dev_tool",
+  "name": "Dev tool",
+  "definition": "software for developers: code review, IDEs, databases, APIs, browser infra (e.g. CodeRabbit, JetBrains, Mux)",
+  "sponsorships": 89,
+  "examples": [
+   "CodeRabbit",
+   "Apify",
+   "JetBrains",
+   "Blacksmith",
+   "Supabase",
+   "SerpApi"
+  ]
+ },
+ {
+  "key": "hosting_cloud",
+  "name": "Hosting / cloud",
+  "definition": "web/VPS hosting, cloud & GPU compute, website builders (e.g. Hostinger, Railway, Lambda, Squarespace)",
+  "sponsorships": 24,
+  "examples": [
+   "Hostinger",
+   "Saily",
+   "Railway",
+   "Render",
+   "here.now",
+   "CoreWeave"
+  ]
+ },
+ {
+  "key": "vpn_security",
+  "name": "VPN / security",
+  "definition": "VPNs, password managers, antivirus, data removal, security software (e.g. NordVPN, ThreatLocker)",
+  "sponsorships": 14,
+  "examples": [
+   "Bitdefender",
+   "NordVPN",
+   "1Password",
+   "Bitwarden",
+   "Flare",
+   "Incogni"
+  ]
+ },
+ {
+  "key": "productivity_saas",
+  "name": "Productivity SaaS",
+  "definition": "non-AI productivity & business software: notes, tasks, docs, automation (e.g. Notion, Zapier, Linear)",
+  "sponsorships": 47,
+  "examples": [
+   "HubSpot",
+   "Zapier",
+   "Box",
+   "Recall",
+   "Proton",
+   "Epidemic Sound"
+  ]
+ },
+ {
+  "key": "learning",
+  "name": "Learning",
+  "definition": "courses & learning platforms (e.g. Brilliant, DataCamp, boot.dev)",
+  "sponsorships": 14,
+  "examples": [
+   "Brilliant",
+   "boot.dev",
+   "BlueDot Impact",
+   "ByteByteGo",
+   "CSS Demystified",
+   "DataCamp"
+  ]
+ },
+ {
+  "key": "consumer_hardware",
+  "name": "Hardware",
+  "definition": "physical tech: phones, laptops, chargers, cases/skins, monitors, audio, smart home, drones",
+  "sponsorships": 136,
+  "examples": [
+   "dbrand",
+   "Anker",
+   "ASUS",
+   "LG",
+   "Lenovo",
+   "UGREEN"
+  ]
+ },
+ {
+  "key": "finance",
+  "name": "Finance",
+  "definition": "banking, payments, investing, trading, prediction markets (e.g. Revolut, Kalshi)",
+  "sponsorships": 6,
+  "examples": [
+   "Jarsy",
+   "Monarch",
+   "Nori",
+   "Public",
+   "Revolut",
+   "Trading 212"
+  ]
+ },
+ {
+  "key": "gaming_entertainment",
+  "name": "Gaming",
+  "definition": "games, streaming and entertainment (e.g. War Thunder)",
+  "sponsorships": 5,
+  "examples": [
+   "REDMAGIC",
+   "Board",
+   "VIVERSE",
+   "War Thunder"
+  ]
+ },
+ {
+  "key": "lifestyle_other",
+  "name": "Lifestyle / other",
+  "definition": "anything else: furniture, sleep, food & drink, clothing, retail stores",
+  "sponsorships": 29,
+  "examples": [
+   "Micro Center",
+   "Ridge",
+   "LiberNovo",
+   "Best Buy",
+   "Baron Fig",
+   "Pollock Elevators"
+  ]
+ }
+]

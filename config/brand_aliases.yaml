@@ -1,0 +1,25 @@
+# Manual brand merges, for names the automatic clean-up can't match.
+# Format:   Official Name: [other spelling, other spelling]
+
+ASUS: [ASUS ROG]
+Anker: [Anker SOLIX, Anker soundcore]
+Accio: [Accio Work]
+BlueDot Impact: [BlueDot]
+Higgsfield: [Higgsfield AI]
+LG: [LG UltraGear]
+Mammouth: [Mammouth AI]
+Proton: [Proton Drive, Proton Mail]
+Ridge: [Ridge Wallet]
+Torras: [Torras Global, TORRAS x COOLiFY]
+# Grok Bot is made by SpaceX's AI unit; creators wrote it several ways
+SpaceX AI (Grok): [SpaceX, SpaceXAI, SpaceXSI, xAI, Grok Bot]
+
+# The creators' OWN companies/products. These are self-promotion, not paid sponsors,
+# so their role is changed to 'creator_owned' and they're left out of sponsor analysis.
+CREATOR_OWNED:
+  - Cloudroom              # David Ondrej's company
+  - Sikt Intelligence      # All About AI's startup
+  - AI Advantage Club      # The AI Advantage's paid community
+  - The AI Advantage Club
+  - Terminal.shop          # ThePrimeagen's coffee company
+  - Odysseas               # Odysseas's own newsletter

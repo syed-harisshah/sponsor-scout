@@ -1,0 +1,201 @@
+# Sponsor Scout
+
+**Tells a brand which YouTube creators to sponsor next, by showing who its competitors are paying, how those videos performed, and which good-fit creators are still available.**
+
+> Portfolio project · Python, SQL, YouTube Data API, Claude API · one-time demo run on public data (Jun–Nov 2026)
+> Status: analysis, email and dashboard ✅ · Vercel deployment and live-run button 🚧
+
+---
+
+## The problem, in one line
+
+Tech brands spend a lot on YouTube sponsorships but can't easily see **which creators their competitors are paying** or **which creators are still worth approaching**. Sponsor Scout gives them that view each week in 30 seconds.
+
+## Who it's for
+
+| User | What they decide with it |
+|---|---|
+| **Primary: a brand's partnerships / influencer marketing team** (or its agency) | Which creators to contact next, which to avoid, what format and offer to pitch |
+| Secondary: creator managers | Which brands are actively buying sponsorships in their niche |
+
+In tech YouTube, **brands usually reach out to creators** (that's why descriptions say "sponsorship inquiries: email…"). So the tool is built around the brand's outreach decision.
+
+## What the brand gets (the digest)
+
+An email built around **5 questions**, each answered in one plain sentence plus a chart or table. It's **weekly when competitors are active, monthly when it's quiet** (automatic: 3+ competitor moves in a week → weekly).
+
+| Question | Answer in the email |
+|---|---|
+| **1. Who should we contact?** | 📊 Available creators ranked by fit + a **full creator list** (35 creators) with status: *Available · Worked with a competitor · Unproven · Crowded · With a competitor recently*, fit score, how viewers react to ads, **ad-segment views** and **brand-video views** vs the creator's usual (with video counts; 3+ needed), last competitor deal |
+| **2. Which YouTubers are our competitors using?** | 🆕 **New competitor deals this period**, then 📊 creators per competitor (paid vs affiliate) with niches, creator size range and **typical deal** (e.g. Granola: free trial, % off) |
+| **3. Is it working for them?** | 📊 Each competitor-sponsored creator's views vs that creator's usual |
+| **4. How do viewers react to ads like ours?** | 📊 Positive / negative reactions to sponsor reads in the client's category; competitor-specific reactions only where there are 10+ comments |
+| **5. What should we watch out for?** | The most active rival and who it just signed, crowded creators, ad format advice |
+
+📧 **See it:** [outputs/digest_preview.html](outputs/digest_preview.html) (open in any browser)
+
+**Demo client:** *Jotwise*, a fictional AI note-taking app. Competitors: Granola, Otter.ai, Fireflies.ai, Fathom, Notion (`config/client.yaml`; change this file to run it for any brand).
+
+### Example result for Jotwise
+- **Contact:** 16 creators are available, led by ByteByteGo, ThePrimeagen, Jeff Geerling and Matt Wolfe; for a productivity audience, Tiago Forte. Avoid crowded creators like Tech With Tim (20 AI-tool sponsors in 6 months).
+- **Competitors:** Granola runs paid sponsorships with 12 creators (productivity, dev, tech reviews), and those videos get about the creator's usual views. Notion uses affiliate links with small productivity creators. Fireflies and Fathom aren't sponsoring on YouTube.
+- **Watch out:** Granola is the most active rival (27 sponsored videos), and recently signed Tool Finder.
+
+---
+
+## The dashboard
+
+A one-page website (`dashboard/`, plain HTML/CSS/JS, no frameworks or chart libraries) with 7 tabs:
+
+| Tab | What it shows |
+|---|---|
+| **Overview** | The problem, key numbers, key findings, honest limits |
+| **Creators** | Searchable, sortable table of every creator, with status for the client; click a row for a profile (fit-score breakdown, recent sponsors, competitor deals) |
+| **Competitors** | New deals, creators per competitor, "is it working for them" chart, every competitor sponsorship found |
+| **Market benchmarks** | Ad segment vs whole sponsored video, reactions by creator type, who sponsors whom, top sponsors, reactions per brand, typical deals |
+| **Category guide** | What "AI tool", "Dev tool", "Hardware"… mean, with example brands |
+| **Sample digest** | The email the client receives |
+| **How it works** | Pipeline, accuracy checks, limits |
+
+Data comes from `src/export_dashboard.py`, which exports **aggregated results only** (no comment text, no keys) into `dashboard/data.js`.
+
+## How it works (plain English)
+
+```
+ Creators list ──► 1 Collect ──► 2 Spot sponsors ──► 3 Who & what deal ──► 4 Viewer reactions
+ Competitor list ─► Discovery ─┘   (rules)            (Claude)             (Claude)
+                                                                               │
+              7 Email digest ◄── 6 Who to contact ◄── 5 Performance & scorecard ◄┘
+```
+
+| Step | What happens | How |
+|---|---|---|
+| 1. Collect | 6 months of videos, view counts and top 100 comments from 42 tech YouTubers | YouTube Data API (free) |
+| Discovery | Search YouTube for videos the **client's competitors** sponsor; add those creators | YouTube search + rules + Claude double-check |
+| 2. Spot sponsors | Is a video sponsored? Readable rules on description, title and the creator's own comments, plus YouTube's "paid promotion" box | Python regex rules |
+| 3. Who & what deal | Brand, product, category (11 fixed options), offer (free trial, % off, code…) | Claude Haiku, fixed answer format |
+| 4. Viewer reactions | Comments about the sponsor → positive / neutral / negative, and reaction type (purchase intent, ad fatigue, trust concern…) | Claude Haiku |
+| 5. Performance | Each video's views ÷ **that creator's usual views**, so big and small channels compare fairly; regression holding creator, age and length equal | pandas, statsmodels |
+| 6. Who to contact | Niches where competitors invest × the client's audience, minus creators a competitor used in the last 60 days, ranked by a transparent scorecard | Python |
+| 7. Digest | Short HTML email, sent via Resend | Jinja2, Resend |
+
+**Where AI is used, and where it isn't:** rules where rules are enough (is it sponsored?), Claude where language understanding is needed (which brand? what reaction?), and **plain statistics for every number**. The AI never calculates anything. Where it writes text, a script checks that every number appears in the computed data.
+
+---
+
+## Key findings (6 months, 42 creators)
+
+| Finding | Number |
+|---|---|
+| Long-form tech videos that carry paid promotion | **66%** (1,099 of 1,655) |
+| Named a sponsor but didn't tick YouTube's paid-promotion box | **41%** (reported in aggregate only) |
+| Views: **ad segment** inside a normal video vs the creator's usual | **−6%**, no clear difference |
+| Views: **dedicated** sponsor video vs the creator's usual | **−43%** (range −54% to −29%) |
+| Viewer reactions to sponsors: developer vs AI-channel audiences | 51% vs 24% positive |
+| Biggest sponsor categories | Dev tools 26%, hardware 21%, AI tools 19%; VPNs only 3% |
+| Creators AI-tool brands crowd onto | Tech With Tim (21 AI-tool sponsors in 6 months), Paul J Lipsky (18) |
+
+**Biggest finding:** the ad's creativity matters more than the brand. The most-liked sponsors (Railway, PlanetScale, Sentry, 80–90% positive) appear in ThePrimeagen's and Fireship's comedic ad reads.
+
+---
+
+## How accurate is it?
+
+Every AI or rule-based step was **checked by hand** before trusting it.
+
+| Step | Check | Result |
+|---|---|---|
+| Sponsor detection (rules) | 50 new videos, hand-labelled blind, rules frozen (hold-out) | **89% precision, 89% recall, 91% accuracy** |
+| Spoken-only sponsors (missed by text rules) | Watched 30 "not sponsored" videos | 0 found, so at most about 10% (rule of three) |
+| Brand / category extraction (Claude) | 50 answers checked | **94% brand, 98% category** correct |
+| Comment reactions (Claude) | 60 labels checked | **93%** fully correct |
+| Competitor discovery (search + Claude) | Every kept hit read by hand | Claude caught e.g. "our sponsor is *meetergo*… unlike Otter" |
+| AI-written email text | Script checks every number against the data | Rejects invented numbers; misattributed numbers prevented by clearly named facts |
+
+The first versions were worse, and the errors drove the fixes. The sponsor rules started at 56% recall. The full story is in the [build log](docs/build-log.md).
+
+---
+
+## Everything we took into account
+
+**Fair comparisons**
+- Each video is compared with **its own creator's** usual views, not across channels.
+- Shorts (under 3 minutes) and live streams are excluded, because their views behave differently.
+- Videos under 14 days old are excluded from performance (views still growing).
+- Creators need 6+ videos for a fair baseline.
+- Rules were **set before looking at results**.
+
+**Data quality catches**
+- Impostor accounts (`@snazzylabs` had 14 subscribers; the real one is `@snazzy`).
+- Inactive creators, and rebranded channels.
+- A **double-counting bug** (2,009 videos counted from 1,655), found because the number was impossible.
+- Creators' **own products** counted as sponsors (Cloudroom, Terminal.shop…), now excluded.
+- One brand given two categories, now one category per brand.
+
+**Honest definitions**
+- "Sponsored" = paid brand promotion. Not the creator's own products, plain Amazon gear links or loaned review units.
+- Discovery separates **paid sponsorships** from **affiliate / partner links**.
+- Uncertain cases are marked "unsure" or "suspected", never forced.
+
+**Scorecard fairness**
+- Missing data isn't filled in with a guess. Creators are scored on what's measurable, with a coverage %, and split into "Recommended" vs "Promising, unproven".
+- Balanced weights by default, because reach-first just picks the biggest (most expensive) channels.
+
+**Privacy and terms**
+- Official API only.
+- Comment authors are never stored.
+- Raw data isn't published (`.gitignore`).
+- Figures are labelled as this project's analysis, not YouTube metrics.
+- Disclosure findings are reported in aggregate, never as an accusation against one creator.
+
+---
+
+## Limits: read before using the results
+
+| Limit | What it means |
+|---|---|
+| **Public data only** | No prices, impressions, clicks, watch time, **ad skip rates** or sales. Views show *reach*, not whether people watched the ad. The tool helps pick and negotiate; it can't predict ROI. Measure that with per-creator promo codes. |
+| **Patterns, not proof** | E.g. dedicated videos get fewer views, but creators may sponsor less popular topics. |
+| **Coverage** | 42 tech creators chosen for a tech audience. A real brand would track 100–300 creators in *its* niche (free quota allows it). E.g. Notion sponsors smaller productivity creators outside our list. Discovery finds some of these. |
+| **Discovery is a sample** | YouTube search returns top results only, so it finds *many* competitor sponsorships, not *all*. |
+| **Text-based detection** | Sponsors only *said out loud* can be missed (watch check: at most ~10%). |
+| **Vocal minority** | Only ~3% of comments mention sponsors, and we read the top 100 per video. Reactions are a signal, not a survey; small groups are labelled "too few comments to judge". |
+| **Snapshot** | One 6-month collection, not a live weekly service. "This week" = the last 7 days of the data. |
+| **English-language, mostly North America / UK** | Results may differ in other markets. |
+
+---
+
+## Cost
+
+| Item | Cost |
+|---|---|
+| YouTube Data API | Free (about 3,000 units total; free allowance is 10,000/day) |
+| Claude Haiku (brand extraction, comment labels, checks, summaries) | **About US$0.50** for the whole project |
+| Email (Resend free plan) | Free |
+
+---
+
+## Run it yourself
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+cp .env.example .env      # add YouTube, Anthropic and Resend keys
+```
+Pipeline, in order: `resolve_channels` → `collect` → `tag_creator_comments` → `detect_sponsors` → `extract_sponsors --submit/--collect` → `clean_brands` → `find_sponsor_comments` → `label_comments --submit/--collect` → `analysis_performance` → `analysis_competitors` → `scorecard` → `discover_creators` → `competitor_intel` → `recommend` → `digest_charts` → `build_digest` → `send_report --digest` → `export_dashboard` (all in `src/`).
+
+To use it for a different brand: edit `config/client.yaml` (brand + competitors) and `config/channels.yaml` (creators).
+
+## Repository guide
+
+| Path | What's there |
+|---|---|
+| `src/` | All pipeline scripts (one job each, documented at the top) |
+| `config/` | Creators, client and competitors, brand aliases, scorecard weights |
+| `sql/schema.sql` | Database design |
+| `docs/methodology.md` | How every step works, with accuracy and limits |
+| `docs/build-log.md` | Step-by-step diary: decisions, mistakes, fixes |
+| `outputs/` | Digest, research report, charts, result tables (aggregated only) |
+| `evaluation/` | Hand-check files (e.g. the watch checklist) |
+
+## Tech stack
+Python · pandas · SQLite/SQL · YouTube Data API v3 · Claude API (Haiku 5.5, structured outputs, Batch API) · SciPy / statsmodels · matplotlib · Jinja2 · Resend

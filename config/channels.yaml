@@ -1,0 +1,62 @@
+# Creators Sponsor Scout tracks.
+# Swap this list to run the project for a different niche (beauty, gaming, finance...).
+#
+# segment: what kind of creator they are
+# handle:  their YouTube @handle; src/resolve_channels.py looks up the channel ID and size
+#
+# Handles were verified with src/find_channels.py, because guessing handles picked up
+# impostor accounts (e.g. @snazzylabs had 14 subscribers; the real one is @snazzy).
+
+channels:
+  # --- Consumer tech reviews ---
+  - { segment: consumer_tech, handle: "@mkbhd" }
+  - { segment: consumer_tech, handle: "@Mrwhosetheboss" }
+  - { segment: consumer_tech, handle: "@JerryRigEverything" }
+  - { segment: consumer_tech, handle: "@austinevans" }
+  - { segment: consumer_tech, handle: "@Dave2D" }
+  - { segment: consumer_tech, handle: "@tld" }               # Jonathan Morrison
+  - { segment: consumer_tech, handle: "@ShortCircuit" }
+  - { segment: consumer_tech, handle: "@HardwareCanucks" }
+  - { segment: consumer_tech, handle: "@thetechchap" }
+  - { segment: consumer_tech, handle: "@snazzy" }            # Snazzy Labs
+  - { segment: consumer_tech, handle: "@matthewmoniz" }
+  - { segment: consumer_tech, handle: "@saradietschy" }
+  - { segment: consumer_tech, handle: "@briantong" }         # added: small creator
+  - { segment: consumer_tech, handle: "@petematheson" }      # added: small creator
+  - { segment: consumer_tech, handle: "@beccafarsace" }      # added: small creator
+
+  # --- AI creators ---
+  - { segment: ai, handle: "@ColdFusion" }
+  - { segment: ai, handle: "@TwoMinutePapers" }
+  - { segment: ai, handle: "@mreflow" }                      # Matt Wolfe
+  - { segment: ai, handle: "@matthew_berman" }
+  - { segment: ai, handle: "@aiadvantage" }
+  - { segment: ai, handle: "@aiexplained-official" }
+  - { segment: ai, handle: "@DavidOndrej" }
+  - { segment: ai, handle: "@WesRoth" }
+  - { segment: ai, handle: "@AllAboutAI" }
+
+  # --- Productivity ---
+  - { segment: productivity, handle: "@aliabdaal" }
+  # DROPPED (only 5 uploads in 6 months): - { segment: productivity, handle: "@mattdavella" }
+  - { segment: productivity, handle: "@JeffSu" }
+  # DROPPED (0 uploads in 6 months): - { segment: productivity, handle: "@elizabethfilips" }
+  - { segment: productivity, handle: "@toolfinderhq" }       # formerly Keep Productive
+  - { segment: productivity, handle: "@TiagoForte" }
+  - { segment: productivity, handle: "@pauljlipsky" }       # added: Notion-focused
+  - { segment: productivity, handle: "@odysseas__" }        # added: small creator
+  - { segment: productivity, handle: "@vickyzhaobeeamp" }   # added: small creator
+  # DROPPED (0 uploads in 6 months): - { segment: productivity, handle: "@shu-t2o" }
+
+  # --- Developer / coding ---
+  - { segment: developer, handle: "@NetworkChuck" }
+  - { segment: developer, handle: "@Fireship" }
+  - { segment: developer, handle: "@TechWithTim" }
+  - { segment: developer, handle: "@ByteByteGo" }
+  - { segment: developer, handle: "@ThePrimeTimeagen" }
+  - { segment: developer, handle: "@JeffGeerling" }
+  - { segment: developer, handle: "@kevinpowell" }
+  - { segment: developer, handle: "@codingwithlewis" }
+  - { segment: developer, handle: "@TheCodingSloth" }
+  - { segment: developer, handle: "@theo" }                  # Theo - t3.gg
+  - { segment: developer, handle: "@bawad" }                 # Ben Awad

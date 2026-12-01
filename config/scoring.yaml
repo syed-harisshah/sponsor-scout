@@ -1,0 +1,15 @@
+# Creator shortlist scoring. Each component is scored 0-100 (percentile rank among eligible creators),
+# then combined with these weights. Change the weights or client to re-rank.
+
+client:
+  name: "Fictional AI productivity app (e.g. AI meeting notes)"
+  sponsor_category: ai_tool            # used to count competing sponsors already on each creator
+  segments: [productivity, ai, developer]   # audiences that fit the product
+
+min_sponsor_comments: 10   # fewer than this = "low data", reception scored neutral (50)
+
+weights:
+  balanced:       {reach: 20, engagement: 20, reception: 20, ad_tolerance: 15, availability: 15, consistency: 10}
+  reach_first:    {reach: 40, engagement: 15, reception: 15, ad_tolerance: 10, availability: 10, consistency: 10}
+
+default: balanced

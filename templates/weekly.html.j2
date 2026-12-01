@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sponsor Scout weekly · {{ f.market_pulse.week }}</title></head>
+<body style="margin:0;padding:0;background:#f0efec;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#0b0b0b;">
+{% set th = "padding:6px 6px;border-bottom:1px solid #e4e3df;color:#52514e;font-size:11px;text-transform:uppercase;letter-spacing:.4px;text-align:left;" %}
+{% set td = "padding:7px 6px;border-bottom:1px solid #f0efec;font-size:13px;vertical-align:top;" %}
+{% set h2 = "font-size:15px;font-weight:700;margin:0 0 2px 0;" %}
+{% set sub = "font-size:12px;color:#52514e;margin:0 0 8px 0;" %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f0efec;">
+<tr><td align="center" style="padding:20px 10px;">
+<table role="presentation" width="620" cellpadding="0" cellspacing="0" style="max-width:620px;width:100%;background:#fcfcfb;border-radius:8px;">
+
+  <!-- Header -->
+  <tr><td style="padding:24px 28px 0 28px;">
+    <div style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#52514e;">Sponsor Scout · weekly digest</div>
+    <div style="font-size:20px;font-weight:700;margin-top:4px;">{{ f.market_pulse.week }}</div>
+    <div style="font-size:12px;color:#52514e;margin-top:2px;">For: {{ f.client }} · your category: {{ f.client_category }}s</div>
+  </td></tr>
+
+  <!-- 30 seconds -->
+  <tr><td style="padding:16px 28px 4px 28px;">
+    <div style="background:#eef4fc;border-left:4px solid #2a78d6;border-radius:4px;padding:12px 16px;">
+      <div style="{{ h2 }}">This week in 30 seconds</div>
+      <ul style="margin:6px 0 8px 0;padding-left:18px;font-size:14px;line-height:1.45;">
+        {% for b in s.bullets %}<li style="margin-bottom:4px;">{{ b }}</li>{% endfor %}
+      </ul>
+      <div style="font-size:14px;line-height:1.45;"><b>Do this week:</b> {{ s.action }}</div>
+    </div>
+    <div style="font-size:11px;color:#52514e;margin-top:4px;">Summary written by Claude Haiku from the data below · every number checked ({{ s.number_check }})</div>
+  </td></tr>
+
+  <!-- 1. Market pulse -->
+  {% set m = f.market_pulse %}
+  <tr><td style="padding:18px 28px 0 28px;">
+    <div style="{{ h2 }}">1 · Market pulse</div>
+    <div style="{{ sub }}">This week vs the average of the previous 4 weeks, across all 42 creators</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+      {% for big, label, prev in [
+          (m.pct_sponsored_this_week ~ "%", "of new videos sponsored", m.pct_sponsored_prev_4_weeks ~ "%"),
+          (m.brands_active_this_week, "brands sponsoring", m.brands_active_per_week_prev_4_weeks ~ " / week"),
+          (m.pct_deals_limited_time_this_week ~ "%", "of deals time-limited", m.pct_deals_limited_time_prev_4_weeks ~ "%")] %}
+      <td width="33%" valign="top" style="padding:4px 6px 4px 0;">
+        <div style="font-size:24px;font-weight:700;">{{ big }}</div>
+        <div style="font-size:12px;color:#52514e;line-height:1.3;">{{ label }}<br>was {{ prev }}</div>
+      </td>{% endfor %}
+    </tr></table>
+  </td></tr>
+
+  <!-- 2. Competitor moves -->
+  <tr><td style="padding:18px 28px 0 28px;">
+    <div style="{{ h2 }}">2 · Competitor moves in {{ f.client_category }}s</div>
+    <div style="{{ sub }}">Every sponsor read by a brand in your category this week</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+      <tr><td style="{{ th }}">Brand</td><td style="{{ th }}">Creator</td><td style="{{ th }}">Format</td><td style="{{ th }}">Offer</td></tr>
+      {% for r in f.competitor_moves %}
+      <tr>
+        <td style="{{ td }}font-weight:600;">{{ r.brand }}{% if r.status != "repeat" %}<br><span style="font-size:10px;font-weight:700;color:#b5420f;text-transform:uppercase;">{{ r.status }}</span>{% endif %}</td>
+        <td style="{{ td }}">{{ r.creator }}<br><span style="font-size:11px;color:#52514e;">{{ r.segment }} · {{ r.date }}</span></td>
+        <td style="{{ td }}">{{ r.format }}</td>
+        <td style="{{ td }}color:#52514e;">{{ r.offer }}</td>
+      </tr>{% endfor %}
+    </table>
+  </td></tr>
+
+  <!-- 3. Creators to watch -->
+  <tr><td style="padding:18px 28px 0 28px;">
+    <div style="{{ h2 }}">3 · Creators to watch</div>
+    {% if f.creators_newly_taken_by_rivals %}
+    <div style="font-size:13px;margin:6px 0 8px 0;line-height:1.45;"><b style="color:#b5420f;">Newly taken by a rival:</b>
+      {% for t in f.creators_newly_taken_by_rivals %}{{ t.creator }} ({{ t.by }}){% if not loop.last %}, {% endif %}{% endfor %}
+      <span style="color:#52514e;">(first {{ f.client_category }} sponsor in 4+ weeks)</span></div>
+    {% endif %}
+    <div style="font-size:13px;margin-bottom:6px;"><b style="color:#0f7a4f;">Still open on your shortlist</b> <span style="color:#52514e;">(no {{ f.client_category }} sponsor in the last 30 days)</span></div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+      <tr><td style="{{ th }}">Creator</td><td style="{{ th }}">Segment</td><td style="{{ th }}text-align:right;">Fit score</td><td style="{{ th }}">Last {{ f.client_category }} sponsor</td></tr>
+      {% for r in f.shortlist_creators_still_open %}
+      <tr><td style="{{ td }}font-weight:600;">{{ r.creator }}</td><td style="{{ td }}">{{ r.segment }}</td>
+          <td style="{{ td }}text-align:right;">{{ r.score }}/100</td><td style="{{ td }}color:#52514e;">{{ r.last_ai_tool_sponsor }}</td></tr>
+      {% endfor %}
+    </table>
+  </td></tr>
+
+  <!-- 4. Audience pulse -->
+  {% set a = f.audience_pulse %}
+  <tr><td style="padding:18px 28px 0 28px;">
+    <div style="{{ h2 }}">4 · Audience pulse</div>
+    <div style="font-size:13px;line-height:1.5;">
+      {{ a.sponsor_comments_this_week }} viewer comments about this week's sponsors so far: <b>{{ a.pct_positive }}% positive, {{ a.pct_negative }}% negative</b>.
+      {% if a.best_received %}Best received: <b>{{ a.best_received.brand }}</b> ({{ a.best_received.pos }}% positive).{% endif %}
+      {% if a.worst_received %}Most pushback: <b>{{ a.worst_received.brand }}</b> ({{ a.worst_received.neg }}% negative).{% endif %}
+      <span style="color:#52514e;">Early read: comments on new videos are still coming in.</span>
+    </div>
+    <div style="font-size:12px;color:#52514e;margin-top:8px;">Reminder from our benchmarks: an ad segment inside a normal video showed no clear view loss ({{ f.benchmark_reminder.ad_segment_view_change_pct }}%), while dedicated sponsor videos got {{ f.benchmark_reminder.dedicated_video_view_change_pct | abs }}% fewer views than the creator's usual.</div>
+  </td></tr>
+
+  <!-- Reference: coverage + categories -->
+  <tr><td style="padding:22px 28px 0 28px;">
+    <div style="border-top:1px solid #e4e3df;padding-top:14px;">
+      <div style="font-size:13px;font-weight:700;margin-bottom:4px;">Who we track (42 tech YouTubers, 4 segments)</div>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:12px;color:#52514e;">
+        {% for c in cov %}<tr><td style="padding:2px 8px 2px 0;white-space:nowrap;vertical-align:top;color:#0b0b0b;"><b>{{ c.segment }}</b> ({{ c.n }})</td><td style="padding:2px 0;">{{ c.creators }}</td></tr>{% endfor %}
+      </table>
+      <div style="font-size:13px;font-weight:700;margin:12px 0 4px 0;">What the categories mean</div>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:12px;color:#52514e;">
+        {% for c in cats[:7] %}<tr><td style="padding:2px 8px 2px 0;white-space:nowrap;vertical-align:top;color:#0b0b0b;"><b>{{ c.name }}</b></td><td style="padding:2px 0;">{{ c.what }} · e.g. {{ c.examples }}</td></tr>{% endfor %}
+      </table>
+      <div style="font-size:11px;color:#52514e;margin-top:6px;">Each sponsor is placed in one of 11 fixed categories by Claude Haiku from the video description (98% correct in a hand check). Full creator profiles, sponsor history and the category guide will live in the dashboard.</div>
+    </div>
+  </td></tr>
+
+  <!-- Footer -->
+  <tr><td style="padding:16px 28px 24px 28px;font-size:11px;line-height:1.5;color:#52514e;">
+    Public YouTube data only: no impressions, clicks, sales or sponsorship fees. "This week" = videos published {{ f.market_pulse.week }}; prior 4 weeks for comparison.
+    Figures are this project's own analysis, not YouTube metrics. Sponsor Scout · portfolio demo.
+  </td></tr>
+
+</table></td></tr></table>
+</body></html>

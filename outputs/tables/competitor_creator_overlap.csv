@@ -1,0 +1,479 @@
+category,brand_a,brand_b,shared_creators,who
+dev_tool,Apify,CodeRabbit,4,"@DavidOndrej, @Fireship, @TechWithTim, @theo"
+ai_tool,Granola,Wispr Flow,4,"@JeffSu, @TechWithTim, @snazzy, @toolfinderhq"
+consumer_hardware,Anker,dbrand,4,"@JerryRigEverything, @austinevans, @briantong, @petematheson"
+ai_tool,Genspark,Hyperagent,4,"@TechWithTim, @matthew_berman, @mreflow, @pauljlipsky"
+ai_tool,Genspark,Higgsfield,4,"@TechWithTim, @WesRoth, @matthew_berman, @pauljlipsky"
+ai_tool,Higgsfield,SpaceX AI (Grok),3,"@WesRoth, @matthew_berman, @pauljlipsky"
+ai_tool,Accio,Higgsfield,3,"@DavidOndrej, @TechWithTim, @matthew_berman"
+ai_tool,Higgsfield,Hyperagent,3,"@TechWithTim, @matthew_berman, @pauljlipsky"
+consumer_hardware,LG,Lenovo,3,"@HardwareCanucks, @matthewmoniz, @thetechchap"
+ai_tool,Hyperagent,Viktor,3,"@TechWithTim, @matthew_berman, @pauljlipsky"
+consumer_hardware,UGREEN,dbrand,3,"@ShortCircuit, @briantong, @petematheson"
+ai_tool,Genspark,Viktor,3,"@TechWithTim, @matthew_berman, @pauljlipsky"
+ai_tool,Genspark,SpaceX AI (Grok),3,"@WesRoth, @matthew_berman, @pauljlipsky"
+dev_tool,Blacksmith,CodeRabbit,3,"@Fireship, @ThePrimeTimeagen, @theo"
+dev_tool,CodeRabbit,JetBrains,3,"@Fireship, @TechWithTim, @matthew_berman"
+dev_tool,CodeRabbit,Greptile,3,"@Fireship, @matthew_berman, @theo"
+ai_tool,Higgsfield,Viktor,3,"@TechWithTim, @matthew_berman, @pauljlipsky"
+dev_tool,Blacksmith,Mux,2,"@Fireship, @theo"
+dev_tool,Blacksmith,Macroscope,2,"@Fireship, @theo"
+consumer_hardware,Huawei,Lenovo,2,"@matthewmoniz, @thetechchap"
+consumer_hardware,Huawei,LG,2,"@matthewmoniz, @thetechchap"
+dev_tool,Apify,PostHog,2,"@DavidOndrej, @theo"
+dev_tool,Greptile,Traycer,2,"@Fireship, @theo"
+dev_tool,Apify,SerpApi,2,"@DavidOndrej, @Fireship"
+ai_tool,Perplexity,Wispr Flow,2,"@TechWithTim, @aliabdaal"
+dev_tool,Clerk,Macroscope,2,"@Fireship, @theo"
+consumer_hardware,Anker,UGREEN,2,"@briantong, @petematheson"
+ai_tool,SpaceX AI (Grok),Viktor,2,"@matthew_berman, @pauljlipsky"
+dev_tool,Apify,Supabase,2,"@DavidOndrej, @TechWithTim"
+ai_tool,Viktor,Wispr Flow,2,"@TechWithTim, @pauljlipsky"
+dev_tool,Apify,Traycer,2,"@Fireship, @theo"
+consumer_hardware,45Drives,Formlabs,2,"@JeffGeerling, @ShortCircuit"
+consumer_hardware,Anker,Torras,2,"@briantong, @petematheson"
+consumer_hardware,Anker,TCL,2,"@briantong, @petematheson"
+ai_tool,Mammouth,Wispr Flow,2,"@ColdFusion, @snazzy"
+consumer_hardware,Huawei,NVIDIA,2,"@matthewmoniz, @thetechchap"
+dev_tool,Infinite Red,Sentry,2,"@ThePrimeTimeagen, @theo"
+dev_tool,Apify,JetBrains,2,"@Fireship, @TechWithTim"
+ai_tool,Higgsfield,Wispr Flow,2,"@TechWithTim, @pauljlipsky"
+dev_tool,Blacksmith,WorkOS,2,"@ThePrimeTimeagen, @theo"
+dev_tool,Clerk,CodeRabbit,2,"@Fireship, @theo"
+consumer_hardware,LG,NVIDIA,2,"@matthewmoniz, @thetechchap"
+consumer_hardware,Corsair,NZXT,2,"@HardwareCanucks, @ShortCircuit"
+ai_tool,Hyperagent,OpenRouter,2,"@Fireship, @TechWithTim"
+ai_tool,Hyperagent,SpaceX AI (Grok),2,"@matthew_berman, @pauljlipsky"
+dev_tool,Apify,Mux,2,"@Fireship, @theo"
+dev_tool,Clerk,Greptile,2,"@Fireship, @theo"
+dev_tool,Blacksmith,Traycer,2,"@Fireship, @theo"
+ai_tool,Hyperagent,Wispr Flow,2,"@TechWithTim, @pauljlipsky"
+dev_tool,Apify,Macroscope,2,"@Fireship, @theo"
+dev_tool,Blacksmith,Sentry,2,"@ThePrimeTimeagen, @theo"
+dev_tool,Infinite Red,WorkOS,2,"@ThePrimeTimeagen, @theo"
+dev_tool,Greptile,Mux,2,"@Fireship, @theo"
+dev_tool,Greptile,Macroscope,2,"@Fireship, @theo"
+dev_tool,Greptile,JetBrains,2,"@Fireship, @matthew_berman"
+dev_tool,CodeRabbit,Infinite Red,2,"@ThePrimeTimeagen, @theo"
+consumer_hardware,ASUS,Sony,2,"@ShortCircuit, @briantong"
+dev_tool,CodeRabbit,Kernel,2,"@Fireship, @ThePrimeTimeagen"
+consumer_hardware,Anker,RingConn,2,"@briantong, @snazzy"
+consumer_hardware,ASUS,UGREEN,2,"@ShortCircuit, @briantong"
+consumer_hardware,ASUS,XREAL,2,"@briantong, @thetechchap"
+consumer_hardware,ASUS,dbrand,2,"@ShortCircuit, @briantong"
+dev_tool,Blacksmith,Namespace,2,"@Fireship, @ThePrimeTimeagen"
+dev_tool,CodeRabbit,Macroscope,2,"@Fireship, @theo"
+dev_tool,Blacksmith,Kernel,2,"@Fireship, @ThePrimeTimeagen"
+consumer_hardware,Anker,LG,2,"@HardwareCanucks, @petematheson"
+consumer_hardware,Anker,Lenovo,2,"@HardwareCanucks, @austinevans"
+consumer_hardware,Anker,MOFT,2,"@briantong, @petematheson"
+dev_tool,Clerk,Traycer,2,"@Fireship, @theo"
+consumer_hardware,Anker,OPPO,2,"@JerryRigEverything, @petematheson"
+consumer_hardware,ASUS,Roborock,2,"@briantong, @matthewmoniz"
+dev_tool,CodeRabbit,Mux,2,"@Fireship, @theo"
+dev_tool,Blacksmith,Clerk,2,"@Fireship, @theo"
+dev_tool,Apify,Greptile,2,"@Fireship, @theo"
+dev_tool,CodeRabbit,WorkOS,2,"@ThePrimeTimeagen, @theo"
+dev_tool,Clerk,Mux,2,"@Fireship, @theo"
+dev_tool,CodeRabbit,Traycer,2,"@Fireship, @theo"
+dev_tool,CodeRabbit,Superblocks,2,"@TechWithTim, @WesRoth"
+dev_tool,CodeRabbit,Supabase,2,"@DavidOndrej, @TechWithTim"
+consumer_hardware,ASUS,Huawei,2,"@matthewmoniz, @thetechchap"
+dev_tool,Blacksmith,Greptile,2,"@Fireship, @theo"
+consumer_hardware,ASUS,Plaud,2,"@ShortCircuit, @pauljlipsky"
+dev_tool,CodeRabbit,SerpApi,2,"@DavidOndrej, @Fireship"
+consumer_hardware,ASUS,NVIDIA,2,"@matthewmoniz, @thetechchap"
+dev_tool,CodeRabbit,Sentry,2,"@ThePrimeTimeagen, @theo"
+dev_tool,Blacksmith,Infinite Red,2,"@ThePrimeTimeagen, @theo"
+dev_tool,CodeRabbit,PostHog,2,"@DavidOndrej, @theo"
+dev_tool,CodeRabbit,Namespace,2,"@Fireship, @ThePrimeTimeagen"
+consumer_hardware,ASUS,LG,2,"@matthewmoniz, @thetechchap"
+consumer_hardware,ASUS,Lenovo,2,"@matthewmoniz, @thetechchap"
+consumer_hardware,LG,OPPO,2,"@petematheson, @thetechchap"
+dev_tool,Retool,Warp,2,"@Fireship, @mreflow"
+ai_tool,Genspark,HeyGen,2,"@TechWithTim, @WesRoth"
+ai_tool,Genspark,Granola,2,"@TechWithTim, @WesRoth"
+consumer_hardware,Sony,dbrand,2,"@ShortCircuit, @briantong"
+ai_tool,ElevenLabs,SpaceX AI (Grok),2,"@WesRoth, @matthew_berman"
+dev_tool,Mux,Traycer,2,"@Fireship, @theo"
+ai_tool,ElevenLabs,Higgsfield,2,"@WesRoth, @matthew_berman"
+consumer_hardware,Sony,UGREEN,2,"@ShortCircuit, @briantong"
+consumer_hardware,MOFT,TCL,2,"@briantong, @petematheson"
+ai_tool,ElevenLabs,Genspark,2,"@WesRoth, @matthew_berman"
+consumer_hardware,MOFT,UGREEN,2,"@briantong, @petematheson"
+consumer_hardware,MOFT,dbrand,2,"@briantong, @petematheson"
+consumer_hardware,NZXT,Razer,2,"@HardwareCanucks, @ShortCircuit"
+dev_tool,Sentry,WorkOS,2,"@ThePrimeTimeagen, @theo"
+consumer_hardware,TCL,UGREEN,2,"@briantong, @petematheson"
+consumer_hardware,OPPO,Paperlike,2,"@petematheson, @thetechchap"
+ai_tool,Accio,Viktor,2,"@TechWithTim, @matthew_berman"
+consumer_hardware,OPPO,dbrand,2,"@JerryRigEverything, @petematheson"
+ai_tool,Accio,MiniMax,2,"@DavidOndrej, @TechWithTim"
+ai_tool,Accio,Hyperagent,2,"@TechWithTim, @matthew_berman"
+hosting_cloud,Hostinger,here.now,2,"@TechWithTim, @matthew_berman"
+hosting_cloud,Railway,Render,2,"@Fireship, @theo"
+ai_tool,Accio,Genspark,2,"@TechWithTim, @matthew_berman"
+ai_tool,Abacus AI,SpaceX AI (Grok),2,"@WesRoth, @pauljlipsky"
+ai_tool,Abacus AI,Higgsfield,2,"@WesRoth, @pauljlipsky"
+productivity_saas,HubSpot,Zapier,2,"@TechWithTim, @pauljlipsky"
+ai_tool,Abacus AI,Genspark,2,"@WesRoth, @pauljlipsky"
+consumer_hardware,TCL,Torras,2,"@briantong, @petematheson"
+consumer_hardware,MOFT,Torras,2,"@briantong, @petematheson"
+consumer_hardware,Corsair,Razer,2,"@HardwareCanucks, @ShortCircuit"
+dev_tool,Apify,Clerk,2,"@Fireship, @theo"
+dev_tool,Apify,Blacksmith,2,"@Fireship, @theo"
+consumer_hardware,Torras,dbrand,2,"@briantong, @petematheson"
+dev_tool,Macroscope,Mux,2,"@Fireship, @theo"
+consumer_hardware,Torras,UGREEN,2,"@briantong, @petematheson"
+dev_tool,Macroscope,Traycer,2,"@Fireship, @theo"
+dev_tool,Kernel,Namespace,2,"@Fireship, @ThePrimeTimeagen"
+ai_tool,HeyGen,Higgsfield,2,"@TechWithTim, @WesRoth"
+consumer_hardware,Lenovo,NVIDIA,2,"@matthewmoniz, @thetechchap"
+ai_tool,Granola,Higgsfield,2,"@TechWithTim, @WesRoth"
+consumer_hardware,LG,Paperlike,2,"@petematheson, @thetechchap"
+ai_tool,Granola,HeyGen,2,"@TechWithTim, @WesRoth"
+ai_tool,Genspark,Wispr Flow,2,"@TechWithTim, @pauljlipsky"
+ai_tool,Higgsfield,MiniMax,2,"@DavidOndrej, @TechWithTim"
+consumer_hardware,TCL,dbrand,2,"@briantong, @petematheson"
+consumer_hardware,UGREEN,XREAL,1,@briantong
+consumer_hardware,Razer,dbrand,1,@ShortCircuit
+consumer_hardware,RingConn,Roborock,1,@briantong
+consumer_hardware,UGREEN,iFLYTEK,1,@petematheson
+consumer_hardware,Razer,UGREEN,1,@ShortCircuit
+consumer_hardware,XREAL,dbrand,1,@briantong
+consumer_hardware,dbrand,iFLYTEK,1,@petematheson
+consumer_hardware,Plaud,iFLYTEK,1,@pauljlipsky
+dev_tool,Blacksmith,PostHog,1,@theo
+dev_tool,Blacksmith,Retool,1,@Fireship
+consumer_hardware,Razer,Sony,1,@ShortCircuit
+consumer_hardware,RingConn,Sony,1,@briantong
+consumer_hardware,Plaud,dbrand,1,@ShortCircuit
+consumer_hardware,Plaud,UGREEN,1,@ShortCircuit
+dev_tool,Apify,Infinite Red,1,@theo
+consumer_hardware,Plaud,Sony,1,@ShortCircuit
+dev_tool,Blacksmith,SerpApi,1,@Fireship
+consumer_hardware,Plaud,Razer,1,@ShortCircuit
+consumer_hardware,Paperlike,iFLYTEK,1,@petematheson
+dev_tool,Apify,Kernel,1,@Fireship
+consumer_hardware,TCL,XREAL,1,@briantong
+dev_tool,Blacksmith,JetBrains,1,@Fireship
+consumer_hardware,RingConn,TCL,1,@briantong
+consumer_hardware,Speediance,dbrand,1,@austinevans
+dev_tool,Apify,Warp,1,@Fireship
+dev_tool,Apify,WorkOS,1,@theo
+dev_tool,Apify,Sentry,1,@theo
+consumer_hardware,Sony,XREAL,1,@briantong
+dev_tool,Apify,Retool,1,@Fireship
+dev_tool,Apify,Namespace,1,@Fireship
+consumer_hardware,TCL,iFLYTEK,1,@petematheson
+dev_tool,Blacksmith,Warp,1,@Fireship
+consumer_hardware,Torras,XREAL,1,@briantong
+consumer_hardware,Sony,Torras,1,@briantong
+consumer_hardware,Sony,TCL,1,@briantong
+consumer_hardware,Roborock,dbrand,1,@briantong
+consumer_hardware,Roborock,XREAL,1,@briantong
+consumer_hardware,Roborock,UGREEN,1,@briantong
+consumer_hardware,Roborock,Torras,1,@briantong
+consumer_hardware,Roborock,TCL,1,@briantong
+consumer_hardware,Roborock,Sony,1,@briantong
+consumer_hardware,Torras,iFLYTEK,1,@petematheson
+consumer_hardware,RingConn,dbrand,1,@briantong
+consumer_hardware,RingConn,XREAL,1,@briantong
+dev_tool,Apify,Superblocks,1,@TechWithTim
+consumer_hardware,RingConn,Torras,1,@briantong
+consumer_hardware,RingConn,UGREEN,1,@briantong
+ai_tool,Abacus AI,Anthropic,1,@pauljlipsky
+dev_tool,Clerk,Infinite Red,1,@theo
+dev_tool,PostHog,Supabase,1,@DavidOndrej
+dev_tool,PostHog,Sentry,1,@theo
+dev_tool,Namespace,WorkOS,1,@ThePrimeTimeagen
+dev_tool,Namespace,Warp,1,@Fireship
+dev_tool,Namespace,Traycer,1,@Fireship
+dev_tool,Namespace,SerpApi,1,@Fireship
+dev_tool,Namespace,Sentry,1,@ThePrimeTimeagen
+dev_tool,Namespace,Retool,1,@Fireship
+dev_tool,Mux,WorkOS,1,@theo
+dev_tool,Mux,Warp,1,@Fireship
+dev_tool,Mux,SerpApi,1,@Fireship
+dev_tool,Mux,Sentry,1,@theo
+dev_tool,Mux,Retool,1,@Fireship
+dev_tool,Mux,PostHog,1,@theo
+dev_tool,Mux,Namespace,1,@Fireship
+dev_tool,Macroscope,WorkOS,1,@theo
+dev_tool,Macroscope,Warp,1,@Fireship
+dev_tool,Macroscope,SerpApi,1,@Fireship
+dev_tool,Macroscope,Sentry,1,@theo
+dev_tool,Macroscope,Retool,1,@Fireship
+dev_tool,PostHog,SerpApi,1,@DavidOndrej
+dev_tool,PostHog,Traycer,1,@theo
+dev_tool,Macroscope,Namespace,1,@Fireship
+dev_tool,PostHog,WorkOS,1,@theo
+productivity_saas,Recall,Zapier,1,@matthew_berman
+productivity_saas,HubSpot,Make,1,@snazzy
+productivity_saas,Box,Zapier,1,@matthew_berman
+productivity_saas,Box,Recall,1,@matthew_berman
+lifestyle_other,Micro Center,Ridge,1,@austinevans
+lifestyle_other,Best Buy,Ridge,1,@mkbhd
+learning,Brilliant,boot.dev,1,@ColdFusion
+hosting_cloud,Hostinger,Render,1,@Fireship
+hosting_cloud,Hostinger,Railway,1,@Fireship
+dev_tool,Traycer,WorkOS,1,@theo
+dev_tool,Traycer,Warp,1,@Fireship
+dev_tool,Supabase,Superblocks,1,@TechWithTim
+dev_tool,SerpApi,Warp,1,@Fireship
+dev_tool,SerpApi,Traycer,1,@Fireship
+dev_tool,SerpApi,Supabase,1,@DavidOndrej
+dev_tool,Sentry,Traycer,1,@theo
+dev_tool,Sentry,Supabase,1,@codingwithlewis
+dev_tool,Retool,Traycer,1,@Fireship
+dev_tool,Retool,SerpApi,1,@Fireship
+dev_tool,Macroscope,PostHog,1,@theo
+dev_tool,Kernel,WorkOS,1,@ThePrimeTimeagen
+dev_tool,Clerk,JetBrains,1,@Fireship
+dev_tool,Infinite Red,Kernel,1,@ThePrimeTimeagen
+dev_tool,Greptile,Warp,1,@Fireship
+dev_tool,Greptile,SerpApi,1,@Fireship
+dev_tool,Greptile,Sentry,1,@theo
+dev_tool,Greptile,Retool,1,@Fireship
+dev_tool,Greptile,PostHog,1,@theo
+dev_tool,Greptile,Namespace,1,@Fireship
+dev_tool,Greptile,Kernel,1,@Fireship
+dev_tool,Greptile,Infinite Red,1,@theo
+dev_tool,CodeRabbit,Warp,1,@Fireship
+consumer_hardware,Paperlike,XREAL,1,@thetechchap
+dev_tool,CodeRabbit,Retool,1,@Fireship
+dev_tool,Clerk,WorkOS,1,@theo
+dev_tool,Clerk,Warp,1,@Fireship
+dev_tool,Clerk,SerpApi,1,@Fireship
+dev_tool,Clerk,Sentry,1,@theo
+dev_tool,Clerk,Retool,1,@Fireship
+dev_tool,Clerk,PostHog,1,@theo
+dev_tool,Clerk,Namespace,1,@Fireship
+dev_tool,Clerk,Kernel,1,@Fireship
+dev_tool,Greptile,WorkOS,1,@theo
+dev_tool,Infinite Red,Macroscope,1,@theo
+dev_tool,Kernel,Warp,1,@Fireship
+dev_tool,Infinite Red,Mux,1,@theo
+dev_tool,Kernel,Traycer,1,@Fireship
+dev_tool,Kernel,SerpApi,1,@Fireship
+dev_tool,Kernel,Sentry,1,@ThePrimeTimeagen
+dev_tool,Kernel,Retool,1,@Fireship
+dev_tool,Kernel,Mux,1,@Fireship
+dev_tool,Kernel,Macroscope,1,@Fireship
+dev_tool,JetBrains,Warp,1,@Fireship
+dev_tool,JetBrains,Traycer,1,@Fireship
+dev_tool,JetBrains,Superblocks,1,@TechWithTim
+dev_tool,JetBrains,Supabase,1,@TechWithTim
+dev_tool,JetBrains,SerpApi,1,@Fireship
+dev_tool,JetBrains,Retool,1,@Fireship
+dev_tool,JetBrains,Namespace,1,@Fireship
+dev_tool,JetBrains,Mux,1,@Fireship
+dev_tool,JetBrains,Macroscope,1,@Fireship
+dev_tool,JetBrains,Kernel,1,@Fireship
+dev_tool,Infinite Red,Traycer,1,@theo
+dev_tool,Infinite Red,PostHog,1,@theo
+dev_tool,Infinite Red,Namespace,1,@ThePrimeTimeagen
+consumer_hardware,Paperlike,dbrand,1,@petematheson
+consumer_hardware,MOFT,Paperlike,1,@petematheson
+consumer_hardware,Paperlike,UGREEN,1,@petematheson
+ai_tool,Higgsfield,Lovable,1,@WesRoth
+ai_tool,Lovable,Perplexity,1,@aliabdaal
+ai_tool,Lovable,OpenRouter,1,@Fireship
+ai_tool,Kimi,Mistral,1,@AllAboutAI
+ai_tool,Kimi,MiniMax,1,@DavidOndrej
+ai_tool,Hyperagent,Perplexity,1,@TechWithTim
+ai_tool,Hyperagent,OpenAI,1,@mreflow
+ai_tool,Hyperagent,MiniMax,1,@TechWithTim
+ai_tool,Hyperagent,Lovable,1,@Fireship
+ai_tool,Higgsfield,Perplexity,1,@TechWithTim
+ai_tool,Higgsfield,OpenRouter,1,@TechWithTim
+ai_tool,Higgsfield,Kimi,1,@DavidOndrej
+ai_tool,Granola,OpenRouter,1,@TechWithTim
+ai_tool,HeyGen,Wispr Flow,1,@TechWithTim
+ai_tool,HeyGen,Viktor,1,@TechWithTim
+ai_tool,HeyGen,SpaceX AI (Grok),1,@WesRoth
+ai_tool,HeyGen,Perplexity,1,@TechWithTim
+ai_tool,HeyGen,OpenRouter,1,@TechWithTim
+ai_tool,HeyGen,MiniMax,1,@TechWithTim
+ai_tool,HeyGen,Lovable,1,@WesRoth
+ai_tool,HeyGen,Hyperagent,1,@TechWithTim
+ai_tool,Granola,Viktor,1,@TechWithTim
+ai_tool,Granola,SpaceX AI (Grok),1,@WesRoth
+ai_tool,Lovable,SpaceX AI (Grok),1,@WesRoth
+ai_tool,Lovable,Wispr Flow,1,@aliabdaal
+ai_tool,MiniMax,OpenRouter,1,@TechWithTim
+ai_tool,MiniMax,Perplexity,1,@TechWithTim
+consumer_hardware,ASUS,MOFT,1,@briantong
+consumer_hardware,ASUS,Formlabs,1,@ShortCircuit
+consumer_hardware,ASUS,Fitnexa,1,@pauljlipsky
+consumer_hardware,ASUS,Corsair,1,@ShortCircuit
+consumer_hardware,ASUS,Anker,1,@briantong
+consumer_hardware,45Drives,dbrand,1,@ShortCircuit
+consumer_hardware,45Drives,UGREEN,1,@ShortCircuit
+consumer_hardware,45Drives,Sony,1,@ShortCircuit
+consumer_hardware,45Drives,Razer,1,@ShortCircuit
+consumer_hardware,45Drives,Plaud,1,@ShortCircuit
+consumer_hardware,45Drives,Omada,1,@ShortCircuit
+consumer_hardware,45Drives,NZXT,1,@ShortCircuit
+consumer_hardware,45Drives,Corsair,1,@ShortCircuit
+consumer_hardware,45Drives,ASUS,1,@ShortCircuit
+ai_tool,SpaceX AI (Grok),Wispr Flow,1,@pauljlipsky
+ai_tool,Perplexity,Viktor,1,@TechWithTim
+ai_tool,OpenRouter,Wispr Flow,1,@TechWithTim
+ai_tool,OpenRouter,Viktor,1,@TechWithTim
+ai_tool,OpenRouter,Perplexity,1,@TechWithTim
+ai_tool,MiniMax,Wispr Flow,1,@TechWithTim
+ai_tool,MiniMax,Viktor,1,@TechWithTim
+ai_tool,Granola,Perplexity,1,@TechWithTim
+ai_tool,Granola,MiniMax,1,@TechWithTim
+consumer_hardware,Paperlike,Torras,1,@petematheson
+ai_tool,Accio,OpenRouter,1,@TechWithTim
+ai_tool,Anthropic,Viktor,1,@pauljlipsky
+ai_tool,Anthropic,SpaceX AI (Grok),1,@pauljlipsky
+ai_tool,Anthropic,Mistral,1,@codingwithlewis
+ai_tool,Anthropic,Hyperagent,1,@pauljlipsky
+ai_tool,Anthropic,Higgsfield,1,@pauljlipsky
+ai_tool,Anthropic,Genspark,1,@pauljlipsky
+ai_tool,Anthropic,Devin,1,@codingwithlewis
+ai_tool,Accio,Wispr Flow,1,@TechWithTim
+ai_tool,Accio,SpaceX AI (Grok),1,@matthew_berman
+ai_tool,Accio,Perplexity,1,@TechWithTim
+ai_tool,Accio,Kimi,1,@DavidOndrej
+ai_tool,Granola,Mammouth,1,@snazzy
+ai_tool,Accio,HeyGen,1,@TechWithTim
+ai_tool,Accio,Granola,1,@TechWithTim
+ai_tool,Accio,ElevenLabs,1,@matthew_berman
+ai_tool,Accio,AssemblyAI,1,@TechWithTim
+ai_tool,Abacus AI,Wispr Flow,1,@pauljlipsky
+ai_tool,Abacus AI,Viktor,1,@pauljlipsky
+ai_tool,Abacus AI,Lovable,1,@WesRoth
+ai_tool,Abacus AI,Hyperagent,1,@pauljlipsky
+ai_tool,Abacus AI,HeyGen,1,@WesRoth
+ai_tool,Abacus AI,Granola,1,@WesRoth
+ai_tool,Anthropic,Wispr Flow,1,@pauljlipsky
+ai_tool,AssemblyAI,Genspark,1,@TechWithTim
+ai_tool,AssemblyAI,Granola,1,@TechWithTim
+ai_tool,AssemblyAI,HeyGen,1,@TechWithTim
+ai_tool,Granola,Lovable,1,@WesRoth
+ai_tool,Granola,Hyperagent,1,@TechWithTim
+ai_tool,Genspark,Perplexity,1,@TechWithTim
+ai_tool,Genspark,OpenRouter,1,@TechWithTim
+ai_tool,Genspark,OpenAI,1,@mreflow
+ai_tool,Genspark,MiniMax,1,@TechWithTim
+ai_tool,Genspark,Lovable,1,@WesRoth
+ai_tool,ElevenLabs,Viktor,1,@matthew_berman
+ai_tool,ElevenLabs,Lovable,1,@WesRoth
+ai_tool,ElevenLabs,Hyperagent,1,@matthew_berman
+ai_tool,ElevenLabs,HeyGen,1,@WesRoth
+ai_tool,ElevenLabs,Granola,1,@WesRoth
+ai_tool,Devin,Wispr Flow,1,@theo
+ai_tool,Devin,Mistral,1,@codingwithlewis
+ai_tool,AssemblyAI,Wispr Flow,1,@TechWithTim
+ai_tool,AssemblyAI,Viktor,1,@TechWithTim
+ai_tool,AssemblyAI,Perplexity,1,@TechWithTim
+ai_tool,AssemblyAI,OpenRouter,1,@TechWithTim
+ai_tool,AssemblyAI,MiniMax,1,@TechWithTim
+ai_tool,AssemblyAI,Hyperagent,1,@TechWithTim
+ai_tool,AssemblyAI,Higgsfield,1,@TechWithTim
+consumer_hardware,ASUS,NZXT,1,@ShortCircuit
+consumer_hardware,ASUS,OPPO,1,@thetechchap
+consumer_hardware,ASUS,Omada,1,@ShortCircuit
+consumer_hardware,Lenovo,NZXT,1,@HardwareCanucks
+consumer_hardware,MOFT,RingConn,1,@briantong
+ai_tool,Abacus AI,ElevenLabs,1,@WesRoth
+consumer_hardware,MOFT,OPPO,1,@petematheson
+consumer_hardware,Lenovo,dbrand,1,@austinevans
+consumer_hardware,Lenovo,XREAL,1,@thetechchap
+consumer_hardware,Lenovo,Speediance,1,@austinevans
+consumer_hardware,Lenovo,Roborock,1,@matthewmoniz
+consumer_hardware,Lenovo,Razer,1,@HardwareCanucks
+consumer_hardware,Lenovo,Paperlike,1,@thetechchap
+consumer_hardware,Lenovo,OPPO,1,@thetechchap
+consumer_hardware,LG,iFLYTEK,1,@petematheson
+consumer_hardware,ASUS,Paperlike,1,@thetechchap
+consumer_hardware,LG,dbrand,1,@petematheson
+consumer_hardware,LG,XREAL,1,@thetechchap
+consumer_hardware,LG,UGREEN,1,@petematheson
+consumer_hardware,LG,Torras,1,@petematheson
+consumer_hardware,LG,TCL,1,@petematheson
+consumer_hardware,LG,Roborock,1,@matthewmoniz
+consumer_hardware,LG,Razer,1,@HardwareCanucks
+consumer_hardware,LG,NZXT,1,@HardwareCanucks
+consumer_hardware,LG,MOFT,1,@petematheson
+consumer_hardware,Huawei,XREAL,1,@thetechchap
+consumer_hardware,MOFT,Roborock,1,@briantong
+consumer_hardware,MOFT,Sony,1,@briantong
+consumer_hardware,MOFT,XREAL,1,@briantong
+consumer_hardware,MOFT,iFLYTEK,1,@petematheson
+consumer_hardware,Paperlike,TCL,1,@petematheson
+consumer_hardware,Omada,dbrand,1,@ShortCircuit
+consumer_hardware,Omada,UGREEN,1,@ShortCircuit
+consumer_hardware,Omada,Sony,1,@ShortCircuit
+consumer_hardware,Omada,RingConn,1,@snazzy
+consumer_hardware,Omada,Razer,1,@ShortCircuit
+consumer_hardware,Omada,Plaud,1,@ShortCircuit
+consumer_hardware,OPPO,iFLYTEK,1,@petematheson
+consumer_hardware,OPPO,XREAL,1,@thetechchap
+consumer_hardware,OPPO,UGREEN,1,@petematheson
+consumer_hardware,OPPO,Torras,1,@petematheson
+consumer_hardware,OPPO,TCL,1,@petematheson
+consumer_hardware,NZXT,dbrand,1,@ShortCircuit
+consumer_hardware,NZXT,UGREEN,1,@ShortCircuit
+consumer_hardware,NZXT,Sony,1,@ShortCircuit
+consumer_hardware,NZXT,Plaud,1,@ShortCircuit
+consumer_hardware,NZXT,Omada,1,@ShortCircuit
+consumer_hardware,NVIDIA,XREAL,1,@thetechchap
+consumer_hardware,NVIDIA,Roborock,1,@matthewmoniz
+consumer_hardware,NVIDIA,Paperlike,1,@thetechchap
+consumer_hardware,NVIDIA,OPPO,1,@thetechchap
+consumer_hardware,Huawei,Roborock,1,@matthewmoniz
+consumer_hardware,Huawei,Paperlike,1,@thetechchap
+consumer_hardware,Huawei,OPPO,1,@thetechchap
+consumer_hardware,Corsair,Sony,1,@ShortCircuit
+consumer_hardware,Corsair,Omada,1,@ShortCircuit
+consumer_hardware,Corsair,Lenovo,1,@HardwareCanucks
+consumer_hardware,Corsair,LG,1,@HardwareCanucks
+consumer_hardware,Corsair,Formlabs,1,@ShortCircuit
+consumer_hardware,Anker,iFLYTEK,1,@petematheson
+consumer_hardware,Anker,XREAL,1,@briantong
+consumer_hardware,Anker,Speediance,1,@austinevans
+consumer_hardware,Anker,Sony,1,@briantong
+consumer_hardware,Anker,Roborock,1,@briantong
+consumer_hardware,Anker,Razer,1,@HardwareCanucks
+consumer_hardware,Anker,Paperlike,1,@petematheson
+consumer_hardware,Anker,Omada,1,@snazzy
+consumer_hardware,Anker,NZXT,1,@HardwareCanucks
+consumer_hardware,Anker,Hisense,1,@petematheson
+consumer_hardware,Anker,Fitnexa,1,@snazzy
+consumer_hardware,Anker,Corsair,1,@HardwareCanucks
+consumer_hardware,ASUS,iFLYTEK,1,@pauljlipsky
+consumer_hardware,ASUS,Torras,1,@briantong
+consumer_hardware,ASUS,TCL,1,@briantong
+consumer_hardware,ASUS,RingConn,1,@briantong
+consumer_hardware,ASUS,Razer,1,@ShortCircuit
+consumer_hardware,Corsair,Plaud,1,@ShortCircuit
+consumer_hardware,Corsair,UGREEN,1,@ShortCircuit
+consumer_hardware,Hisense,iFLYTEK,1,@petematheson
+consumer_hardware,Corsair,dbrand,1,@ShortCircuit
+consumer_hardware,Hisense,dbrand,1,@petematheson
+consumer_hardware,Hisense,UGREEN,1,@petematheson
+consumer_hardware,Hisense,Torras,1,@petematheson
+consumer_hardware,Hisense,TCL,1,@petematheson
+consumer_hardware,Hisense,Speediance,1,@tld
+consumer_hardware,Hisense,Paperlike,1,@petematheson
+consumer_hardware,Hisense,OPPO,1,@petematheson
+consumer_hardware,Hisense,MOFT,1,@petematheson
+consumer_hardware,Hisense,LG,1,@petematheson
+consumer_hardware,Google,Torras,1,@beccafarsace
+consumer_hardware,Formlabs,dbrand,1,@ShortCircuit
+consumer_hardware,Formlabs,UGREEN,1,@ShortCircuit
+consumer_hardware,Formlabs,Sony,1,@ShortCircuit
+consumer_hardware,Formlabs,Razer,1,@ShortCircuit
+consumer_hardware,Formlabs,Plaud,1,@ShortCircuit
+consumer_hardware,Formlabs,Omada,1,@ShortCircuit
+consumer_hardware,Formlabs,NZXT,1,@ShortCircuit
+consumer_hardware,Fitnexa,iFLYTEK,1,@pauljlipsky
+consumer_hardware,Fitnexa,RingConn,1,@snazzy
+consumer_hardware,Fitnexa,Plaud,1,@pauljlipsky
+consumer_hardware,Fitnexa,Omada,1,@snazzy
+vpn_security,Bitdefender,NordVPN,1,@NetworkChuck

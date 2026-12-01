@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ b.client }} · Sponsor Scout</title></head>
+<body style="margin:0;padding:0;background:#f0efec;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#0b0b0b;">
+{% set q = "font-size:17px;font-weight:700;margin:0 0 4px 0;" %}
+{% set a = "font-size:14px;line-height:1.5;margin:0 0 10px 0;color:#2b2a28;" %}
+{% set th = "padding:6px 5px;border-bottom:1px solid #e4e3df;color:#52514e;font-size:10.5px;text-transform:uppercase;letter-spacing:.3px;text-align:left;" %}
+{% set td = "padding:7px 5px;border-bottom:1px solid #f0efec;font-size:12.5px;vertical-align:top;" %}
+{% set badge = {"Available": ("#e6f4ec", "#0f6b3f"), "Worked with a competitor": ("#eaf1fb", "#1c5cab"), "Unproven": ("#f2f1ee", "#52514e"),
+                "Crowded": ("#fdf3ec", "#b5420f"), "With a competitor recently": ("#fbeaea", "#a52a2a")} %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f0efec;"><tr><td align="center" style="padding:20px 10px;">
+<table role="presentation" width="640" cellpadding="0" cellspacing="0" style="max-width:640px;width:100%;background:#fcfcfb;border-radius:8px;">
+
+  <!-- Header -->
+  <tr><td style="padding:26px 28px 4px 28px;">
+    <div style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#52514e;">Sponsor Scout · {{ cadence }} update for {{ b.client }}</div>
+    <div style="font-size:21px;font-weight:700;line-height:1.3;margin-top:6px;">{{ headline }}</div>
+    <div style="font-size:12px;color:#52514e;margin-top:6px;">{{ period }} · {{ b.client_description }} · competitors: {{ b.competitors | join(", ") }}</div>
+  </td></tr>
+
+  <!-- Q1 -->
+  <tr><td style="padding:22px 28px 0 28px;">
+    <div style="{{ q }}">1. Who should we contact?</div>
+    <div style="{{ a }}"><b>{{ available | length }} creators are a good fit and free of competitors right now.</b> Start with {{ available[:3] | map(attribute="creator") | join(", ") }}.</div>
+    <img src="{{ img('d4_creator_shortlist.png') }}" width="584" alt="Available creators ranked by fit score" style="width:100%;max-width:584px;height:auto;display:block;border:0;">
+  </td></tr>
+
+  <!-- Full list -->
+  <tr><td style="padding:14px 28px 0 28px;">
+    <div style="font-size:14px;font-weight:700;margin-bottom:6px;">Full creator list ({{ b.creator_list | length }})</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+      <tr><td style="{{ th }}">Creator</td><td style="{{ th }}">Status</td><td style="{{ th }}text-align:right;">Fit</td>
+          <td style="{{ th }}text-align:right;">Viewers like ads</td><td style="{{ th }}">Ad segment views</td><td style="{{ th }}">Brand video views</td><td style="{{ th }}">Last competitor deal</td></tr>
+      {% for c in b.creator_list %}{% set bg, fg = badge[c.status] %}
+      <tr>
+        <td style="{{ td }}"><a href="https://www.youtube.com/{{ c.handle }}" style="color:#0b0b0b;font-weight:600;text-decoration:none;">{{ c.creator }}</a><br>
+          <span style="font-size:11px;color:#52514e;">{{ c.subscribers }} · {{ c.niche }}</span></td>
+        <td style="{{ td }}"><span style="background:{{ bg }};color:{{ fg }};font-size:10.5px;font-weight:600;padding:2px 6px;border-radius:9px;white-space:nowrap;">{{ c.status }}</span></td>
+        <td style="{{ td }}text-align:right;">{{ c.fit_score if c.fit_score is not none else "–" }}</td>
+        <td style="{{ td }}text-align:right;">{{ (c.viewers_positive_pct ~ "%") if c.viewers_positive_pct is not none else "–" }}</td>
+        <td style="{{ td }}font-size:11.5px;white-space:nowrap;">{{ c.ad_segment_views }}</td>
+        <td style="{{ td }}font-size:11.5px;white-space:nowrap;">{{ c.brand_video_views }}</td>
+        <td style="{{ td }}color:#52514e;">{{ c.last_competitor_deal or "none" }}</td>
+      </tr>{% endfor %}
+    </table>
+    <div style="font-size:11px;color:#52514e;margin-top:6px;line-height:1.45;">
+      <b>Fit</b> 0–100 (reach, engagement, viewer reaction, availability, consistency). <b>Viewers like ads</b>: share of positive comments about sponsors (10+ comments). <b>Ad segment / brand video views</b>: how videos with a short sponsor read, or videos entirely about a brand, did vs that creator's usual views (needs 3+ videos; the number after · is how many videos).
+      <b>Crowded</b> = 8+ AI-tool sponsors in 6 months. <b>With a competitor recently</b> = a competitor deal in the last 60 days. "–" = not enough data.
+    </div>
+  </td></tr>
+
+  <!-- Q2 -->
+  <tr><td style="padding:24px 28px 0 28px;">
+    <div style="{{ q }}">2. Which YouTubers are our competitors using?</div>
+    {% set new = b.new_competitor_deals_7d if cadence == "weekly" else b.new_competitor_deals_30d %}
+    <div style="background:#eef4fc;border-radius:4px;padding:8px 12px;margin:0 0 10px 0;font-size:13.5px;line-height:1.5;">
+      <b>🆕 New this {{ "week" if cadence == "weekly" else "month" }}:</b>
+      {% if new %}{% for d in new %}{{ d.competitor }} → <b>{{ d.creator }}</b> ({{ d.subscribers }}, {{ d.deal }}, {{ d.date }}){% if not loop.last %} · {% endif %}{% endfor %}
+      {% else %}no new competitor deals.{% endif %}
+    </div>
+    <div style="{{ a }}">{% for c in b.competitor_summary if c.creators %}<b>{{ c.competitor }}</b>: {{ c.creators }} creator{{ "s" if c.creators != 1 }} ({{ c.size_range }}), mostly {{ c.niches | lower }}, {{ c.deal }}. Typical deal: {{ c.offers }}.<br>{% endfor %}
+      {% set quiet = b.competitor_summary | selectattr("creators", "equalto", 0) | map(attribute="competitor") | list %}{% if quiet %}<span style="color:#52514e;">{{ quiet | join(" and ") }}: not sponsoring on YouTube.</span>{% endif %}</div>
+    <img src="{{ img('d1_competitor_reach.png') }}" width="584" alt="Creators per competitor" style="width:100%;max-width:584px;height:auto;display:block;border:0;">
+  </td></tr>
+
+  <!-- Q3 -->
+  <tr><td style="padding:24px 28px 0 28px;">
+    <div style="{{ q }}">3. Is it working for them?</div>
+    <div style="{{ a }}"><b>Mostly yes, on views:</b> {{ worked }} of {{ results | length }} competitor-sponsored creators got at least their usual views. Weakest: {{ weakest }}.
+      <span style="color:#52514e;">Views show reach, not sales or sign-ups.</span></div>
+    <img src="{{ img('d2_competitor_results.png') }}" width="584" alt="Competitor sponsored videos vs creators' usual views" style="width:100%;max-width:584px;height:auto;display:block;border:0;">
+  </td></tr>
+
+  <!-- Q4 -->
+  <tr><td style="padding:24px 28px 0 28px;">
+    <div style="{{ q }}">4. How do viewers react to ads like ours?</div>
+    <div style="{{ a }}"><b>Mixed, and it depends on the brand.</b> Across AI-tool sponsor reads, {{ best }} drew the warmest reactions and {{ worst }} the most pushback.
+      {% for c in b.competitor_summary if c.creators %}{{ c.competitor }}: {{ c.reaction }}. {% endfor %}</div>
+    <img src="{{ img('d3_category_reactions.png') }}" width="584" alt="Viewer reactions to AI-tool sponsor reads" style="width:100%;max-width:584px;height:auto;display:block;border:0;">
+  </td></tr>
+
+  <!-- Q5 -->
+  <tr><td style="padding:24px 28px 0 28px;">
+    <div style="{{ q }}">5. What should we watch out for?</div>
+    <div style="background:#fdf3ec;border-left:4px solid #eb6834;border-radius:4px;padding:10px 14px;font-size:14px;line-height:1.5;">
+      ⚠️ {{ b.watch_out }}<br>⚠️ Avoid crowded creators ({{ crowded | join(", ") }}): their viewers already see many AI-tool ads.<br>
+      💡 Prefer a short ad segment over a whole sponsored video: in our data, ad segments kept the creator's usual audience, while dedicated videos got about 43% fewer views.
+    </div>
+  </td></tr>
+
+  <!-- Footer -->
+  <tr><td style="padding:22px 28px 26px 28px;font-size:11px;line-height:1.55;color:#52514e;">
+    {{ cadence_note }}<br>
+    How it works: public YouTube videos from {{ tracked }} tech creators, plus a YouTube search for your competitors' sponsorships ({{ b.competitor_videos_seen }} competitor videos found, each double-checked by AI).
+    Sponsors detected with checked rules (91% accurate); brands, viewer reactions and niches labelled by Claude (93–98% accurate in hand checks). We can't see prices, clicks or sales.
+  </td></tr>
+
+</table></td></tr></table>
+</body></html>

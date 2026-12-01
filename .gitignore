@@ -1,0 +1,17 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Raw data (YouTube terms: don't publish raw API data)
+data/raw/
+*.db
+*.sqlite
+
+# OS / editor
+.DS_Store
+.ipynb_checkpoints/

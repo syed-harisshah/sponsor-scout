@@ -1,0 +1,138 @@
+{
+  "dataset": {
+    "creators": 42,
+    "long_form_videos": 1655,
+    "comments_collected": 128125,
+    "window": "1 Jun - 29 Nov 2026"
+  },
+  "sponsorship_rate": {
+    "sponsored_videos": 1099,
+    "pct_sponsored": 66,
+    "named_sponsor_but_paid_box_not_ticked_pct": 41
+  },
+  "view_effect_vs_unsponsored": {
+    "ad_segment_pct": -6,
+    "ad_segment_clear_difference": false,
+    "dedicated_video_pct": -43,
+    "dedicated_range_pct": [
+      -54,
+      -29
+    ],
+    "dedicated_clear_difference": true
+  },
+  "sponsors": {
+    "sponsorships": 1019,
+    "brands": 309,
+    "ai_tool_sponsorships": 191,
+    "ai_tool_pct": 19,
+    "vpn_security_pct": 3,
+    "top_brands": [
+      {
+        "brand": "CodeRabbit",
+        "creators": 10,
+        "videos": 38
+      },
+      {
+        "brand": "Wispr Flow",
+        "creators": 10,
+        "videos": 21
+      },
+      {
+        "brand": "Hostinger",
+        "creators": 7,
+        "videos": 31
+      },
+      {
+        "brand": "dbrand",
+        "creators": 6,
+        "videos": 14
+      },
+      {
+        "brand": "Anker",
+        "creators": 6,
+        "videos": 10
+      }
+    ],
+    "hostinger_negative_comment_pct": 80
+  },
+  "viewer_reception_pct": {
+    "ai": {
+      "positive": 24,
+      "negative": 56
+    },
+    "consumer_tech": {
+      "positive": 39,
+      "negative": 40
+    },
+    "developer": {
+      "positive": 51,
+      "negative": 29
+    },
+    "productivity": {
+      "positive": 40,
+      "negative": 35
+    }
+  },
+  "client": "fictional AI productivity app",
+  "shortlist_recommended": [
+    {
+      "recommended_rank": 1,
+      "creator": "@ByteByteGo",
+      "segment": "developer",
+      "shortlist_score_0_100": 68,
+      "ai_tool_competitors": 0
+    },
+    {
+      "recommended_rank": 2,
+      "creator": "@ThePrimeTimeagen",
+      "segment": "developer",
+      "shortlist_score_0_100": 66,
+      "ai_tool_competitors": 1
+    },
+    {
+      "recommended_rank": 3,
+      "creator": "@JeffGeerling",
+      "segment": "developer",
+      "shortlist_score_0_100": 63,
+      "ai_tool_competitors": 0
+    },
+    {
+      "recommended_rank": 4,
+      "creator": "@mreflow",
+      "segment": "ai",
+      "shortlist_score_0_100": 63,
+      "ai_tool_competitors": 6
+    }
+  ],
+  "most_crowded_creators": [
+    {
+      "creator": "@TechWithTim",
+      "ai_tool_sponsors_6m": 20,
+      "overall_shortlist_rank": 25,
+      "out_of": 25
+    },
+    {
+      "creator": "@pauljlipsky",
+      "ai_tool_sponsors_6m": 18,
+      "overall_shortlist_rank": 18,
+      "out_of": 25
+    },
+    {
+      "creator": "@matthew_berman",
+      "ai_tool_sponsors_6m": 10,
+      "overall_shortlist_rank": 16,
+      "out_of": 25
+    },
+    {
+      "creator": "@WesRoth",
+      "ai_tool_sponsors_6m": 9,
+      "overall_shortlist_rank": 19,
+      "out_of": 25
+    }
+  ],
+  "accuracy": {
+    "sponsor_detection_holdout_accuracy_pct": 91,
+    "brand_extraction_pct": 94,
+    "comment_labels_all_correct_pct": 93
+  }
+}

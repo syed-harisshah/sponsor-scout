@@ -1,0 +1,310 @@
+brand,category,creators,videos,creator_list,videos_per_creator
+CodeRabbit,dev_tool,10,38,"@theo (13), @Fireship (7), @DavidOndrej (5), @ThePrimeTimeagen (4), @matthew_berman (2), @ByteByteGo (2), @pauljlipsky (2), @NetworkChuck (1), @TechWithTim (1), @WesRoth (1)",3.8
+Wispr Flow,ai_tool,10,21,"@aliabdaal (5), @pauljlipsky (4), @ColdFusion (3), @JeffSu (2), @toolfinderhq (2), @theo (1), @Mrwhosetheboss (1), @snazzy (1), @TechWithTim (1), @odysseas__ (1)",2.1
+Hostinger,hosting_cloud,7,31,"@TechWithTim (9), @DavidOndrej (9), @WesRoth (4), @NetworkChuck (4), @Fireship (2), @matthew_berman (2), @AllAboutAI (1)",4.4
+dbrand,consumer_hardware,6,14,"@JerryRigEverything (6), @ShortCircuit (3), @mkbhd (2), @austinevans (1), @petematheson (1), @briantong (1)",2.3
+Anker,consumer_hardware,6,10,"@briantong (3), @JerryRigEverything (3), @austinevans (1), @petematheson (1), @HardwareCanucks (1), @snazzy (1)",1.7
+Granola,ai_tool,5,19,"@toolfinderhq (13), @TechWithTim (3), @JeffSu (1), @snazzy (1), @WesRoth (1)",3.8
+Genspark,ai_tool,5,14,"@WesRoth (5), @mreflow (4), @pauljlipsky (2), @TechWithTim (2), @matthew_berman (1)",2.8
+Higgsfield,ai_tool,5,14,"@pauljlipsky (6), @WesRoth (3), @matthew_berman (3), @TechWithTim (1), @DavidOndrej (1)",2.8
+Hyperagent,ai_tool,5,13,"@mreflow (5), @Fireship (4), @pauljlipsky (2), @TechWithTim (1), @matthew_berman (1)",2.6
+ASUS,consumer_hardware,5,11,"@ShortCircuit (5), @thetechchap (2), @matthewmoniz (2), @pauljlipsky (1), @briantong (1)",2.2
+LG,consumer_hardware,5,8,"@matthewmoniz (3), @thetechchap (2), @Mrwhosetheboss (1), @HardwareCanucks (1), @petematheson (1)",1.6
+Zapier,productivity_saas,4,17,"@matthew_berman (9), @austinevans (5), @pauljlipsky (2), @TechWithTim (1)",4.2
+HubSpot,productivity_saas,4,9,"@TechWithTim (5), @JeffSu (2), @snazzy (1), @pauljlipsky (1)",2.2
+SpaceX AI (Grok),ai_tool,4,9,"@pauljlipsky (3), @WesRoth (2), @ThePrimeTimeagen (2), @matthew_berman (2)",2.2
+Lenovo,consumer_hardware,4,6,"@matthewmoniz (2), @thetechchap (2), @austinevans (1), @HardwareCanucks (1)",1.5
+Apify,dev_tool,4,4,"@DavidOndrej (1), @TechWithTim (1), @theo (1), @Fireship (1)",1.0
+Blacksmith,dev_tool,3,18,"@theo (12), @Fireship (4), @ThePrimeTimeagen (2)",6.0
+Sentry,dev_tool,3,13,"@ThePrimeTimeagen (11), @codingwithlewis (1), @theo (1)",4.3
+Brilliant,learning,3,11,"@ColdFusion (7), @TheCodingSloth (3), @aliabdaal (1)",3.7
+Greptile,dev_tool,3,10,"@theo (5), @matthew_berman (3), @Fireship (2)",3.3
+JetBrains,dev_tool,3,10,"@TechWithTim (5), @Fireship (3), @matthew_berman (2)",3.3
+Saily,hosting_cloud,3,9,"@ShortCircuit (6), @JerryRigEverything (2), @austinevans (1)",3.0
+Plaud,consumer_hardware,3,8,"@ShortCircuit (3), @ColdFusion (3), @pauljlipsky (2)",2.7
+Ridge,lifestyle_other,3,7,"@mkbhd (4), @JerryRigEverything (2), @austinevans (1)",2.3
+boot.dev,learning,3,7,"@TechWithTim (5), @ShortCircuit (1), @ColdFusion (1)",2.3
+Supabase,dev_tool,3,6,"@DavidOndrej (3), @TechWithTim (2), @codingwithlewis (1)",2.0
+UGREEN,consumer_hardware,3,5,"@briantong (2), @petematheson (2), @ShortCircuit (1)",1.7
+Anthropic,ai_tool,3,4,"@pauljlipsky (2), @saradietschy (1), @codingwithlewis (1)",1.3
+Micro Center,lifestyle_other,3,4,"@austinevans (2), @JeffGeerling (1), @NetworkChuck (1)",1.3
+OPPO,consumer_hardware,3,4,"@thetechchap (2), @JerryRigEverything (1), @petematheson (1)",1.3
+SerpApi,dev_tool,3,4,"@AllAboutAI (2), @Fireship (1), @DavidOndrej (1)",1.3
+Torras,consumer_hardware,3,4,"@beccafarsace (2), @briantong (1), @petematheson (1)",1.3
+Accio,ai_tool,3,3,"@matthew_berman (1), @TechWithTim (1), @DavidOndrej (1)",1.0
+Lovable,ai_tool,3,3,"@WesRoth (1), @aliabdaal (1), @Fireship (1)",1.0
+NVIDIA,consumer_hardware,3,3,"@matthew_berman (1), @thetechchap (1), @matthewmoniz (1)",1.0
+Viktor,ai_tool,3,3,"@pauljlipsky (1), @TechWithTim (1), @matthew_berman (1)",1.0
+WorkOS,dev_tool,2,26,"@theo (18), @ThePrimeTimeagen (8)",13.0
+here.now,hosting_cloud,2,10,"@matthew_berman (7), @TechWithTim (3)",5.0
+Namespace,dev_tool,2,9,"@ThePrimeTimeagen (7), @Fireship (2)",4.5
+PostHog,dev_tool,2,8,"@DavidOndrej (6), @theo (2)",4.0
+Razer,consumer_hardware,2,8,"@HardwareCanucks (5), @ShortCircuit (3)",4.0
+Clerk,dev_tool,2,7,"@theo (6), @Fireship (1)",3.5
+Abacus AI,ai_tool,2,6,"@pauljlipsky (5), @WesRoth (1)",3.0
+Infinite Red,dev_tool,2,6,"@theo (4), @ThePrimeTimeagen (2)",3.0
+Macroscope,dev_tool,2,6,"@theo (4), @Fireship (2)",3.0
+Railway,hosting_cloud,2,6,"@Fireship (4), @theo (2)",3.0
+Box,productivity_saas,2,5,"@matthew_berman (4), @mreflow (1)",2.5
+G2i,productivity_saas,2,5,"@ThePrimeTimeagen (3), @theo (2)",2.5
+OpenAI,ai_tool,2,5,"@mreflow (4), @NetworkChuck (1)",2.5
+OpenRouter,ai_tool,2,5,"@TechWithTim (3), @Fireship (2)",2.5
+Bitdefender,vpn_security,2,4,"@ShortCircuit (2), @NetworkChuck (2)",2.0
+Corsair,consumer_hardware,2,4,"@ShortCircuit (3), @HardwareCanucks (1)",2.0
+Fitnexa,consumer_hardware,2,4,"@snazzy (3), @pauljlipsky (1)",2.0
+Kernel,dev_tool,2,4,"@ThePrimeTimeagen (3), @Fireship (1)",2.0
+Mux,dev_tool,2,4,"@theo (2), @Fireship (2)",2.0
+Proton,productivity_saas,2,4,"@ShortCircuit (2), @matthewmoniz (2)",2.0
+REDMAGIC,gaming_entertainment,2,4,"@ShortCircuit (3), @JerryRigEverything (1)",2.0
+Roborock,consumer_hardware,2,4,"@briantong (2), @matthewmoniz (2)",2.0
+AssemblyAI,ai_tool,2,3,"@aiexplained-official (2), @TechWithTim (1)",1.5
+Epidemic Sound,productivity_saas,2,3,"@beccafarsace (2), @aliabdaal (1)",1.5
+Kimi,ai_tool,2,3,"@DavidOndrej (2), @AllAboutAI (1)",1.5
+Mammouth,ai_tool,2,3,"@ColdFusion (2), @snazzy (1)",1.5
+NordVPN,vpn_security,2,3,"@NetworkChuck (2), @JerryRigEverything (1)",1.5
+Omada,consumer_hardware,2,3,"@ShortCircuit (2), @snazzy (1)",1.5
+Perplexity,ai_tool,2,3,"@aliabdaal (2), @TechWithTim (1)",1.5
+Sony,consumer_hardware,2,3,"@ShortCircuit (2), @briantong (1)",1.5
+Superblocks,dev_tool,2,3,"@TechWithTim (2), @WesRoth (1)",1.5
+TCL,consumer_hardware,2,3,"@briantong (2), @petematheson (1)",1.5
+45Drives,consumer_hardware,2,2,"@ShortCircuit (1), @JeffGeerling (1)",1.0
+Best Buy,lifestyle_other,2,2,"@mkbhd (1), @beccafarsace (1)",1.0
+Devin,ai_tool,2,2,"@codingwithlewis (1), @theo (1)",1.0
+ElevenLabs,ai_tool,2,2,"@WesRoth (1), @matthew_berman (1)",1.0
+Formlabs,consumer_hardware,2,2,"@JeffGeerling (1), @ShortCircuit (1)",1.0
+Google,consumer_hardware,2,2,"@saradietschy (1), @beccafarsace (1)",1.0
+HeyGen,ai_tool,2,2,"@WesRoth (1), @TechWithTim (1)",1.0
+Hisense,consumer_hardware,2,2,"@petematheson (1), @tld (1)",1.0
+Huawei,consumer_hardware,2,2,"@thetechchap (1), @matthewmoniz (1)",1.0
+LiberNovo,lifestyle_other,2,2,"@odysseas__ (1), @ShortCircuit (1)",1.0
+MOFT,consumer_hardware,2,2,"@petematheson (1), @briantong (1)",1.0
+Make,productivity_saas,2,2,"@WesRoth (1), @snazzy (1)",1.0
+MiniMax,ai_tool,2,2,"@DavidOndrej (1), @TechWithTim (1)",1.0
+Mistral,ai_tool,2,2,"@AllAboutAI (1), @codingwithlewis (1)",1.0
+NZXT,consumer_hardware,2,2,"@HardwareCanucks (1), @ShortCircuit (1)",1.0
+Paperlike,consumer_hardware,2,2,"@petematheson (1), @thetechchap (1)",1.0
+Recall,productivity_saas,2,2,"@matthew_berman (1), @TiagoForte (1)",1.0
+Render,hosting_cloud,2,2,"@theo (1), @Fireship (1)",1.0
+Retool,dev_tool,2,2,"@Fireship (1), @mreflow (1)",1.0
+RingConn,consumer_hardware,2,2,"@briantong (1), @snazzy (1)",1.0
+Speediance,consumer_hardware,2,2,"@tld (1), @austinevans (1)",1.0
+Traycer,dev_tool,2,2,"@Fireship (1), @theo (1)",1.0
+Warp,dev_tool,2,2,"@mreflow (1), @Fireship (1)",1.0
+XREAL,consumer_hardware,2,2,"@thetechchap (1), @briantong (1)",1.0
+iFLYTEK,consumer_hardware,2,2,"@pauljlipsky (1), @petematheson (1)",1.0
+Lambda,hosting_cloud,1,41,@TwoMinutePapers (41),41.0
+Browserbase,dev_tool,1,17,@theo (17),17.0
+Depot,dev_tool,1,11,@theo (11),11.0
+Linear,productivity_saas,1,11,@ThePrimeTimeagen (11),11.0
+Setapp,productivity_saas,1,11,@toolfinderhq (11),11.0
+DataCamp,learning,1,10,@TechWithTim (10),10.0
+MSI,consumer_hardware,1,9,@ShortCircuit (9),9.0
+MagBak,consumer_hardware,1,6,@petematheson (6),6.0
+PlanetScale,dev_tool,1,6,@ThePrimeTimeagen (6),6.0
+Private Internet Access,vpn_security,1,6,@ShortCircuit (6),6.0
+War Thunder,gaming_entertainment,1,6,@ShortCircuit (6),6.0
+Weights & Biases,dev_tool,1,6,@TwoMinutePapers (6),6.0
+General Translation,dev_tool,1,5,@theo (5),5.0
+Jawa,consumer_hardware,1,5,@ShortCircuit (5),5.0
+ThreatLocker,vpn_security,1,4,@NetworkChuck (4),4.0
+Aqara,consumer_hardware,1,3,@briantong (3),3.0
+Artlist,ai_tool,1,3,@mreflow (3),3.0
+Convex,dev_tool,1,3,@theo (3),3.0
+DigitalOcean,hosting_cloud,1,3,@matthew_berman (3),3.0
+Eight Sleep,lifestyle_other,1,3,@matthew_berman (3),3.0
+ImageKit,dev_tool,1,3,@TechWithTim (3),3.0
+Incogni,vpn_security,1,3,@petematheson (3),3.0
+Manychat,productivity_saas,1,3,@aliabdaal (3),3.0
+MindsHub,ai_tool,1,3,@TechWithTim (3),3.0
+Mobbin,dev_tool,1,3,@Fireship (3),3.0
+Optimizely,productivity_saas,1,3,@mreflow (3),3.0
+Phanteks,consumer_hardware,1,3,@HardwareCanucks (3),3.0
+Raycon,consumer_hardware,1,3,@ColdFusion (3),3.0
+Thermaltake,consumer_hardware,1,3,@HardwareCanucks (3),3.0
+Twingate,vpn_security,1,3,@NetworkChuck (3),3.0
+i10x,ai_tool,1,3,@pauljlipsky (3),3.0
+Acer,consumer_hardware,1,2,@matthewmoniz (2),2.0
+Akiflow,productivity_saas,1,2,@toolfinderhq (2),2.0
+Base44,ai_tool,1,2,@TechWithTim (2),2.0
+BlueDot Impact,learning,1,2,@Fireship (2),2.0
+Bright Data,dev_tool,1,2,@TechWithTim (2),2.0
+Cursor,dev_tool,1,2,@ThePrimeTimeagen (2),2.0
+DNSimple,hosting_cloud,1,2,@theo (2),2.0
+Firecrawl,ai_tool,1,2,@theo (2),2.0
+Flare,vpn_security,1,2,@NetworkChuck (2),2.0
+Fyxer,productivity_saas,1,2,@toolfinderhq (2),2.0
+INMO,consumer_hardware,1,2,@ShortCircuit (2),2.0
+Insta360,consumer_hardware,1,2,@thetechchap (2),2.0
+Intel,consumer_hardware,1,2,@matthewmoniz (2),2.0
+Kortex,ai_tool,1,2,@pauljlipsky (2),2.0
+Kylon,unknown,1,2,@matthew_berman (2),2.0
+Magic Patterns,ai_tool,1,2,@theo (2),2.0
+Montech,consumer_hardware,1,2,@HardwareCanucks (2),2.0
+Omnisend,productivity_saas,1,2,@pauljlipsky (2),2.0
+OpenArt,ai_tool,1,2,@pauljlipsky (2),2.0
+Outskill,learning,1,2,@pauljlipsky (2),2.0
+Oxylabs,dev_tool,1,2,@DavidOndrej (2),2.0
+Parallel,ai_tool,1,2,@theo (2),2.0
+RayNeo,consumer_hardware,1,2,@ShortCircuit (2),2.0
+Sihoo,lifestyle_other,1,2,@ShortCircuit (2),2.0
+Skillshare,learning,1,2,@odysseas__ (2),2.0
+Softr,productivity_saas,1,2,@toolfinderhq (2),2.0
+Stan,productivity_saas,1,2,@aliabdaal (2),2.0
+The Rite Books,lifestyle_other,1,2,@odysseas__ (2),2.0
+TigerData,dev_tool,1,2,@TechWithTim (2),2.0
+Trading 212,finance,1,2,@aliabdaal (2),2.0
+Tuple,productivity_saas,1,2,@ThePrimeTimeagen (2),2.0
+VIVERSE,gaming_entertainment,1,2,@ShortCircuit (2),2.0
+Wolfbox,consumer_hardware,1,2,@ShortCircuit (2),2.0
+XGIMI,consumer_hardware,1,2,@beccafarsace (2),2.0
+1Password,vpn_security,1,1,@TechWithTim (1),1.0
+AMD,consumer_hardware,1,1,@pauljlipsky (1),1.0
+Agentspan,ai_tool,1,1,@TechWithTim (1),1.0
+Alienware,consumer_hardware,1,1,@ShortCircuit (1),1.0
+Analemma AI,ai_tool,1,1,@TechWithTim (1),1.0
+Antigravity,consumer_hardware,1,1,@mkbhd (1),1.0
+Arcjet,dev_tool,1,1,@theo (1),1.0
+Augment Code,dev_tool,1,1,@theo (1),1.0
+Aura Frames,consumer_hardware,1,1,@austinevans (1),1.0
+BERFY,consumer_hardware,1,1,@petematheson (1),1.0
+Bandgap,consumer_hardware,1,1,@Mrwhosetheboss (1),1.0
+Baron Fig,lifestyle_other,1,1,@aliabdaal (1),1.0
+BetterDB,dev_tool,1,1,@AllAboutAI (1),1.0
+Bitwarden,vpn_security,1,1,@pauljlipsky (1),1.0
+Blitzy,dev_tool,1,1,@TechWithTim (1),1.0
+Board,gaming_entertainment,1,1,@ShortCircuit (1),1.0
+Borumi,productivity_saas,1,1,@pauljlipsky (1),1.0
+Bose,consumer_hardware,1,1,@matthewmoniz (1),1.0
+Browser Use,ai_tool,1,1,@TechWithTim (1),1.0
+ByDesign,lifestyle_other,1,1,@odysseas__ (1),1.0
+ByteByteGo,learning,1,1,@ByteByteGo (1),1.0
+CASETiFY,consumer_hardware,1,1,@thetechchap (1),1.0
+CSS Demystified,learning,1,1,@kevinpowell (1),1.0
+Canine,dev_tool,1,1,@TechWithTim (1),1.0
+Cape,consumer_hardware,1,1,@ShortCircuit (1),1.0
+Checkmk,dev_tool,1,1,@NetworkChuck (1),1.0
+Chef iQ,lifestyle_other,1,1,@mkbhd (1),1.0
+ClickClack,consumer_hardware,1,1,@petematheson (1),1.0
+ClickHouse,dev_tool,1,1,@theo (1),1.0
+Coder,dev_tool,1,1,@Fireship (1),1.0
+CoreWeave,hosting_cloud,1,1,@matthew_berman (1),1.0
+Coveron,unknown,1,1,@NetworkChuck (1),1.0
+CreatorGrid,productivity_saas,1,1,@aliabdaal (1),1.0
+Crusoe,hosting_cloud,1,1,@WesRoth (1),1.0
+Cybopal,consumer_hardware,1,1,@beccafarsace (1),1.0
+DataImpulse,dev_tool,1,1,@pauljlipsky (1),1.0
+Databricks,dev_tool,1,1,@TechWithTim (1),1.0
+Decodo,dev_tool,1,1,@TechWithTim (1),1.0
+DeepAPI,dev_tool,1,1,@DavidOndrej (1),1.0
+Descope,dev_tool,1,1,@TechWithTim (1),1.0
+Design.com,productivity_saas,1,1,@pauljlipsky (1),1.0
+Desktronic,consumer_hardware,1,1,@austinevans (1),1.0
+Dots,ai_tool,1,1,@aiadvantage (1),1.0
+Dreame,consumer_hardware,1,1,@briantong (1),1.0
+DrinkBison,lifestyle_other,1,1,@JerryRigEverything (1),1.0
+Dropbox,productivity_saas,1,1,@JeffSu (1),1.0
+ELEGOO,consumer_hardware,1,1,@petematheson (1),1.0
+Edifier,consumer_hardware,1,1,@ShortCircuit (1),1.0
+Emergent,ai_tool,1,1,@pauljlipsky (1),1.0
+Even Realities,consumer_hardware,1,1,@odysseas__ (1),1.0
+EvoMap,ai_tool,1,1,@TechWithTim (1),1.0
+Exa,dev_tool,1,1,@Fireship (1),1.0
+Factory,ai_tool,1,1,@matthew_berman (1),1.0
+Fastino,ai_tool,1,1,@Fireship (1),1.0
+Fibery,productivity_saas,1,1,@toolfinderhq (1),1.0
+Fireworks AI,ai_tool,1,1,@DavidOndrej (1),1.0
+Fish Audio,ai_tool,1,1,@pauljlipsky (1),1.0
+FlexiSpot,lifestyle_other,1,1,@odysseas__ (1),1.0
+Gamma,ai_tool,1,1,@toolfinderhq (1),1.0
+Gigabyte,consumer_hardware,1,1,@matthewmoniz (1),1.0
+Govee,consumer_hardware,1,1,@briantong (1),1.0
+HBADA,consumer_hardware,1,1,@ShortCircuit (1),1.0
+HP,consumer_hardware,1,1,@austinevans (1),1.0
+HPE Networking,dev_tool,1,1,@NetworkChuck (1),1.0
+Helix Sleep,lifestyle_other,1,1,@austinevans (1),1.0
+HyperShell,consumer_hardware,1,1,@thetechchap (1),1.0
+INIU,consumer_hardware,1,1,@petematheson (1),1.0
+Jarsy,finance,1,1,@WesRoth (1),1.0
+KNIME,dev_tool,1,1,@TechWithTim (1),1.0
+L'Atitude 52°N,consumer_hardware,1,1,@ShortCircuit (1),1.0
+Lexar,consumer_hardware,1,1,@beccafarsace (1),1.0
+Lovart,ai_tool,1,1,@pauljlipsky (1),1.0
+MNML,unknown,1,1,@ShortCircuit (1),1.0
+MOVA,consumer_hardware,1,1,@JerryRigEverything (1),1.0
+MacroFactor,lifestyle_other,1,1,@JerryRigEverything (1),1.0
+Makera,consumer_hardware,1,1,@JeffGeerling (1),1.0
+Manufact,dev_tool,1,1,@Fireship (1),1.0
+Memoket,consumer_hardware,1,1,@TechWithTim (1),1.0
+Merlin AI,ai_tool,1,1,@matthew_berman (1),1.0
+MetaPCs,consumer_hardware,1,1,@ShortCircuit (1),1.0
+Microsoft,unknown,1,1,@HardwareCanucks (1),1.0
+Millerain,lifestyle_other,1,1,@ShortCircuit (1),1.0
+Monarch,finance,1,1,@snazzy (1),1.0
+Morph,ai_tool,1,1,@matthew_berman (1),1.0
+MotionGrey,lifestyle_other,1,1,@ShortCircuit (1),1.0
+Nanoleaf,consumer_hardware,1,1,@briantong (1),1.0
+Nexos,ai_tool,1,1,@mreflow (1),1.0
+Nori,finance,1,1,@petematheson (1),1.0
+Okou,ai_tool,1,1,@pauljlipsky (1),1.0
+Omnigent,ai_tool,1,1,@Fireship (1),1.0
+PITAKA,consumer_hardware,1,1,@petematheson (1),1.0
+POCO,consumer_hardware,1,1,@thetechchap (1),1.0
+PandaDoc,productivity_saas,1,1,@toolfinderhq (1),1.0
+Paper,dev_tool,1,1,@Fireship (1),1.0
+Pentester,vpn_security,1,1,@NetworkChuck (1),1.0
+PepoChat,ai_tool,1,1,@pauljlipsky (1),1.0
+Pioneer,ai_tool,1,1,@Fireship (1),1.0
+Pipedrive,productivity_saas,1,1,@toolfinderhq (1),1.0
+Pollock Elevators,lifestyle_other,1,1,@JerryRigEverything (1),1.0
+Public,finance,1,1,@AllAboutAI (1),1.0
+Pyrefly,unknown,1,1,@TechWithTim (1),1.0
+Qdrant,ai_tool,1,1,@theo (1),1.0
+Reception.ai,ai_tool,1,1,@pauljlipsky (1),1.0
+Recraft,ai_tool,1,1,@mreflow (1),1.0
+Redtiger,consumer_hardware,1,1,@ShortCircuit (1),1.0
+Revolut,finance,1,1,@ColdFusion (1),1.0
+Ring,consumer_hardware,1,1,@thetechchap (1),1.0
+Runable,ai_tool,1,1,@TechWithTim (1),1.0
+Runway,ai_tool,1,1,@WesRoth (1),1.0
+SUPCASE,consumer_hardware,1,1,@briantong (1),1.0
+Samsung,consumer_hardware,1,1,@thetechchap (1),1.0
+Scrimba,learning,1,1,@pauljlipsky (1),1.0
+Secretlab,lifestyle_other,1,1,@petematheson (1),1.0
+Semgrep,dev_tool,1,1,@Fireship (1),1.0
+Semrush,productivity_saas,1,1,@pauljlipsky (1),1.0
+Sent DM,productivity_saas,1,1,@theo (1),1.0
+ServerPartDeals,hosting_cloud,1,1,@JeffGeerling (1),1.0
+Shokz,consumer_hardware,1,1,@ShortCircuit (1),1.0
+Shutterstock,productivity_saas,1,1,@pauljlipsky (1),1.0
+Spacesheep,unknown,1,1,@matthew_berman (1),1.0
+SpeakOn,ai_tool,1,1,@petematheson (1),1.0
+Stanley,ai_tool,1,1,@aliabdaal (1),1.0
+Stream,dev_tool,1,1,@ShortCircuit (1),1.0
+Superhuman,productivity_saas,1,1,@toolfinderhq (1),1.0
+Surfshark,vpn_security,1,1,@JerryRigEverything (1),1.0
+Synthesia,ai_tool,1,1,@TechWithTim (1),1.0
+TP-Link,consumer_hardware,1,1,@ShortCircuit (1),1.0
+TRMNL,consumer_hardware,1,1,@JeffGeerling (1),1.0
+Tecno,consumer_hardware,1,1,@matthewmoniz (1),1.0
+Tello,hosting_cloud,1,1,@JerryRigEverything (1),1.0
+Templafy,productivity_saas,1,1,@TechWithTim (1),1.0
+Temporal,dev_tool,1,1,@TechWithTim (1),1.0
+TextExpander,productivity_saas,1,1,@toolfinderhq (1),1.0
+The Forever Sock,lifestyle_other,1,1,@ShortCircuit (1),1.0
+The Prime,unknown,1,1,@ThePrimeTimeagen (1),1.0
+Todoist,productivity_saas,1,1,@toolfinderhq (1),1.0
+Topview,ai_tool,1,1,@DavidOndrej (1),1.0
+TripleTen,learning,1,1,@TechWithTim (1),1.0
+VITURE,consumer_hardware,1,1,@pauljlipsky (1),1.0
+Vaiz,productivity_saas,1,1,@toolfinderhq (1),1.0
+Vercel,hosting_cloud,1,1,@theo (1),1.0
+Waking Up,lifestyle_other,1,1,@aliabdaal (1),1.0
+WeWork,lifestyle_other,1,1,@aliabdaal (1),1.0
+Western Stairlifts,lifestyle_other,1,1,@JerryRigEverything (1),1.0
+Whatnot,lifestyle_other,1,1,@austinevans (1),1.0
+WhisPrompt,ai_tool,1,1,@pauljlipsky (1),1.0
+WiCi,consumer_hardware,1,1,@NetworkChuck (1),1.0
+Wiz,vpn_security,1,1,@NetworkChuck (1),1.0
+XSQUARE,consumer_hardware,1,1,@ShortCircuit (1),1.0
+vidIQ,productivity_saas,1,1,@mreflow (1),1.0
+xTiles,productivity_saas,1,1,@pauljlipsky (1),1.0

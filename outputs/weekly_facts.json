@@ -1,0 +1,143 @@
+{
+  "client": "Fictional AI productivity app (e.g. AI meeting notes)",
+  "client_category": "AI tool",
+  "market_pulse": {
+    "week": "23 Nov \u2013 29 Nov 2026",
+    "long_form_videos_this_week": 68,
+    "pct_sponsored_this_week": 81,
+    "pct_sponsored_prev_4_weeks": 70,
+    "brands_active_this_week": 36,
+    "brands_active_per_week_prev_4_weeks": 28,
+    "pct_deals_limited_time_this_week": 30,
+    "pct_deals_limited_time_prev_4_weeks": 10
+  },
+  "competitor_moves": [
+    {
+      "date": "Mon 23 Nov",
+      "brand": "Granola",
+      "creator": "@toolfinderhq",
+      "segment": "Productivity",
+      "format": "Ad segment",
+      "offer": "no deal stated",
+      "status": "repeat"
+    },
+    {
+      "date": "Mon 23 Nov",
+      "brand": "Higgsfield",
+      "creator": "@pauljlipsky",
+      "segment": "Productivity",
+      "format": "Dedicated video",
+      "offer": "up to 70% discount",
+      "status": "repeat"
+    },
+    {
+      "date": "Tue 24 Nov",
+      "brand": "Wispr Flow",
+      "creator": "@JeffSu",
+      "segment": "Productivity",
+      "format": "Ad segment",
+      "offer": "free trial",
+      "status": "repeat"
+    },
+    {
+      "date": "Tue 24 Nov",
+      "brand": "Granola",
+      "creator": "@toolfinderhq",
+      "segment": "Productivity",
+      "format": "Ad segment",
+      "offer": "3 months for premium upgraders",
+      "status": "repeat"
+    },
+    {
+      "date": "Tue 24 Nov",
+      "brand": "SpaceX AI (Grok)",
+      "creator": "@matthew_berman",
+      "segment": "AI",
+      "format": "Ad segment",
+      "offer": "free trial",
+      "status": "repeat"
+    },
+    {
+      "date": "Tue 24 Nov",
+      "brand": "Hyperagent",
+      "creator": "@pauljlipsky",
+      "segment": "Productivity",
+      "format": "Ad segment",
+      "offer": "free trial",
+      "status": "repeat"
+    },
+    {
+      "date": "Sat 28 Nov",
+      "brand": "Mammouth",
+      "creator": "@ColdFusion",
+      "segment": "AI",
+      "format": "Ad segment",
+      "offer": "no deal stated",
+      "status": "repeat"
+    },
+    {
+      "date": "Sun 29 Nov",
+      "brand": "Higgsfield",
+      "creator": "@TechWithTim",
+      "segment": "Developer",
+      "format": "Ad segment",
+      "offer": "up to 75% off",
+      "status": "new creator for this brand"
+    }
+  ],
+  "creators_newly_taken_by_rivals": [
+    {
+      "creator": "@JeffSu",
+      "by": "Wispr Flow"
+    }
+  ],
+  "shortlist_creators_still_open": [
+    {
+      "creator": "@ByteByteGo",
+      "segment": "Developer",
+      "score": 68,
+      "last_ai_tool_sponsor": "none in 6 months"
+    },
+    {
+      "creator": "@ThePrimeTimeagen",
+      "segment": "Developer",
+      "score": 66,
+      "last_ai_tool_sponsor": "28 Oct"
+    },
+    {
+      "creator": "@JeffGeerling",
+      "segment": "Developer",
+      "score": 63,
+      "last_ai_tool_sponsor": "none in 6 months"
+    },
+    {
+      "creator": "@NetworkChuck",
+      "segment": "Developer",
+      "score": 56,
+      "last_ai_tool_sponsor": "1 Jun"
+    }
+  ],
+  "audience_pulse": {
+    "sponsor_comments_this_week": 63,
+    "pct_positive": 38,
+    "pct_negative": 46,
+    "top_reaction": "praise_integration",
+    "best_received": {
+      "brand": "CodeRabbit",
+      "n": 8,
+      "neg": 12,
+      "pos": 88
+    },
+    "worst_received": {
+      "brand": "Hostinger",
+      "n": 18,
+      "neg": 72,
+      "pos": 11
+    },
+    "note": "comments on this week's videos are still coming in; early read only"
+  },
+  "benchmark_reminder": {
+    "ad_segment_view_change_pct": -6,
+    "dedicated_video_view_change_pct": -43
+  }
+}

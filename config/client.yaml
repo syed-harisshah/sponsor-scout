@@ -1,0 +1,18 @@
+# The client Sponsor Scout is working for. Change this file to run it for any brand.
+# (Fictional demo client, not a real company.)
+
+brand: Jotwise
+description: "AI note-taking app that records meetings and turns them into notes and action items"
+category: ai_tool            # one of the 11 categories in src/extract_sponsors.py
+
+# Direct rivals: their sponsorships are "competitor moves" in the digest,
+# and competitor-led discovery searches YouTube for creators they sponsor.
+competitors:
+  - Granola
+  - Otter.ai
+  - Fireflies.ai
+  - Fathom
+  - Notion
+
+# Audiences that fit the product (used for the shortlist)
+segments: [productivity, ai, developer]
