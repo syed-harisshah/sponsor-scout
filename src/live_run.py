@@ -17,6 +17,7 @@ Output: dashboard/runs/<run-id>.json
 
 import argparse
 import json
+import os
 import re
 import time
 from datetime import datetime, timedelta, timezone
@@ -64,6 +65,34 @@ def size(n):
     return f"{n / 1e6:.1f}M" if n >= 1e6 else f"{n / 1e3:.0f}k"
 
 
+def check_keys():
+    """Test both API keys before starting, so a bad key gives a clear message (never the key itself)."""
+    problems = []
+    for name in ("YOUTUBE_API_KEY", "ANTHROPIC_API_KEY"):
+        os.environ[name] = os.environ.get(name, "").strip()      # stray spaces/newlines from copy-paste
+        if not os.environ[name]:
+            problems.append(f"{name} is missing")
+    if not problems:
+        try:
+            YouTubeClient()._get("i18nRegions", {"part": "snippet"})
+        except Exception as e:
+            problems.append(f"YOUTUBE_API_KEY was rejected: {e}")
+        try:
+            anthropic.Anthropic().models.retrieve(MODEL)
+        except Exception as e:
+            problems.append(f"ANTHROPIC_API_KEY was rejected: {e}")
+    if problems:
+        fail(" | ".join(problems))
+
+
+def fail(message: str):
+    """Stop with one readable line; '::error::' makes GitHub show it on the run page. Keys are redacted."""
+    for name in ("YOUTUBE_API_KEY", "ANTHROPIC_API_KEY"):
+        if os.environ.get(name):
+            message = message.replace(os.environ[name], "[key]")
+    raise SystemExit("::error::" + " ".join(message.split())[:500])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-id", required=True)
@@ -75,6 +104,7 @@ def main():
     comps = [c.strip()[:40] for c in a.competitors.split(",") if c.strip()][:MAX_COMPETITORS]
     out_path = ROOT / "dashboard" / "runs" / f"{run_id}.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    check_keys()
     t0, now = time.time(), datetime.now(timezone.utc)
     yt, claude = YouTubeClient(), anthropic.Anthropic()
     since = (now - timedelta(days=DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -228,4 +258,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as e:
+        fail(f"{type(e).__name__}: {e}")
