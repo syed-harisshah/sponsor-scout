@@ -1,8 +1,11 @@
-"""Compare the rule-based sponsor labels with the blind hand labels (100 random videos).
+"""Compare the rule-based sponsor labels with reference labels (100 random videos).
+
+The reference labels were made by Claude (AI) from the text, not by an independent person.
+To use your own, fill in the human_label column of data/raw/eval/holdout_sample.csv and re-run.
 
 Precision: of the videos the rules called sponsored, how many really were?
 Recall:    of the videos that really were sponsored, how many did the rules catch?
-"Unsure" hand labels are left out of the scores and reported separately.
+"Unsure" labels are left out of the scores and reported separately.
 
 Run:  .venv/bin/python src/evaluate_detection.py [--preview]
 """
@@ -23,7 +26,7 @@ def main(preview: bool):
     else:
         det = pd.read_sql_query("SELECT * FROM sponsor_detection", connect())
     df = labels.merge(det, on="video_id")
-    # The hand labels judge the TEXT, so compare against the text signal only (not the paid box)
+    # The reference labels judge the TEXT, so compare against the text signal only (not the paid box)
     df["rules_say"] = df.signal_level.notna().map({True: "sponsored", False: "not_sponsored"})
 
     sure = df[df.human_label != "unsure"]

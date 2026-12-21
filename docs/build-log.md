@@ -19,7 +19,7 @@ Starting with the business question ("who should we sponsor?") rather than the t
 | Decision | Choice | Why |
 |---|---|---|
 | Category | **All tech sponsors**, broken down by category (AI, VPN, productivity, hosting…) | More data, and any tech brand can find its competitors in the demo |
-| AI model | **Claude Haiku 5.5 only** | The cheapest option (under about CA$2 for the run) and good enough for labelling. We'll check its accuracy against hand labels |
+| AI model | **Claude Haiku 5.5 only** | The cheapest option (under about CA$2 for the run) and good enough for labelling. We'll check its accuracy on labelled samples |
 | History | **Last 6 months** | Enough sponsored videos for fair comparisons |
 | Demo format | **Dashboard website on Vercel with a locked "live run" button** (access code), like the reference project | Recruiters can click through results, and in interviews you can start a fresh run live. Built as an on/off switch so it's easy to remove |
 
@@ -95,7 +95,7 @@ This left 36 active creators, but with **two gaps**: no small consumer-tech crea
 **What happened**
 1. Designed the database (`sql/schema.sql`, SQLite) with 6 tables: creators, videos, view-count snapshots, comments, comment-fetch status and a run log. **Comment author names are not stored** (privacy by design).
 2. Wrote `src/collect.py`. It pages through each creator's uploads for the last 6 months, fetches details in batches of 50, labels each video as long-form or excluded (with the reason), and fetches the top comments. It is **safe to re-run**: it skips comments it already has.
-3. **Tested on 2 creators first** and spot-checked the rows by hand before the full run.
+3. **Tested on 2 creators first** and spot-checked the rows before the full run.
 4. Full run: it stopped partway when the session ended, and was **resumed without re-fetching anything**, thanks to the re-run design.
 5. Wrote `src/check_data.py`, a one-command data-quality report.
 
@@ -145,7 +145,7 @@ This left 36 active creators, but with **two gaps**: no small consumer-tech crea
    - **unlabelled ad reads in the first line** (Fireship: "Get 67% off… use code FIRESHIP");
    - false alarms such as "Sponsorship inquiries" and links that appear in every video.
 3. **Wrote the detector** (`src/detect_sponsors.py`) with two signal strengths (strong wording / offer or ad read) plus edge-case rules.
-4. **Hand-labelled 100 random videos blind** (reading the title and description only, without seeing the rules' output), then scored the rules (`src/evaluate_detection.py`).
+4. **Claude labelled 100 random videos** (reading the title and description only, without seeing the rules' output), then scored the rules (`src/evaluate_detection.py`).
 5. **Improved the rules in 3 rounds**, driven by the errors:
 
 | Round | Main fixes | Precision | Recall |
@@ -154,8 +154,8 @@ This left 36 active creators, but with **two gaps**: no small consumer-tech crea
 | 2 | "Thank you X for sponsoring", `[Sponsor]` headers, ad reads in the first 3 lines, links on the next line, recurring sponsors kept if the paid box is ticked | 85% | 90% |
 | 3 | The creator's own products ignored, "not sponsored" override, `mux.com` misread as `x.com`, retailer-sponsors (Best Buy) allowed | 91% | 96% |
 
-6. **Hold-out test:** because the rules were tuned on those 100 videos, labelled **50 new random videos** and scored the rules **without changing anything**: **89% precision, 89% recall, 91% accuracy**. This is the honest number.
-7. The hold-out exposed 2 real bugs (fixed), and **one error in my own hand labels** (a sponsor line I'd missed further down a description), which was corrected and documented.
+6. **Hold-out test:** because the rules were tuned on those 100 videos, labelled **50 new random videos** and scored the rules **without changing anything**: **89% precision, 89% recall, 91% accuracy** (84% / 89% / 89% before the label correction below). This is the number to quote, as an AI-reviewed estimate.
+7. The hold-out exposed 2 real bugs (fixed), and **one error in the reference labels** (a sponsor line Claude had missed further down a description), which was corrected and documented.
 8. **Creator comments are noisy**, catching self-promotion and casual chat as well as real sponsors, so only explicit sponsor wording counts there. That added 5 detections, mostly Tool Finder's "Our sponsor, Wispr Flow…".
 
 **Results**
@@ -172,9 +172,9 @@ This left 36 active creators, but with **two gaps**: no small consumer-tech crea
 - **The disclosure gap is large:** in 41% of videos where a sponsor is named in writing, the creator did **not** tick YouTube's paid-promotion box. 32 of 42 creators did this at least once. (Our rules are about 90% precise, so a few of these will be false alarms. It will be reported in aggregate, never as an accusation against an individual creator.)
 - **Every segment has 150+ sponsored videos**, well above the "fewer than 15" threshold for merging a segment. All 4 segments stay.
 
-**Watch check (spoken-only sponsors):** skimmed 30 random "no signal" videos by hand. Result: **0 clear sponsors, 1 suspected, 29 normal.** So at most about 10% of "not sponsored" videos could hide a spoken-only sponsor (rule of three), and likely far fewer. The suspected case (a glowing, 3-minute Rivian car video with an empty description) shows the grey area between brand-loaned content and undisclosed sponsorship. The answers used **Y / S (suspected) / N**, so "looks like an ad" isn't confused with "proven sponsored".
+**Watch check (spoken-only sponsors):** I (a person) skimmed 30 random "no signal" videos. Result: **0 clear sponsors, 1 suspected, 29 normal.** So at most about 10% of "not sponsored" videos could hide a spoken-only sponsor (rule of three), and likely far fewer. The suspected case (a glowing, 3-minute Rivian car video with an empty description) shows the grey area between brand-loaned content and undisclosed sponsorship. The answers used **Y / S (suspected) / N**, so "looks like an ad" isn't confused with "proven sponsored".
 
-**Interview talking point (Step 3):** "My first rules caught only 56% of sponsorships. I used the errors to improve them to about 90%, then tested on a fresh hold-out sample so I wasn't grading my own homework. The hold-out even caught a mistake in my hand labels."
+**Interview talking point (Step 3):** "My first rules caught only 56% of sponsorships. I used the errors to improve them to about 90%, then tested on 50 fresh videos. The reference labels were made by an AI assistant, so I treat about 90% as an estimate; independent human labels would be the next step."
 
 ---
 
@@ -186,7 +186,7 @@ This left 36 active creators, but with **two gaps**: no small consumer-tech crea
 3. **Tested on 10 videos first.** That caught Tech With Tim's "🚀 Tools I use: DataCamp, Hostinger, Wispr Flow" list and ShortCircuit's always-on "channel partner Secretlab" being counted as sponsors. Added a **role** field (`video_sponsor` / `channel_partner` / `standing_affiliate`) to separate them.
 4. **Ran all 1,099 as one Batch** (half price): **US$0.19, 0 failures**.
 5. **Cleaned brand names:** automatic matching plus 11 manual alias groups. Found and excluded **3 creator-owned companies** (Cloudroom, Sikt Intelligence, AI Advantage Club) that Claude had counted as sponsors.
-6. **Hand-checked 50 answers:** brand correct in **94%**, category **98%**. The errors were a reviewed product mistaken for a sponsor, one guess, and one miss.
+6. **Claude reviewed 50 answers:** brand correct in **94%**, category **98%**. The errors were a reviewed product mistaken for a sponsor, one guess, and one miss.
 
 **First findings** (1,022 per-video sponsorships, 311 brands)
 
@@ -209,7 +209,7 @@ This left 36 active creators, but with **two gaps**: no small consumer-tech crea
 - **VPNs, the classic "YouTube sponsor", are only 37 of 1,022 (4%)** in this 2026 tech sample.
 - **56% of sponsor reads state no deal at all.** When there is one, it's usually % off (16%), a promo code (16%) or a free trial (14%).
 
-**Interview talking point (Step 4):** "I only used the LLM where rules couldn't do the job, forced it into a fixed answer format, tested on 10 first to catch design problems, and hand-checked 50 answers: 94% brand accuracy for 19 US cents."
+**Interview talking point (Step 4):** "I only used the LLM where rules couldn't do the job, forced it into a fixed answer format, tested on 10 first to catch design problems, and had 50 answers reviewed against the text: about 94% brand accuracy (AI-reviewed) for 19 US cents."
 
 ---
 
@@ -220,7 +220,7 @@ This left 36 active creators, but with **two gaps**: no small consumer-tech crea
 2. **Designed reaction labels** that answer real brand questions: did it make people want to buy, did it annoy them, did it hurt trust?
 3. **Tested on 15 comments.** Added a **product_praise** label, because praise for the product was being forced into "praise for the ad".
 4. **Labelled all 2,489 with Claude Haiku** in one batch (about US$0.16). 363 turned out not to be about the sponsor and were dropped, leaving **2,126**.
-5. **Hand-checked 60 labels:** about 95%, tone 97%, reaction 95%. The most interesting error: a viewer said the ad convinced them to buy a **competitor's** product.
+5. **Claude reviewed 60 labels:** about 95%, tone 97%, reaction 95%. The most interesting error: a viewer said the ad convinced them to buy a **competitor's** product.
 
 **Findings** (associations, not proof; see the limits in the methodology)
 
@@ -305,13 +305,13 @@ This left 36 active creators, but with **two gaps**: no small consumer-tech crea
 2. **Saved the "ad segment vs dedicated" regression as a table**, so the report reads the official numbers (dedicated **−43%**, range −54% to −29%; ad segment −6%, no clear difference). Earlier docs quoted −44% from a quick check with slightly different length controls, and were corrected.
 3. **AI-written summary, number-checked.** Claude Haiku writes the headline, summary and recommendations from the computed facts only, and a script rejects any number not in the data. Testing caught:
    - a **bug in the check** (it read "63." with the full stop and rejected a real number);
-   - a **misattributed number**: a real shortlist rank described as a "crowding rank". The number check can't catch that, so every number now has a self-explaining name in the facts, and the final text was read by a person.
+   - a **misattributed number**: a real shortlist rank described as a "crowding rank". The number check can't catch that, so every number now has a self-explaining name in the facts, and the final text was reviewed before sending.
 4. **HTML email** built with Jinja2 using email-safe tables and inline styles, plus a self-contained browser preview (`outputs/report_preview.html`).
 5. **Sent once via Resend** (free plan) to my inbox, with the charts embedded in the email.
 
 **Report sections:** headline → 4 key numbers → executive summary → 4 charts → creator shortlist with reasons → "where competitors crowd in" → recommended next steps → method, accuracy and limits.
 
-**Interview talking point (Step 7):** "The AI writes the prose but can't invent numbers: a check rejects any figure not in the computed data. Testing showed that's not enough on its own, since it once attached a real number to the wrong thing, so I made every fact self-explaining and kept a human read before sending."
+**Interview talking point (Step 7):** "The AI writes the prose but can't invent numbers: a check rejects any figure not in the computed data. Testing showed that's not enough on its own, since it once attached a real number to the wrong thing, so I made every fact self-explaining and added a review step before sending."
 
 ---
 

@@ -18,7 +18,7 @@
 - **Activity:** every creator posted **at least 9 videos** in the last 6 months.
 
 ### How they were chosen (4 steps)
-1. **Shortlist by hand.** Well-known, actively sponsored creators in each segment, with a deliberate **mix of sizes**. Small and mid creators matter most for a "who to sponsor next" tool, because most brands can't afford 20M-subscriber channels.
+1. **Curated shortlist (not random).** Well-known, actively sponsored creators in each segment, with a deliberate **mix of sizes**. Small and mid creators matter most for a "who to sponsor next" tool, because most brands can't afford 20M-subscriber channels.
 2. **Verify identity with the API.** Search by creator *name* (`src/find_channels.py`) and confirm the official channel by its subscriber count, rather than trusting a guessed @handle.
 3. **Check activity.** Count each creator's uploads in the last 6 months (`src/resolve_channels.py`).
 4. **Fill gaps.** After the first pass, consumer tech had no small creators and productivity had only 4, so 6 more creators were added using the same checks.
@@ -117,7 +117,9 @@ Where we look: the **description**, the **title** and the **creator's own commen
 | "my" / "our" in a soft promo ("check out my demo") | Self-promotion, ignored. Hard offers ("use my code X") still count |
 | "Sponsorship inquiries", business emails, "want to sponsor a video?" | Ignored |
 
-### Accuracy (checked against blind hand labels)
+### Accuracy (checked against labels made by Claude)
+*The reference labels were made by Claude, the AI assistant that also helped write the rules, not by an independent person. Treat the scores as estimates.*
+
 | Sample | Used for | Precision | Recall | Accuracy |
 |---|---|---|---|---|
 | 100 random videos (91 clear-cut) | Building and tuning the rules | 93% | 96% | 93% |
@@ -128,15 +130,15 @@ Where we look: the **description**, the **title** and the **creator's own commen
 - **The hold-out score is the honest one**, because the rules were never tuned on those videos. Two genuine bugs found by the hold-out were fixed afterwards (a "not sponsored" line cancelling an explicit sponsor; "check out my…" self-promotion). After the fixes the hold-out shows 100% / 95%, but that number is **optimistic** because the hold-out has now been seen.
 - **Precision:** when the rules say "sponsored", how often that's right. **Recall:** of the truly sponsored videos, how many the rules catch.
 - **"Unsure" videos** (13 of 150, e.g. brand-specific product links that could be affiliate *or* sponsored) were left out of the scores, not forced into a label.
-- **The hand labels had errors too:** one hold-out video was labelled "not sponsored" because the labeller missed a sponsor line further down the description. It was corrected and noted.
-- Hand labels were made by reading text only (title + description), *blind* to the rules' output.
+- **The reference labels had errors too:** one hold-out video was labelled "not sponsored" because Claude missed a sponsor line further down the description. It was corrected *after* seeing that the rules disagreed. Before the correction the hold-out scored **84% precision, 89% recall, 89% accuracy**.
+- Labels were made by reading text only (title + the start of the description), before seeing the rules' output on those videos.
 
 ### What the rules can't see
 - **Spoken-only sponsorships** (said out loud in the video but not written anywhere). Measured with a watch check (below).
 - **Integrations without sponsor wording** (e.g. "I've been using the new Anker charger…" + an Amazon link).
 
 ### Watch check: how many sponsorships are spoken only?
-**Method:** 30 random videos where the rules found **no** sponsor text **and** the paid box was not ticked (from 556 such videos). A person skimmed each video (mainly the first 3 minutes) and answered:
+**Method:** 30 random videos where the rules found **no** sponsor text **and** the paid box was not ticked (from 556 such videos). A person (the project author) skimmed each video (mainly the first 3 minutes) and answered:
 - **Y**: a clear sponsor is said or shown (e.g. "thanks to X for sponsoring", an on-screen paid-partnership label)
 - **S** (suspected): looks promotional, but nothing says it's paid
 - **N**: normal video
@@ -179,7 +181,9 @@ Step 3's yes/no question could be answered with readable rules. Step 4 asks **wh
 
 Result: 362 raw spellings → **335 brands**; **1,022 per-video sponsorships from 311 brands**.
 
-### Accuracy (50 random sponsored videos, checked by hand against the text)
+### Accuracy (50 random sponsored videos, reviewed by Claude against the text)
+*An AI review, with the extracted answers visible next to the text, so it is not blind.*
+
 | Check | Result |
 |---|---|
 | Correct sponsor brand(s) | **47 / 50 (94%)** |
@@ -211,7 +215,9 @@ Each comment gets three fixed labels (structured output):
 
 A 15-comment test before the full run showed that positive opinions of the *product* were being forced into "praise for the ad", so **product_praise** was added.
 
-### Accuracy (60 random comments, checked by hand)
+### Accuracy (60 random comments, reviewed by Claude)
+*An AI review, with the labels visible, so it is not blind.*
+
 | Label | Correct |
 |---|---|
 | About | 57 / 60 (95%) |
@@ -295,6 +301,6 @@ Six components per creator, each turned into a **0–100 score (percentile rank 
 
 - **Charts** use the validated reference palette (fixed colour order, colour-blind-safe for side-by-side marks) and always carry text labels, so colour never carries meaning alone. They are static PNGs because email clients don't run interactive charts.
 - **AI summary with a number check.** Claude Haiku receives **only** the computed facts (`outputs/report_facts.json`) and writes the headline, 3 summary bullets and 3 recommendations. A script then checks that **every number in the text appears in the facts**; if not, it retries, and falls back to a plain template if it still fails.
-- **What the check does *not* catch:** a real number attached to the wrong thing. In testing, Claude described a creator's *overall shortlist rank* as a "crowding rank". The fix was to give every number a self-explaining name in the facts (`overall_shortlist_rank`, `recommended_rank`, `shortlist_score_0_100`). The final text was also read by a person before sending.
+- **What the check does *not* catch:** a real number attached to the wrong thing. In testing, Claude described a creator's *overall shortlist rank* as a "crowding rank". The fix was to give every number a self-explaining name in the facts (`overall_shortlist_rank`, `recommended_rank`, `shortlist_score_0_100`). The final text was also reviewed by Claude before sending.
 - **Email format:** table layout with inline styles (works in Gmail and Outlook); charts embedded as inline attachments (`cid:`); a self-contained `report_preview.html` with the charts baked in, for viewing in any browser.
 - **Sending:** Resend's free plan (from `onboarding@resend.dev`, to the account owner's address). Sent once for the demo.

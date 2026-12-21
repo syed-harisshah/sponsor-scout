@@ -126,7 +126,7 @@
 <!-- CATEGORIES -->
 <section id="categories" class="panel">
   <h2>Category guide</h2>
-  <p class="muted">Every sponsor is placed in one of 11 fixed categories by Claude Haiku, reading the video description (98% correct in a hand check).
+  <p class="muted">Every sponsor is placed in one of 11 fixed categories by Claude Haiku, reading the video description (98% correct in an AI-reviewed sample of 50).
     Each brand gets one category: its most common one.</p>
   <div class="cat-grid" id="cat-grid"></div>
 </section>
@@ -151,15 +151,16 @@
     <div class="step"><span>7</span><b>Recommend and report</b>A transparent fit score and status per creator, sent as a short email.</div>
   </div>
   <div class="grid2">
-    <div class="card"><h3>Accuracy (every AI or rule step checked by hand)</h3>
+    <div class="card"><h3>Accuracy (AI-reviewed samples)</h3>
       <table class="data small"><tbody>
-        <tr><td>Sponsor detection (50 unseen videos)</td><td class="num">89% precision · 89% recall</td></tr>
-        <tr><td>Spoken-only sponsors missed (30 videos watched)</td><td class="num">0 found (≤ ~10%)</td></tr>
+        <tr><td>Sponsor detection (50 new videos)</td><td class="num">89% precision · 89% recall</td></tr>
+        <tr><td>Spoken-only sponsors missed (30 videos watched by a person)</td><td class="num">0 found (≤ ~10%)</td></tr>
         <tr><td>Brand extraction (50 checked)</td><td class="num">94%</td></tr>
         <tr><td>Category (50 checked)</td><td class="num">98%</td></tr>
         <tr><td>Comment reactions (60 checked)</td><td class="num">93% fully correct</td></tr>
-        <tr><td>AI-written email text</td><td class="num">every number checked vs data</td></tr>
-      </tbody></table></div>
+        <tr><td>AI-written summary text</td><td class="num">every number checked vs data</td></tr>
+      </tbody></table>
+      <p class="foot">Samples were labelled and reviewed by Claude, the AI assistant used to build this, except the watch check. They are estimates, not independent human validation.</p></div>
     <div class="card"><h3>Limits</h3><ul class="limits">
       <li><b>Public data only:</b> no prices, impressions, clicks, ad-skip rates or sales. Views show reach, not attention.</li>
       <li><b>Patterns, not proof:</b> e.g. dedicated videos may be on less popular topics.</li>

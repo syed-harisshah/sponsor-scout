@@ -103,15 +103,15 @@ Data comes from `src/export_dashboard.py`, which exports **aggregated results on
 
 ## How accurate is it?
 
-Every AI or rule-based step was **checked by hand** before trusting it.
+Samples from the main steps were reviewed before trusting them. **Who reviewed:** Claude, the AI assistant used to build this project, labelled and checked the samples below by reading the text. The one check done by a person (me) is the 30-video watch check. So read these as **AI-reviewed estimates, not independent human validation**.
 
 | Step | Check | Result |
 |---|---|---|
-| Sponsor detection (rules) | 50 new videos, hand-labelled blind, rules frozen (hold-out) | **89% precision, 89% recall, 91% accuracy** |
-| Spoken-only sponsors (missed by text rules) | Watched 30 "not sponsored" videos | 0 found, so at most about 10% (rule of three) |
-| Brand / category extraction (Claude) | 50 answers checked | **94% brand, 98% category** correct |
-| Comment reactions (Claude) | 60 labels checked | **93%** fully correct |
-| Competitor discovery (search + Claude) | Every kept hit read by hand | Claude caught e.g. "our sponsor is *meetergo*… unlike Otter" |
+| Sponsor detection (rules) | 50 new videos labelled by Claude from the text, rules frozen (46 clear-cut ones scored) | **89% precision, 89% recall, 91% accuracy** (84% / 89% / 89% before one mislabelled video was corrected) |
+| Spoken-only sponsors (missed by text rules) | **A person** watched 30 "not sponsored" videos | 0 found, so at most about 10% (rule of three) |
+| Brand / category extraction (Claude) | 50 answers reviewed by Claude | **94% brand, 98% category** correct |
+| Comment reactions (Claude) | 60 labels reviewed by Claude | **93%** fully correct |
+| Competitor discovery (search + Claude) | Test-run hits reviewed by Claude | Claude caught e.g. "our sponsor is *meetergo*… unlike Otter" |
 | AI-written email text | Script checks every number against the data | Rejects invented numbers; misattributed numbers prevented by clearly named facts |
 
 The first versions were worse, and the errors drove the fixes. The sponsor rules started at 56% recall. The full story is in the [build log](docs/build-log.md).
@@ -197,7 +197,7 @@ To use it for a different brand: edit `config/client.yaml` (brand + competitors)
 | `docs/methodology.md` | How every step works, with accuracy and limits |
 | `docs/build-log.md` | Step-by-step diary: decisions, mistakes, fixes |
 | `outputs/` | Digest, research report, charts, result tables (aggregated only) |
-| `evaluation/` | Hand-check files (e.g. the watch checklist) |
+| `evaluation/` | The human watch check (30 videos) |
 
 ## Tech stack
 Python · pandas · SQLite/SQL · YouTube Data API v3 · Claude API (Haiku 5.5, structured outputs, Batch API) · SciPy / statsmodels · matplotlib · Jinja2 · Resend
