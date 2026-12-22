@@ -115,3 +115,4 @@ table.data.small td { padding: 7px 4px; }
 .comp-card .big { font-size: 22px; font-weight: 700; }
 /* phones: the client description is already on the Overview page, so keep the header short */
 @media (max-width: 860px) { .client { display: none; } }
+@media (max-width: 860px) { .grid2 > .card { min-width: 0; } .hchart { overflow-x: auto; overflow-y: hidden; } }
