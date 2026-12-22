@@ -113,3 +113,5 @@ table.data.small td { padding: 7px 4px; }
 .comp-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-bottom: 16px; }
 .comp-card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; font-size: 13.5px; }
 .comp-card .big { font-size: 22px; font-weight: 700; }
+/* phones: the client description is already on the Overview page, so keep the header short */
+@media (max-width: 860px) { .client { display: none; } }
