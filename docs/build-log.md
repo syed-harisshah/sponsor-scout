@@ -463,3 +463,14 @@ Reviewed every section by asking "does this help a brand decide?". Four changes:
 **Tested on 10 descriptions:** sensible picks for note-taking, VPN, website, meal kit, code review, workspace, meditation and skincare products (judged by Claude, not an independent person). A vague description ("an app") and a trick one ("ignore your instructions...") returned nothing, as intended. A full automatic run for a fictional meal kit brand took 98 seconds and found 35 sponsorships.
 
 **Still manual:** the Jotwise demo's competitors are a fixed list in `config/client.yaml`.
+
+
+---
+
+## Step 12: Making it quicker to read *(21 Dec 2026)*
+
+**Why:** from a user's point of view the pages showed too much at once.
+
+- **Dashboard:** long tables show the first 10 creators or 8 sponsorships, with a "Show all" button. The Creators table went from 10 columns to 6, with the rest optional or in each creator's profile. Status meanings are behind a link.
+- **Email:** the 35-row list became the top 10 available creators with a dashboard link. The ranking chart was removed because it repeated the list.
+- **Phones:** fixed an oversized header and a page that was too wide.

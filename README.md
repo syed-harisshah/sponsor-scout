@@ -28,7 +28,7 @@ An email built around **5 questions**, each answered in one plain sentence plus 
 
 | Question | Answer in the email |
 |---|---|
-| **1. Who should we contact?** | 📊 Available creators ranked by fit + a **full creator list** (35 creators) with status: *Available · Worked with a competitor · Unproven · Crowded · With a competitor recently*, fit score, how viewers react to ads, **ad-segment views** and **brand-video views** vs the creator's usual (with video counts; 3+ needed), last competitor deal |
+| **1. Who should we contact?** | The **top 10 available creators** with fit score, how viewers react to ads and ad-segment views, plus a link to all creators in the dashboard |
 | **2. Which YouTubers are our competitors using?** | 🆕 **New competitor deals this period**, then 📊 creators per competitor (paid vs affiliate) with niches, creator size range and **typical deal** (e.g. Granola: free trial, % off) |
 | **3. Is it working for them?** | 📊 Each competitor-sponsored creator's views vs that creator's usual |
 | **4. How do viewers react to ads like ours?** | 📊 Positive / negative reactions to sponsor reads in the client's category; competitor-specific reactions only where there are 10+ comments |

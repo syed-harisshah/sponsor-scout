@@ -6,8 +6,6 @@
 {% set a = "font-size:14px;line-height:1.5;margin:0 0 10px 0;color:#2b2a28;" %}
 {% set th = "padding:6px 5px;border-bottom:1px solid #e4e3df;color:#52514e;font-size:10.5px;text-transform:uppercase;letter-spacing:.3px;text-align:left;" %}
 {% set td = "padding:7px 5px;border-bottom:1px solid #f0efec;font-size:12.5px;vertical-align:top;" %}
-{% set badge = {"Available": ("#e6f4ec", "#0f6b3f"), "Worked with a competitor": ("#eaf1fb", "#1c5cab"), "Unproven": ("#f2f1ee", "#52514e"),
-                "Crowded": ("#fdf3ec", "#b5420f"), "With a competitor recently": ("#fbeaea", "#a52a2a")} %}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f0efec;"><tr><td align="center" style="padding:20px 10px;">
 <table role="presentation" width="640" cellpadding="0" cellspacing="0" style="max-width:640px;width:100%;background:#fcfcfb;border-radius:8px;">
 
@@ -22,30 +20,23 @@
   <tr><td style="padding:22px 28px 0 28px;">
     <div style="{{ q }}">1. Who should we contact?</div>
     <div style="{{ a }}"><b>{{ available | length }} creators are a good fit and free of competitors right now.</b> Start with {{ available[:3] | map(attribute="creator") | join(", ") }}.</div>
-    <img src="{{ img('d4_creator_shortlist.png') }}" width="584" alt="Available creators ranked by fit score" style="width:100%;max-width:584px;height:auto;display:block;border:0;">
-  </td></tr>
-
-  <!-- Full list -->
-  <tr><td style="padding:14px 28px 0 28px;">
-    <div style="font-size:14px;font-weight:700;margin-bottom:6px;">Full creator list ({{ b.creator_list | length }})</div>
+    {% set top = available[:10] %}
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
-      <tr><td style="{{ th }}">Creator</td><td style="{{ th }}">Status</td><td style="{{ th }}text-align:right;">Fit</td>
-          <td style="{{ th }}text-align:right;">Viewers like ads</td><td style="{{ th }}">Ad segment views</td><td style="{{ th }}">Brand video views</td><td style="{{ th }}">Last competitor deal</td></tr>
-      {% for c in b.creator_list %}{% set bg, fg = badge[c.status] %}
+      <tr><td style="{{ th }}">Creator</td><td style="{{ th }}text-align:right;">Fit</td>
+          <td style="{{ th }}text-align:right;">Viewers like ads</td><td style="{{ th }}text-align:right;">Ad segment views</td></tr>
+      {% for c in top %}
       <tr>
-        <td style="{{ td }}"><a href="https://www.youtube.com/{{ c.handle }}" style="color:#0b0b0b;font-weight:600;text-decoration:none;">{{ c.creator }}</a><br>
+        <td style="{{ td }}"><a href="https://www.youtube.com/{{ c.handle }}" target="_blank" style="color:#0b0b0b;font-weight:600;text-decoration:none;">{{ c.creator }}</a><br>
           <span style="font-size:11px;color:#52514e;">{{ c.subscribers }} · {{ c.niche }}</span></td>
-        <td style="{{ td }}"><span style="background:{{ bg }};color:{{ fg }};font-size:10.5px;font-weight:600;padding:2px 6px;border-radius:9px;white-space:nowrap;">{{ c.status }}</span></td>
-        <td style="{{ td }}text-align:right;">{{ c.fit_score if c.fit_score is not none else "–" }}</td>
+        <td style="{{ td }}text-align:right;font-weight:700;">{{ c.fit_score }}</td>
         <td style="{{ td }}text-align:right;">{{ (c.viewers_positive_pct ~ "%") if c.viewers_positive_pct is not none else "–" }}</td>
-        <td style="{{ td }}font-size:11.5px;white-space:nowrap;">{{ c.ad_segment_views }}</td>
-        <td style="{{ td }}font-size:11.5px;white-space:nowrap;">{{ c.brand_video_views }}</td>
-        <td style="{{ td }}color:#52514e;">{{ c.last_competitor_deal or "none" }}</td>
+        <td style="{{ td }}text-align:right;white-space:nowrap;">{{ c.ad_segment_views.split(" · ")[0] }}</td>
       </tr>{% endfor %}
     </table>
-    <div style="font-size:11px;color:#52514e;margin-top:6px;line-height:1.45;">
-      <b>Fit</b> 0–100 (reach, engagement, viewer reaction, availability, consistency). <b>Viewers like ads</b>: share of positive comments about sponsors (10+ comments). <b>Ad segment / brand video views</b>: how videos with a short sponsor read, or videos entirely about a brand, did vs that creator's usual views (needs 3+ videos; the number after · is how many videos).
-      <b>Crowded</b> = 8+ AI-tool sponsors in 6 months. <b>With a competitor recently</b> = a competitor deal in the last 60 days. "–" = not enough data.
+    <div style="margin:12px 0 0 0;"><a href="https://sponsor-scout-sepia.vercel.app/#creators" target="_blank" style="display:inline-block;background:#2a78d6;color:#ffffff;font-size:13px;font-weight:600;padding:9px 14px;border-radius:6px;text-decoration:none;">See all creators in the dashboard →</a></div>
+    <div style="font-size:11px;color:#52514e;margin-top:8px;line-height:1.45;">
+      Top {{ top | length }} of {{ available | length }} available. <b>Fit</b>: overall match, 0–100. <b>Viewers like ads</b>: share of comments about sponsors that are positive.
+      <b>Ad segment views</b>: how videos with a short ad do vs that creator's usual. "–" or "too few" = not enough data.
     </div>
   </td></tr>
 

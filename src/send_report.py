@@ -30,7 +30,7 @@ def main():
 
     if "--digest" in sys.argv:
         meta = json.loads((ROOT / "outputs" / "digest_meta.json").read_text())
-        charts = ["d1_competitor_reach.png", "d2_competitor_results.png", "d3_category_reactions.png", "d4_creator_shortlist.png"]
+        charts = ["d1_competitor_reach.png", "d2_competitor_results.png", "d3_category_reactions.png"]
         att = [{"filename": n, "content": base64.b64encode((ROOT / "outputs" / "charts" / n).read_bytes()).decode(),
                 "content_id": n.split(".")[0], "content_type": "image/png"} for n in charts]
         return send(key, to, meta["subject"], (ROOT / "outputs" / "digest_email.html").read_text(), att)
