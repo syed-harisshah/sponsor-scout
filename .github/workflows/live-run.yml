@@ -9,7 +9,7 @@ on:
       run_id:      { description: "Run id (letters, numbers, dashes)", required: true }
       brand:       { description: "Brand name", required: true }
       description: { description: "What the product does", required: false, default: "" }
-      competitors: { description: "Comma-separated competitors (max 5)", required: true }
+      competitors: { description: "Comma-separated competitors (max 5); empty = find them automatically", required: false, default: "" }
 
 concurrency:
   group: live-run            # one run at a time; others wait in line

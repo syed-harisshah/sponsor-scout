@@ -450,3 +450,16 @@ Reviewed every section by asking "does this help a brand decide?". Four changes:
 | Creators available for Jotwise | 16 | 17 (AI Explained now has enough data) |
 
 **Wording corrected:** "ad segments keep the usual audience" became "about 9% fewer, too small a gap to be sure of". These figures now update by themselves in the dashboard and digest. Earlier entries in this log keep the numbers from the time.
+
+
+---
+
+## Step 11: Finding competitors automatically *(21 Dec 2026)*
+
+**Why:** the live run only covered competitors the visitor typed in, so a forgotten rival was never mentioned.
+
+**What happened:** if competitors are left empty, one small Claude call suggests up to 5 direct ones from the product description. It also sees the 309 brands from our sponsor data, but may only use those that truly compete. The results page lists each pick with a reason and says it is an AI suggestion.
+
+**Tested on 10 descriptions:** sensible picks for note-taking, VPN, website, meal kit, code review, workspace, meditation and skincare products (judged by Claude, not an independent person). A vague description ("an app") and a trick one ("ignore your instructions...") returned nothing, as intended. A full automatic run for a fictional meal kit brand took 98 seconds and found 35 sponsorships.
+
+**Still manual:** the Jotwise demo's competitors are a fixed list in `config/client.yaml`.

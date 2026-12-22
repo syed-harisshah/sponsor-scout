@@ -176,22 +176,24 @@
 <!-- LIVE RUN -->
 <section id="live" class="panel">
   <h2>Live run: try it for any brand</h2>
-  <p class="muted">Enter a brand and up to 5 competitors. Sponsor Scout searches YouTube for the competitors' sponsorships,
+  <p class="muted">Enter a brand and up to 5 competitors, or leave competitors empty and we'll find them. Sponsor Scout searches YouTube for the competitors' sponsorships,
     has Claude double-check each one, measures how those videos did and how viewers reacted, then shows which tracked creators are still free.
     Takes about 3–5 minutes. Runs are locked with an access code to keep costs down.</p>
   <div class="grid2">
     <form class="card" id="live-form" autocomplete="off">
       <h3>Start a run</h3>
       <label class="fld">Brand name<input name="brand" maxlength="40" required placeholder="e.g. Shieldly"></label>
-      <label class="fld">What it does (optional)<input name="description" maxlength="120" placeholder="e.g. VPN app for privacy"></label>
-      <label class="fld">Competitors (comma-separated, max 5)<input name="competitors" required placeholder="e.g. NordVPN, Surfshark, ExpressVPN"></label>
+      <label class="fld">What it does<input name="description" maxlength="120" placeholder="e.g. VPN app for privacy"></label>
+      <label class="fld">Competitors (optional, comma-separated, max 5)<input name="competitors" placeholder="Leave empty and we'll find them for you"></label>
       <label class="fld">Access code<input name="code" type="password" required placeholder="Ask the author for a code"></label>
       <button class="btn" type="submit" id="live-go">Run analysis</button>
       <p class="foot">Limits: 5 competitors, about 15 creators, one run at a time, 6 runs a day. About US$0.02–0.10 of AI per run.</p>
     </form>
-    <div class="card"><h3>No code? See an example</h3>
-      <p class="muted">A real run for a fictional VPN app, "Shieldly", against NordVPN, Surfshark and ExpressVPN.</p>
-      <button class="btn" id="live-example" type="button">Show example run</button>
+    <div class="card"><h3>No code? See a real run</h3>
+      <p class="muted"><b>You name the competitors:</b> a fictional VPN app, "Shieldly", against NordVPN, Surfshark and ExpressVPN.</p>
+      <button class="btn" type="button" data-example="example-vpn">Show VPN example</button>
+      <p class="muted"><b>We find the competitors:</b> a fictional meal kit brand, "Planto", with that box left empty.</p>
+      <button class="btn" type="button" data-example="example-auto">Show automatic example</button>
       <div id="live-status" class="live-status"></div>
     </div>
   </div>

@@ -259,7 +259,10 @@ function renderRun(r) {
     : `<div class="comp-card"><b>${esc(s.competitor)}</b><div class="big">0</div><span class="muted">No YouTube sponsorships found in the last 90 days.</span></div>`;
   $("#live-result").innerHTML = `
     <div class="card"><h3>Results for ${esc(r.brand)}${r.description ? ` <span class="muted">(${esc(r.description)})</span>` : ""}</h3>
-      <p class="muted">Competitors: ${r.competitors.map(esc).join(", ")} · run ${esc(r.run_id)} · ${r.cost ? `${r.cost.seconds}s, ${r.cost.youtube_units} YouTube units, ${r.cost.claude_calls} small AI checks` : ""}</p>
+      <p class="muted">${r.competitors.length ? `Competitors: ${r.competitors.map(esc).join(", ")} · ` : ""}run ${esc(r.run_id)} · ${r.cost ? `${r.cost.seconds}s, ${r.cost.youtube_units} YouTube units, ${r.cost.claude_calls} small AI checks` : ""}</p>
+      ${(r.suggested || []).length ? `<div class="newbox"><b>We picked these competitors for you.</b> Not quite right? Run it again with your own.
+        <ul class="findings" style="margin:6px 0 0">${r.suggested.map(c => `<li><b>${esc(c.name)}</b>: ${esc(c.why)}${c.tracked_creators_sponsored ? ` <span class="muted">(already sponsors ${c.tracked_creators_sponsored} of our 42 tracked creators)</span>` : ""}</li>`).join("")}</ul>
+        <span class="muted">Suggested by AI from the product description, so check them.</span></div>` : ""}
       ${r.note ? `<p><b>${esc(r.note)}</b></p>` : ""}
       <div class="comp-cards">${sum.map(card).join("")}</div>
       <div class="hchart" id="live-chart"></div></div>
@@ -285,16 +288,17 @@ function renderRun(r) {
     { legendItems: [[C.s1, "Paid sponsorship"], [C.s3, "Affiliate / partner link"]], labelWidth: 110 });
   $("#live-result").scrollIntoView({ behavior: "smooth" });
 }
-$("#live-example").addEventListener("click", async () => {
-  try { renderRun(await (await fetch("runs/example-vpn.json")).json()); liveStatus(""); }
+$$("[data-example]").forEach(b => b.addEventListener("click", async () => {
+  try { renderRun(await (await fetch(`runs/${b.dataset.example}.json`)).json()); liveStatus(""); }
   catch { liveStatus("The example can only load on the live website.", true); }
-});
+}));
 $("#live-form").addEventListener("submit", async e => {
   e.preventDefault();
   const f = Object.fromEntries(new FormData(e.target));
   $("#live-go").disabled = true;
   liveStatus(`<span class="spinner"></span>Starting…`);
   try {
+    if (!f.competitors.trim() && f.description.trim().length < 8) throw new Error("Name a competitor, or say what the product does so we can find them.");
     const r = await fetch("api/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(f) });
     const j = await r.json();
     if (!r.ok) throw new Error(j.error || "Could not start the run.");

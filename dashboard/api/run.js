@@ -24,8 +24,10 @@ module.exports = async function handler(req, res) {
   const brand = clean(body.brand, 40);
   const description = clean(body.description, 120);
   const competitors = String(body.competitors ?? "").split(",").map(c => clean(c, 40)).filter(Boolean).slice(0, 5);
-  if (!brand || competitors.length === 0)
-    return res.status(400).json({ error: "Enter a brand and at least one competitor." });
+  if (!brand) return res.status(400).json({ error: "Enter a brand name." });
+  // No competitors? The run finds them from the description, so it needs one
+  if (competitors.length === 0 && description.length < 8)
+    return res.status(400).json({ error: "Name at least one competitor, or say what the product does so we can find them." });
 
   // Limits: one run at a time, and a daily cap
   const runs = await (await gh(`/actions/workflows/${WORKFLOW}/runs?per_page=30`)).json();
