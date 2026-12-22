@@ -11,12 +11,12 @@
     "named_sponsor_but_paid_box_not_ticked_pct": 41
   },
   "view_effect_vs_unsponsored": {
-    "ad_segment_pct": -6,
+    "ad_segment_pct": -9,
     "ad_segment_clear_difference": false,
-    "dedicated_video_pct": -43,
+    "dedicated_video_pct": -47,
     "dedicated_range_pct": [
-      -54,
-      -29
+      -57,
+      -34
     ],
     "dedicated_clear_difference": true
   },
@@ -79,28 +79,28 @@
       "recommended_rank": 1,
       "creator": "@ByteByteGo",
       "segment": "developer",
-      "shortlist_score_0_100": 68,
+      "shortlist_score_0_100": 71,
       "ai_tool_competitors": 0
     },
     {
       "recommended_rank": 2,
+      "creator": "@aiexplained-official",
+      "segment": "ai",
+      "shortlist_score_0_100": 69,
+      "ai_tool_competitors": 1
+    },
+    {
+      "recommended_rank": 3,
       "creator": "@ThePrimeTimeagen",
       "segment": "developer",
       "shortlist_score_0_100": 66,
       "ai_tool_competitors": 1
     },
     {
-      "recommended_rank": 3,
-      "creator": "@JeffGeerling",
-      "segment": "developer",
-      "shortlist_score_0_100": 63,
-      "ai_tool_competitors": 0
-    },
-    {
       "recommended_rank": 4,
       "creator": "@mreflow",
       "segment": "ai",
-      "shortlist_score_0_100": 63,
+      "shortlist_score_0_100": 64,
       "ai_tool_competitors": 6
     }
   ],
@@ -120,7 +120,7 @@
     {
       "creator": "@matthew_berman",
       "ai_tool_sponsors_6m": 10,
-      "overall_shortlist_rank": 16,
+      "overall_shortlist_rank": 14,
       "out_of": 25
     },
     {

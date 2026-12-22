@@ -239,7 +239,7 @@ The notable error: *"This is basically an ad for [competitor]… getting that in
 ## 6. Analysis
 
 ### 6a. Do sponsored videos perform differently? (`src/analysis_performance.py`)
-**Fair-comparison rules (set in Step 2, before seeing any results):** long-form videos only, at least 14 days old, from creators with 6+ such videos. That gives **1,512 videos from 39 creators (993 sponsored)**.
+**Fair-comparison rules (set in Step 2, before seeing any results):** long-form videos only, at least 14 days old, from creators with 6+ such videos. After the 21 Dec 2026 refresh that gives **1,643 videos from 39 creators (1,094 sponsored)**.
 
 **Performance index** = a video's views ÷ that creator's median views. 1.0 means "a normal video for this creator", so a 20M-subscriber channel and a 200k one can be compared fairly.
 
@@ -247,20 +247,20 @@ Three comparisons, from simplest to most careful:
 
 | Method | Result | Clear difference? |
 |---|---|---|
-| 1. Median index, sponsored vs not | 1.00 vs 1.03 | No (Mann-Whitney p = 0.10) |
-| 2. Creator by creator (22 creators with 3+ of each) | Sponsored videos below usual in 13 of 22; median ratio 0.90 | No (Wilcoxon p = 0.34) |
-| 3. Regression: same creator, video age and length held equal | **−13%** views (95% range −23% to −3%) | Yes (p = 0.015) |
+| 1. Median index, sponsored vs not | 0.99 vs 1.03 | Borderline (Mann-Whitney p = 0.04) |
+| 2. Creator by creator (23 creators with 3+ of each) | Sponsored videos below unsponsored ones in 14 of 23; median ratio 0.85 | No (Wilcoxon p = 0.17) |
+| 3. Regression: same creator, video age and length held equal | **−16%** views (95% range −25% to −6%) | Yes (p = 0.002) |
 
-**Splitting by sponsorship type explains it.** A video counts as **dedicated** if the sponsor's brand is in the title (88 videos), otherwise **integrated** (an ad segment inside a normal video, 905 videos):
+**Splitting by sponsorship type explains it.** A video counts as **dedicated** if the sponsor's brand is in the title (94 videos), otherwise **integrated** (an ad segment inside a normal video, 1,000 videos):
 
 | Type (vs unsponsored, same controls) | Views | Clear difference? |
 |---|---|---|
-| Integrated ad segment | −6% (−16% to +5%) | No (p = 0.29) |
-| **Dedicated video** | **−43%** (−54% to −29%) | **Yes (p < 0.001)** |
+| Integrated ad segment | −9% (−18% to +2%) | No (p = 0.10) |
+| **Dedicated video** | **−47%** (−57% to −34%) | **Yes (p < 0.001)** |
 
 Engagement (likes + comments per 1,000 views) is about the same for all three types.
 
-**How to read this:** an ad segment doesn't measurably cost views; a whole video about a sponsor's product gets about half the usual views. **This is an association, not proof:** creators may choose to sponsor videos on less popular topics, and 64% of dedicated videos are consumer-tech product reviews.
+**How to read this:** an ad segment may cost a few views, but the gap is too small to be sure of; a whole video about a sponsor's product gets about half the usual views. **This is an association, not proof:** creators may choose to sponsor videos on less popular topics, and 64% of dedicated videos are consumer-tech product reviews.
 
 *Plain-English guide to the tests:*
 - **p-value:** how surprising the gap would be if sponsorship made no difference. Below 0.05 is the usual bar for "probably not chance".
@@ -304,3 +304,15 @@ Six components per creator, each turned into a **0–100 score (percentile rank 
 - **What the check does *not* catch:** a real number attached to the wrong thing. In testing, Claude described a creator's *overall shortlist rank* as a "crowding rank". The fix was to give every number a self-explaining name in the facts (`overall_shortlist_rank`, `recommended_rank`, `shortlist_score_0_100`). The final text was also reviewed by Claude before sending.
 - **Email format:** table layout with inline styles (works in Gmail and Outlook); charts embedded as inline attachments (`cid:`); a self-contained `report_preview.html` with the charts baked in, for viewing in any browser.
 - **Sending:** Resend's free plan (from `onboarding@resend.dev`, to the account owner's address). Sent once for the demo.
+
+---
+
+## 8. Refreshing the data (`src/refresh.py`)
+
+YouTube's API policy limits how long data can be stored without a refresh (30 days). One command looks up the **same** videos and comments again, updates text and counts, deletes anything no longer on YouTube, and redoes the analysis.
+
+- **Free:** YouTube API only (about 3,100 of 10,000 daily units), no AI calls. Existing brand and comment labels are kept.
+- **Safe:** everything is fetched before anything is changed, saved in one step, and it stops if more than 8% of items look missing.
+- **No new videos are added**, so the study window stays 1 Jun - 29 Nov 2026.
+- **Views keep growing:** counts are taken at the refresh date, so results can shift slightly each time.
+- **Not covered:** older versions of the published result files remain in the Git history.

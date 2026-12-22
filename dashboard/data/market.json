@@ -196,7 +196,7 @@
   {
    "segment": "AI",
    "tone": "negative",
-   "n": 166
+   "n": 165
   },
   {
    "segment": "AI",
@@ -206,12 +206,12 @@
   {
    "segment": "AI",
    "tone": "positive",
-   "n": 73
+   "n": 72
   },
   {
    "segment": "Consumer tech",
    "tone": "negative",
-   "n": 374
+   "n": 373
   },
   {
    "segment": "Consumer tech",
@@ -231,12 +231,12 @@
   {
    "segment": "Developer",
    "tone": "neutral",
-   "n": 147
+   "n": 146
   },
   {
    "segment": "Developer",
    "tone": "positive",
-   "n": 374
+   "n": 373
   },
   {
    "segment": "Productivity",
@@ -721,7 +721,7 @@
    "brand": "CodeRabbit",
    "category": "Dev tool",
    "tone": "neutral",
-   "n": 10
+   "n": 9
   },
   {
    "brand": "CodeRabbit",
@@ -757,7 +757,7 @@
    "brand": "Corsair",
    "category": "Hardware",
    "tone": "negative",
-   "n": 37
+   "n": 36
   },
   {
    "brand": "Corsair",
@@ -1177,7 +1177,7 @@
    "brand": "Granola",
    "category": "AI tool",
    "tone": "positive",
-   "n": 2
+   "n": 1
   },
   {
    "brand": "Greptile",
@@ -1507,7 +1507,7 @@
    "brand": "Lambda",
    "category": "Hosting / cloud",
    "tone": "negative",
-   "n": 7
+   "n": 6
   },
   {
    "brand": "Lambda",
@@ -2383,7 +2383,7 @@
    "brand": "Sentry",
    "category": "Dev tool",
    "tone": "positive",
-   "n": 113
+   "n": 112
   },
   {
    "brand": "ServerPartDeals",
@@ -3271,15 +3271,15 @@
  "format_effect": [
   {
    "label": "Ad segment in a normal video",
-   "effect_pct": -6.1,
-   "ci_low_pct": -16.5,
-   "ci_high_pct": 5.5
+   "effect_pct": -9.0,
+   "ci_low_pct": -18.5,
+   "ci_high_pct": 1.7
   },
   {
    "label": "Dedicated sponsor video",
-   "effect_pct": -43.0,
-   "ci_low_pct": -54.2,
-   "ci_high_pct": -29.1
+   "effect_pct": -47.1,
+   "ci_low_pct": -57.5,
+   "ci_high_pct": -34.3
   }
  ],
  "sponsor_rate_by_segment": [

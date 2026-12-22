@@ -101,7 +101,7 @@ def main():
         if r.reach_score >= 70:
             bits.append("big reach")
         if pd.notna(r.ad_tolerance_score) and r.ad_tolerance_score >= 70:
-            bits.append("sponsored videos keep their usual views")
+            bits.append("ad segments do well vs their usual views")
         return "; ".join(bits[:2]) or "solid all-round"
     picks = [{"creator": r["name"], "handle": r.handle, "subscribers": size(r.subscribers), "niche": r.niche,
               "why": f"{r.niche} audience, where your competitors invest. {reason(r).capitalize()}. No competitor sponsor in the last {RECENT_DAYS} days",

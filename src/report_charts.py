@@ -41,7 +41,8 @@ def finish(fig, ax, title, subtitle):
     fig.text(0.02, 0.86, subtitle, fontsize=10, color=INK2, va="top")
 
 
-def chart_effect():
+def chart_effect(conn):
+    n_videos, n_creators = conn.execute("SELECT COUNT(*), COUNT(DISTINCT channel_id) FROM video_performance").fetchone()
     reg = pd.read_csv(ROOT / "outputs" / "tables" / "regression_by_sponsor_type.csv")
     fig, ax = plt.subplots(figsize=(7, 3.0))
     y = np.arange(len(reg))[::-1]
@@ -57,8 +58,8 @@ def chart_effect():
     ax.set_xlabel("Views vs unsponsored videos, % (line = 95% range)", fontsize=10)
     ax.grid(axis="x", color=GRID, lw=0.8)
     ax.set_axisbelow(True)
-    finish(fig, ax, "Ad segments hold views; dedicated sponsor videos don't",
-           "Same creator, video age and length held equal · 1,512 videos, 39 creators")
+    finish(fig, ax, "Dedicated sponsor videos get far fewer views",
+           f"Same creator, video age and length held equal · {n_videos:,} videos, {n_creators} creators")
     fig.savefig(OUT / "1_view_effect.png")
 
 
@@ -136,7 +137,7 @@ def chart_brands():
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     conn = connect()
-    chart_effect()
+    chart_effect(conn)
     chart_categories(conn)
     chart_reception(conn)
     chart_brands()

@@ -57,11 +57,14 @@ def main():
     best, worst = ", ".join(reac.brand.tail(2)[::-1]), ", ".join(reac.brand.head(2))
     crowded = [c["creator"] for c in b["creator_list"] if c["status"] == "Crowded"]
 
+    effect = json.loads((ROOT / "outputs" / "report_facts.json").read_text())["view_effect_vs_unsponsored"]
+    y, m, d = map(int, conn.execute("SELECT MAX(date(captured_at)) FROM video_stats").fetchone()[0].split("-"))
+    refreshed = f"{date(y, m, d):%-d %b %Y}"
     tracked = conn.execute("SELECT COUNT(*) FROM channels").fetchone()[0]
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(["html", "j2"]))
     ctx = dict(b=b, cadence=cadence, period=period, headline=headline, cadence_note=note, tracked=tracked,
                available=available, results=results, worked=worked, weakest=weakest, best=best, worst=worst,
-               crowded=crowded)
+               crowded=crowded, effect=effect, refreshed=refreshed)
     charts = ROOT / "outputs" / "charts"
     embed = lambda n: "data:image/png;base64," + base64.b64encode((charts / n).read_bytes()).decode()  # noqa: E731
     tpl = env.get_template("digest.html.j2")

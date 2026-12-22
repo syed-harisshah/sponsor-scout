@@ -84,13 +84,13 @@
     <div style="{{ q }}">5. What should we watch out for?</div>
     <div style="background:#fdf3ec;border-left:4px solid #eb6834;border-radius:4px;padding:10px 14px;font-size:14px;line-height:1.5;">
       ⚠️ {{ b.watch_out }}<br>⚠️ Avoid crowded creators ({{ crowded | join(", ") }}): their viewers already see many AI-tool ads.<br>
-      💡 Prefer a short ad segment over a whole sponsored video: in our data, ad segments kept the creator's usual audience, while dedicated videos got about 43% fewer views.
+      💡 Prefer a short ad segment over a whole sponsored video: in our data, dedicated videos got about {{ effect.dedicated_video_pct | abs }}% fewer views than the creator's usual. Ad segments got about {{ effect.ad_segment_pct | abs }}% fewer, {{ 'a clear but smaller drop' if effect.ad_segment_clear_difference else 'which is too small to be sure of' }}.
     </div>
   </td></tr>
 
   <!-- Footer -->
   <tr><td style="padding:22px 28px 26px 28px;font-size:11px;line-height:1.55;color:#52514e;">
-    {{ cadence_note }}<br>
+    {{ cadence_note }} View counts last updated {{ refreshed }}.<br>
     How it works: public YouTube videos from {{ tracked }} tech creators, plus a YouTube search for your competitors' sponsorships ({{ b.competitor_videos_seen }} competitor videos found, each double-checked by AI).
     Sponsors detected with rules (about 91% accurate); brands and viewer reactions labelled by Claude (about 93–98% accurate). These are AI-reviewed estimates; niches were not checked. We can't see prices, clicks or sales.
   </td></tr>

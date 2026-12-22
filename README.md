@@ -39,7 +39,7 @@ An email built around **5 questions**, each answered in one plain sentence plus 
 **Demo client:** *Jotwise*, a fictional AI note-taking app. Competitors: Granola, Otter.ai, Fireflies.ai, Fathom, Notion (`config/client.yaml`; change this file to run it for any brand).
 
 ### Example result for Jotwise
-- **Contact:** 16 creators are available, led by ByteByteGo, ThePrimeagen, Jeff Geerling and Matt Wolfe; for a productivity audience, Tiago Forte. Avoid crowded creators like Tech With Tim (20 AI-tool sponsors in 6 months).
+- **Contact:** 17 creators are available, led by ByteByteGo, AI Explained, ThePrimeagen and Matt Wolfe; for a productivity audience, Jeff Su and Tiago Forte. Avoid crowded creators like Tech With Tim (20 AI-tool sponsors in 6 months).
 - **Competitors:** Granola runs paid sponsorships with 12 creators (productivity, dev, tech reviews), and those videos get about the creator's usual views. Notion uses affiliate links with small productivity creators. Fireflies and Fathom aren't sponsoring on YouTube.
 - **Watch out:** Granola is the most active rival (27 sponsored videos), and recently signed Tool Finder.
 
@@ -100,11 +100,11 @@ Enter a brand and up to 5 competitors at [the Live run tab](https://sponsor-scou
 |---|---|
 | Long-form tech videos that carry paid promotion | **66%** (1,099 of 1,655) |
 | Named a sponsor but didn't tick YouTube's paid-promotion box | **41%** (reported in aggregate only) |
-| Views: **ad segment** inside a normal video vs the creator's usual | **−6%**, no clear difference |
-| Views: **dedicated** sponsor video vs the creator's usual | **−43%** (range −54% to −29%) |
+| Views: **ad segment** inside a normal video vs the creator's usual | **−9%** (range −18% to +2%), not a clear difference |
+| Views: **dedicated** sponsor video vs the creator's usual | **−47%** (range −57% to −34%) |
 | Viewer reactions to sponsors: developer vs AI-channel audiences | 51% vs 24% positive |
 | Biggest sponsor categories | Dev tools 26%, hardware 21%, AI tools 19%; VPNs only 3% |
-| Creators AI-tool brands crowd onto | Tech With Tim (21 AI-tool sponsors in 6 months), Paul J Lipsky (18) |
+| Creators AI-tool brands crowd onto | Tech With Tim (20 AI-tool sponsors in 6 months), Paul J Lipsky (18) |
 
 **Biggest finding:** the ad's creativity matters more than the brand. The most-liked sponsors (Railway, PlanetScale, Sentry, 80–90% positive) appear in ThePrimeagen's and Fireship's comedic ad reads.
 
@@ -156,6 +156,7 @@ The first versions were worse, and the errors drove the fixes. The sponsor rules
 - Official API only.
 - Comment authors are never stored.
 - Raw data isn't published (`.gitignore`).
+- Stored YouTube data is refreshed or deleted within 30 days with one free command (`src/refresh.py`), as YouTube's API policy requires. Last run: 21 Dec 2026, so the next is due by 20 Jan 2027.
 - Figures are labelled as this project's analysis, not YouTube metrics.
 - Disclosure findings are reported in aggregate, never as an accusation against one creator.
 
@@ -171,7 +172,7 @@ The first versions were worse, and the errors drove the fixes. The sponsor rules
 | **Discovery is a sample** | YouTube search returns top results only, so it finds *many* competitor sponsorships, not *all*. |
 | **Text-based detection** | Sponsors only *said out loud* can be missed (watch check: at most ~10%). |
 | **Vocal minority** | Only ~3% of comments mention sponsors, and we read the top 100 per video. Reactions are a signal, not a survey; small groups are labelled "too few comments to judge". |
-| **Snapshot** | One 6-month collection, not a live weekly service. "This week" = the last 7 days of the data. |
+| **Snapshot** | Videos published 1 Jun – 29 Nov 2026, not a live weekly service. "This week" = the last 7 days of that window. View, like and comment counts were refreshed on 21 Dec 2026. |
 | **English-language, mostly North America / UK** | Results may differ in other markets. |
 
 ---
@@ -180,7 +181,7 @@ The first versions were worse, and the errors drove the fixes. The sponsor rules
 
 | Item | Cost |
 |---|---|
-| YouTube Data API | Free (about 3,000 units total; free allowance is 10,000/day) |
+| YouTube Data API | Free (each refresh uses about 3,100 units; the free allowance is 10,000 a day) |
 | Claude Haiku (brand extraction, comment labels, checks, summaries) | **About US$0.50** for the whole project |
 | Email (Resend free plan) | Free |
 
@@ -193,6 +194,8 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 cp .env.example .env      # add YouTube, Anthropic and Resend keys
 ```
 Pipeline, in order: `resolve_channels` → `collect` → `tag_creator_comments` → `detect_sponsors` → `extract_sponsors --submit/--collect` → `clean_brands` → `find_sponsor_comments` → `label_comments --submit/--collect` → `analysis_performance` → `analysis_competitors` → `scorecard` → `discover_creators` → `competitor_intel` → `recommend` → `digest_charts` → `build_digest` → `send_report --digest` → `export_dashboard` (all in `src/`).
+
+To refresh the stored data and redo the results (free, no AI calls): `.venv/bin/python src/refresh.py`
 
 To use it for a different brand: edit `config/client.yaml` (brand + competitors) and `config/channels.yaml` (creators).
 

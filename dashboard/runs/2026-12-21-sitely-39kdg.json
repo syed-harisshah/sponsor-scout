@@ -70,7 +70,7 @@
    "subscribers": 344000,
    "niche": "Cars & travel",
    "published": "2026-12-19",
-   "title": "Exploring the Thailand Most Tourists Never See \ud83c\uddf9\ud83c\udded Umphang \u2192 Mae Sot",
+   "title": "Exploring the Thailand Most Tourists Never See 🇹🇭 Umphang → Mae Sot",
    "video_id": "SxubOIBLGTY",
    "deal_type": "sponsored",
    "views_vs_usual": null,
@@ -97,12 +97,12 @@
   },
   {
    "competitor": "Hostinger",
-   "creator": "\uc5b4\ube44\uc6d4\ub4dc UhBee World",
+   "creator": "어비월드 UhBee World",
    "handle": "@----",
    "subscribers": 3880000,
    "niche": "AI & tech news",
    "published": "2026-12-18",
-   "title": "I Asked AI \u201cShould I Sign This Deal?\u201d \u2014 It Even Wrote a Negotiation Email! | Hostinger Hermes",
+   "title": "I Asked AI “Should I Sign This Deal?” — It Even Wrote a Negotiation Email! | Hostinger Hermes",
    "video_id": "nbU7tiwWArA",
    "deal_type": "sponsored",
    "views_vs_usual": null,
@@ -326,7 +326,7 @@
    "subscribers": 6700000,
    "niche": "Entertainment",
    "published": "2026-11-09",
-   "title": "Dave Chappelle CANCELLED By Republicans & Nvidia CEO Jensen Huang\u2019s Crazy Affair with a Chinese Spy",
+   "title": "Dave Chappelle CANCELLED By Republicans & Nvidia CEO Jensen Huang’s Crazy Affair with a Chinese Spy",
    "video_id": "HI2iWU6ErTg",
    "deal_type": "sponsored",
    "views_vs_usual": 1.12,
@@ -438,7 +438,7 @@
    "subscribers": 343000,
    "niche": "Cars & travel",
    "published": "2026-10-18",
-   "title": "5 Nights On Carnival\u2019s Most Bizarre Ship",
+   "title": "5 Nights On Carnival’s Most Bizarre Ship",
    "video_id": "g6n9B5mPA7Y",
    "deal_type": "sponsored",
    "views_vs_usual": 1.28,
@@ -536,7 +536,7 @@
    "paid": 25,
    "affiliate": 0,
    "niches": "Lifestyle & wellness, Entertainment, Cars & travel",
-   "size_range": "240k\u201310.5M",
+   "size_range": "240k–10.5M",
    "views_vs_usual": null,
    "views_sample": 2,
    "reaction": "23% positive, 62% negative (13 comments)"
@@ -548,7 +548,7 @@
    "paid": 1,
    "affiliate": 3,
    "niches": "AI & tech news, Business & careers",
-   "size_range": "391k\u2013971k",
+   "size_range": "391k–971k",
    "views_vs_usual": null,
    "views_sample": 0,
    "reaction": "too few comments to judge (0)"
@@ -560,7 +560,7 @@
    "paid": 2,
    "affiliate": 1,
    "niches": "AI & tech news, Business & careers",
-   "size_range": "311k\u20133.9M",
+   "size_range": "311k–3.9M",
    "views_vs_usual": null,
    "views_sample": 1,
    "reaction": "too few comments to judge (0)"
@@ -668,5 +668,6 @@
   "youtube_units": 112,
   "claude_calls": 72,
   "seconds": 93
- }
+ },
+ "refreshed": "2026-12-22T00:18:47Z"
 }

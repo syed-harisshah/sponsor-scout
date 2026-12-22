@@ -79,6 +79,11 @@ function ciH(el, rows, { min = -65, max = 15, labelWidth = 210 } = {}) {
 }
 
 /* ---------- overview ---------- */
+function formatText(f) {
+  const v = f.view_effect_vs_unsponsored;
+  return `videos entirely about a sponsor get about ${Math.abs(v.dedicated_video_pct)}% fewer views than the creator's usual. A short ad read gets about ${Math.abs(v.ad_segment_pct)}% fewer, ${
+    v.ad_segment_clear_difference ? "a clear but smaller drop" : "too small a gap to be sure of"}.`;
+}
 function overview() {
   const f = D.overview.facts;
   $("#client-chip").innerHTML = `Demo client: <b>${esc(D.overview.client)}</b> (fictional) · ${esc(D.overview.client_description)}`;
@@ -90,12 +95,15 @@ function overview() {
     [f.sponsorship_rate.named_sponsor_but_paid_box_not_ticked_pct + "%", "named a sponsor but didn't tick YouTube's paid-promotion box"],
   ];
   $("#kpis").innerHTML = k.map(([v, l]) => `<div class="kpi"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div></div>`).join("");
+  const crowd = f.most_crowded_creators[0];
+  const ft = formatText(f); $("#format-takeaway").textContent = ft[0].toUpperCase() + ft.slice(1);
+  $("#refreshed").textContent = `View counts last updated ${D.overview.refreshed}.`;
   const comp = D.competitors.summary.filter(c => c.creators).sort((a, b) => b.videos - a.videos)[0];
   $("#findings").innerHTML = [
-    `<b>Format matters:</b> a short ad read keeps the creator's usual audience; a whole sponsored video gets about ${Math.abs(f.view_effect_vs_unsponsored.dedicated_video_pct)}% fewer views.`,
+    `<b>Format matters:</b> ${formatText(f)}`,
     `<b>AI tools are the new big sponsor</b> (${f.sponsors.ai_tool_pct}% of sponsor reads); VPNs, the "classic" YouTube sponsor, are only ${f.sponsors.vpn_security_pct}%.`,
     `<b>Audiences differ:</b> developer viewers are the warmest to sponsors (${f.viewer_reception_pct.developer.positive}% positive); AI-channel viewers push back most (${f.viewer_reception_pct.ai.negative}% negative).`,
-    `<b>Competitors crowd onto the same creators:</b> Tech With Tim had 21 AI-tool sponsors in 6 months, and ranks last on fit.`,
+    `<b>Competitors crowd onto the same creators:</b> ${esc(crowd.creator)} had ${crowd.ai_tool_sponsors_6m} AI-tool sponsors in 6 months, and ranks ${crowd.overall_shortlist_rank} of ${crowd.out_of} on fit.`,
     `<b>For ${esc(D.overview.client)}:</b> ${esc(comp.competitor)} is the only rival buying YouTube at scale (${comp.creators} creators); ${D.creators.filter(c => c.status === "Available").length} good-fit creators are still available.`,
   ].map(x => `<li>${x}</li>`).join("");
 }

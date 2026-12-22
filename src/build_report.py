@@ -35,7 +35,7 @@ def why(r) -> str:
     if r.availability_score >= 70:
         bits.append("few sponsors so far")
     if pd.notna(r.ad_tolerance_score) and r.ad_tolerance_score >= 70:
-        bits.append("sponsored videos hold views")
+        bits.append("ad segments do well vs their usual views")
     if r.reach_score >= 70:
         bits.append("strong reach")
     if r.availability_score < 25:

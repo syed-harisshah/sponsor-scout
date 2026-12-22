@@ -431,3 +431,22 @@ Reviewed every section by asking "does this help a brand decide?". Four changes:
 3. **The second run succeeded** in 93 seconds: Squarespace, Wix and Hostinger, 32 sponsorships from 15 creators. The original error text wasn't visible, so stray spaces are the likely cause, not a proven one.
 
 **Limit seen in that run:** no competitor had the 3 newest-first videos needed, so typical views were correctly shown as "not enough unbiased data".
+
+
+---
+
+## Step 10: Data refresh *(21 Dec 2026)*
+
+**Why:** the data was collected on 29 Nov, and YouTube's policy is to refresh or delete stored data within 30 days. That step had been planned but not built.
+
+**What happened:** `src/refresh.py` updated 3,128 videos and 131,131 comments for free in under 3 minutes. 1 video and 356 comments were no longer on YouTube and were deleted here too. Older sample emails and preview copies that held out-of-date numbers were removed.
+
+| Result | Before (29 Nov counts) | After (21 Dec counts) |
+|---|---|---|
+| Videos sponsored | 66% | 66% (unchanged) |
+| Videos old enough to compare | 1,512 | 1,643 |
+| Dedicated sponsor videos vs usual | -43% | **-47%** (range -57% to -34%) |
+| Ad segments vs usual | -6%, unclear | -9%, still unclear (range -18% to +2%) |
+| Creators available for Jotwise | 16 | 17 (AI Explained now has enough data) |
+
+**Wording corrected:** "ad segments keep the usual audience" became "about 9% fewer, too small a gap to be sure of". These figures now update by themselves in the dashboard and digest. Earlier entries in this log keep the numbers from the time.

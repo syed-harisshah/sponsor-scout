@@ -136,7 +136,7 @@ def main():
                               "sponsorships": int(cats[cats.category == k].creators.sum()),
                               "examples": cats[cats.category == k].sort_values("creators", ascending=False).brand.head(6).tolist()}
                              for k, v in CATEGORIES.items() if k != "unknown"])
-    dump("overview.json", {"facts": facts, "client": brief["client"], "client_description": brief["client_description"],
+    dump("overview.json", {"facts": facts, "refreshed": conn.execute("SELECT MAX(date(captured_at)) FROM video_stats").fetchone()[0], "client": brief["client"], "client_description": brief["client_description"],
                            "competitors": brief["competitors"],
                            "digest": json.loads((ROOT / "outputs" / "digest_meta.json").read_text())})
     # one bundled script so the dashboard also works when opened straight from disk (no server needed)
