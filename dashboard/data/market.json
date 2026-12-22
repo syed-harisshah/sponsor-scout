@@ -119,7 +119,7 @@
   {
    "segment": "Developer",
    "category": "Dev tool",
-   "n": 222
+   "n": 223
   },
   {
    "segment": "Developer",
@@ -129,7 +129,7 @@
   {
    "segment": "Developer",
    "category": "Learning",
-   "n": 23
+   "n": 21
   },
   {
    "segment": "Developer",
@@ -139,12 +139,12 @@
   {
    "segment": "Developer",
    "category": "Productivity SaaS",
-   "n": 26
+   "n": 27
   },
   {
    "segment": "Developer",
    "category": "Unknown",
-   "n": 3
+   "n": 2
   },
   {
    "segment": "Developer",
@@ -231,7 +231,7 @@
   {
    "segment": "Developer",
    "tone": "neutral",
-   "n": 146
+   "n": 145
   },
   {
    "segment": "Developer",
@@ -644,12 +644,6 @@
    "category": "Hardware",
    "tone": "negative",
    "n": 3
-  },
-  {
-   "brand": "CSS Demystified",
-   "category": "Learning",
-   "tone": "neutral",
-   "n": 1
   },
   {
    "brand": "Canine",
@@ -1081,7 +1075,7 @@
    "brand": "G2i",
    "category": "Productivity SaaS",
    "tone": "positive",
-   "n": 1
+   "n": 3
   },
   {
    "brand": "General Translation",
@@ -2590,12 +2584,6 @@
    "n": 1
   },
   {
-   "brand": "The Prime",
-   "category": "Unknown",
-   "tone": "positive",
-   "n": 2
-  },
-  {
    "brand": "The Rite Books",
    "category": "Lifestyle / other",
    "tone": "negative",
@@ -3035,7 +3023,7 @@
   },
   {
    "offer": "percent_off",
-   "n": 166
+   "n": 165
   },
   {
    "offer": "promo_code",
@@ -3047,7 +3035,7 @@
   },
   {
    "offer": "limited_time",
-   "n": 97
+   "n": 96
   },
   {
    "offer": "free_download_or_plan",

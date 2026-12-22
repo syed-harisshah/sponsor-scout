@@ -2905,7 +2905,7 @@
     "videos": 2
    },
    {
-    "brand": "ByteByteGo",
+    "brand": "Snowflake",
     "videos": 1
    }
   ],
@@ -2917,13 +2917,13 @@
    },
    {
     "date": "2026-06-01",
-    "brand": "ByteByteGo",
-    "category": "Learning"
+    "brand": "Snowflake",
+    "category": "Dev tool"
    }
   ],
   "all_sponsors": [
-   "ByteByteGo",
-   "CodeRabbit"
+   "CodeRabbit",
+   "Snowflake"
   ]
  },
  {
@@ -2946,7 +2946,7 @@
   },
   "long_form_videos": 76,
   "pct_sponsored": 97,
-  "distinct_sponsors": 14,
+  "distinct_sponsors": 13,
   "viewers_positive_pct": 68,
   "ad_segment_views": "≈ usual · 74",
   "brand_video_views": "none",
@@ -3018,7 +3018,6 @@
    "PlanetScale",
    "Sentry",
    "SpaceX AI (Grok)",
-   "The Prime",
    "Tuple",
    "WorkOS"
   ]
@@ -3132,28 +3131,15 @@
   },
   "long_form_videos": 26,
   "pct_sponsored": 8,
-  "distinct_sponsors": 1,
+  "distinct_sponsors": 0,
   "viewers_positive_pct": null,
   "ad_segment_views": "too few · 2",
   "brand_video_views": "none",
   "last_competitor_deal": null,
   "rival_ai_sponsors_6m": 0,
-  "top_sponsors": [
-   {
-    "brand": "CSS Demystified",
-    "videos": 1
-   }
-  ],
-  "recent_sponsors": [
-   {
-    "date": "2026-11-18",
-    "brand": "CSS Demystified",
-    "category": "Learning"
-   }
-  ],
-  "all_sponsors": [
-   "CSS Demystified"
-  ]
+  "top_sponsors": [],
+  "recent_sponsors": [],
+  "all_sponsors": []
  },
  {
   "name": "Coding with Lewis",

@@ -36,6 +36,7 @@ def main():
     aliases_path = ROOT / "config" / "brand_aliases.yaml"
     aliases = (yaml.safe_load(aliases_path.read_text()) or {}) if aliases_path.exists() else {}
     creator_owned = {key(n) for n in aliases.pop("CREATOR_OWNED", [])}
+    category_fixes = aliases.pop("CATEGORY_FIXES", {})
     alias_by_key = {key(a): official for official, names in aliases.items() for a in [official, *names]}
 
     df["k"] = df.brand_raw.map(key)
@@ -48,7 +49,7 @@ def main():
     cats = pd.read_sql_query("SELECT rowid AS rid, category FROM sponsorships", conn)
     cats = cats.merge(df[["rid", "brand"]], on="rid")
     main_cat = cats[cats.category != "unknown"].groupby("brand").category.agg(lambda s: s.value_counts().index[0])
-    cats["fixed"] = cats.brand.map(main_cat).fillna(cats.category)
+    cats["fixed"] = cats.brand.map(category_fixes).fillna(cats.brand.map(main_cat)).fillna(cats.category)
     changed = cats[cats.fixed != cats.category]
     conn.executemany("UPDATE sponsorships SET category = ? WHERE rowid = ?", zip(changed.fixed, changed.rid))
     print(f"{len(changed)} mentions re-categorised to their brand's main category")

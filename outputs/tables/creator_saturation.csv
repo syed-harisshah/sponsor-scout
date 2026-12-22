@@ -6,7 +6,7 @@ handle,segment,size_tier,subscribers,long_form,sponsored,distinct_brands,sponsor
 @TheCodingSloth,developer,mid (500k-5M),652000,3,3,1.0,3.0,100.0,100.0
 @TechWithTim,developer,mid (500k-5M),2130000,103,103,46.0,91.0,100.0,67.0
 @TwoMinutePapers,ai,mid (500k-5M),1850000,49,48,2.0,47.0,98.0,100.0
-@ThePrimeTimeagen,developer,mid (500k-5M),1170000,76,74,14.0,64.0,97.0,98.0
+@ThePrimeTimeagen,developer,mid (500k-5M),1170000,76,74,13.0,64.0,97.0,100.0
 @NetworkChuck,developer,big (5M+),5500000,25,24,15.0,26.0,96.0,65.0
 @aliabdaal,productivity,big (5M+),6720000,25,23,13.0,22.0,92.0,64.0
 @ColdFusion,ai,big (5M+),5270000,22,20,7.0,20.0,91.0,90.0
@@ -38,6 +38,6 @@ handle,segment,size_tier,subscribers,long_form,sponsored,distinct_brands,sponsor
 @aiexplained-official,ai,small (50k-500k),465000,15,3,1.0,2.0,20.0,100.0
 @TiagoForte,productivity,small (50k-500k),390000,23,3,1.0,1.0,13.0,0.0
 @Mrwhosetheboss,consumer_tech,big (5M+),23200000,22,2,3.0,3.0,9.0,0.0
-@kevinpowell,developer,mid (500k-5M),1000000,26,2,1.0,1.0,8.0,0.0
+@kevinpowell,developer,mid (500k-5M),1000000,26,2,0.0,0.0,8.0,0.0
 @Dave2D,consumer_tech,mid (500k-5M),3680000,13,0,0.0,0.0,0.0,0.0
 @bawad,developer,small (50k-500k),490000,5,0,0.0,0.0,0.0,0.0

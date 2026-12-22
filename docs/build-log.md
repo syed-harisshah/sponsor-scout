@@ -490,4 +490,18 @@ Reviewed every section by asking "does this help a brand decide?". Four changes:
 
 **Bug fixed:** the "never sponsored by these competitors" check only saw up to 11 sponsors per creator, and 24 of the 42 have more than it could see. It now uses the full list. No creator in the saved runs had been listed wrongly.
 
-**Found, not fixed:** ByteByteGo's own product is counted as one of its 3 sponsored videos (out of 8), so its real rate is 25%, not 38%.
+---
+
+## Step 14: Two sponsors with the wrong name *(21 Dec 2026)*
+
+**What looked wrong:** ByteByteGo, the top pick, was listed as sponsored by "ByteByteGo". It looked like self-promotion, which would have made its sponsor rate 25% instead of 38%.
+
+**What was really going on:** the creator had ticked YouTube's paid-promotion box, and following the ad's short link led to **Snowflake**. It was a real sponsor with the wrong name, so 38% was right all along. The AI only sees the link text (`go.bytebytego.com/...`), not where it leads.
+
+**Fixed**
+- "ByteByteGo" is now Snowflake, and "The Prime" (on The PrimeTime) is now G2i. Both were checked by following the link.
+- Kevin Powell's own course, CSS Demystified, no longer counts as a sponsor brand.
+- No score or percentage changed. The totals went from 309 to 307 brands and from 1,019 to 1,018 sponsorships.
+- The live run's "similar creators" table shows the full list again, with a "Show all" button.
+
+**Still open:** 14 videos count as sponsored although the only thing promoted is the creator's own product and the box isn't ticked (9 are from All About AI). Leaving them out would lower the 66% headline slightly.

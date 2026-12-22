@@ -17,14 +17,14 @@
   "key": "dev_tool",
   "name": "Dev tool",
   "definition": "software for developers: code review, IDEs, databases, APIs, browser infra (e.g. CodeRabbit, JetBrains, Mux)",
-  "sponsorships": 89,
+  "sponsorships": 90,
   "examples": [
    "CodeRabbit",
    "Apify",
-   "JetBrains",
-   "Blacksmith",
    "Supabase",
-   "SerpApi"
+   "Greptile",
+   "SerpApi",
+   "Sentry"
   ]
  },
  {
@@ -73,14 +73,14 @@
   "key": "learning",
   "name": "Learning",
   "definition": "courses & learning platforms (e.g. Brilliant, DataCamp, boot.dev)",
-  "sponsorships": 14,
+  "sponsorships": 12,
   "examples": [
    "Brilliant",
    "boot.dev",
    "BlueDot Impact",
-   "ByteByteGo",
-   "CSS Demystified",
-   "DataCamp"
+   "DataCamp",
+   "Outskill",
+   "Scrimba"
   ]
  },
  {

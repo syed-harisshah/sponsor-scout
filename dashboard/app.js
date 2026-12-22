@@ -359,7 +359,7 @@ function renderRun(r) {
   const match = Object.keys(segs).filter(s => segs[s] >= 2), comps = r.competitors.map(c => c.toLowerCase()), own = String(r.brand).toLowerCase();
   const taken = new Set(all.flatMap(c => [c.handle, c.creator]).filter(Boolean).map(x => x.toLowerCase()));
   const fresh = D.creators.filter(c => c.source === "tracked" && c.fit != null && match.includes(c.segment) && !taken.has(c.handle.toLowerCase()) && !taken.has(c.name.toLowerCase())
-    && !(c.all_sponsors || []).some(b => comps.includes(b.toLowerCase()) || b.toLowerCase() === own)).sort((a, b) => b.fit - a.fit).slice(0, 5);
+    && !(c.all_sponsors || []).some(b => comps.includes(b.toLowerCase()) || b.toLowerCase() === own)).sort((a, b) => b.fit - a.fit);
   const yt = (h, t) => h ? `<a href="https://www.youtube.com/${esc(h)}" target="_blank" rel="noopener"><b>${esc(t)}</b></a>` : `<b>${esc(t)}</b>`;
   const who = (h, t, subs) => `<td>${yt(h, t)}<span class="sub">${fmtSubs(subs)} subscribers</span></td>`;
   const openWhy = c => `${c.paid ? "Took a paid deal from" : "Shares affiliate links for"} ${listOf(c.competitors)}, last on ${fmtDate(c.published)}`;
@@ -385,8 +385,8 @@ function renderRun(r) {
         <td class="nowrap">${fmtDate(c.published)}</td><td>${viewsCell(c.views)}</td></tr>`).join("")}</tbody></table></div></div>` : ""}
 
     <div class="card"><h3>Similar creators your competitors haven't used</h3>
-      ${fresh.length ? `<p class="muted">Competitors pay ${esc(listOf(match.map(m => lower(channelType(m)))))} channels, so these are the same type, taken from the 42 creators we follow. We found no deals with your competitors on their channels.</p>
-      <div class="table-wrap"><table class="data live-t"><thead><tr><th>Creator</th><th>Type of channel</th><th>Worked with</th><th>Videos with a sponsor</th><th>Score<small>out of 100</small></th></tr></thead><tbody>
+      ${fresh.length ? `<p class="muted">Competitors pay ${esc(listOf(match.map(m => lower(channelType(m)))))} channels, so these are the same type, taken from the 42 creators we follow. We found no deals with your competitors on their channels. Best score first.</p>
+      <div class="table-wrap"><table class="data live-t" id="t-fresh"><thead><tr><th>Creator</th><th>Type of channel</th><th>Worked with</th><th>Videos with a sponsor</th><th>Score<small>out of 100</small></th></tr></thead><tbody>
       ${fresh.map(c => `<tr>${who(c.handle, c.name, c.subscribers)}<td>${esc(channelType(c.segment))}</td><td>None of these competitors</td><td>${c.pct_sponsored != null ? c.pct_sponsored + "%" : "–"}</td>
         <td><span class="score"><i style="width:${c.fit}%"></i></span><b>${c.fit}</b></td></tr>`).join("")}</tbody></table></div>
       <p class="foot">The score rates views, viewer interaction and how well ads go down. It doesn't measure fit with ${name}, so check that their viewers would want your product.</p>`
@@ -407,6 +407,7 @@ function renderRun(r) {
         <td>${viewsCell(c.views)}</td><td><a class="clamp" href="https://www.youtube.com/watch?v=${esc(c.video_id)}" target="_blank" rel="noopener">${esc(c.title)}</a></td></tr>`).join("")}</tbody></table></div>
       <p class="foot"><b>Read the views with care.</b> YouTube search shows popular videos first, so these can look better than a typical sponsorship. <b>–</b> means the video is under 14 days old or the creator has too few recent videos to compare. Each search keeps the 15 biggest creators, so smaller ones may be missing.</p></div>` : ""}`;
   if ($("#t-open")) compact($("#t-open"), 6, "creators");
+  if ($("#t-fresh")) compact($("#t-fresh"), 5, "creators");
   if ($("#t-all")) compact($("#t-all"), 6, "creators");
   $("#live-result").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }

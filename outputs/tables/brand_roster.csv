@@ -42,11 +42,11 @@ PostHog,dev_tool,2,8,"@DavidOndrej (6), @theo (2)",4.0
 Razer,consumer_hardware,2,8,"@HardwareCanucks (5), @ShortCircuit (3)",4.0
 Clerk,dev_tool,2,7,"@theo (6), @Fireship (1)",3.5
 Abacus AI,ai_tool,2,6,"@pauljlipsky (5), @WesRoth (1)",3.0
+G2i,productivity_saas,2,6,"@ThePrimeTimeagen (4), @theo (2)",3.0
 Infinite Red,dev_tool,2,6,"@theo (4), @ThePrimeTimeagen (2)",3.0
 Macroscope,dev_tool,2,6,"@theo (4), @Fireship (2)",3.0
 Railway,hosting_cloud,2,6,"@Fireship (4), @theo (2)",3.0
 Box,productivity_saas,2,5,"@matthew_berman (4), @mreflow (1)",2.5
-G2i,productivity_saas,2,5,"@ThePrimeTimeagen (3), @theo (2)",2.5
 OpenAI,ai_tool,2,5,"@mreflow (4), @NetworkChuck (1)",2.5
 OpenRouter,ai_tool,2,5,"@TechWithTim (3), @Fireship (2)",2.5
 Bitdefender,vpn_security,2,4,"@ShortCircuit (2), @NetworkChuck (2)",2.0
@@ -177,9 +177,7 @@ Borumi,productivity_saas,1,1,@pauljlipsky (1),1.0
 Bose,consumer_hardware,1,1,@matthewmoniz (1),1.0
 Browser Use,ai_tool,1,1,@TechWithTim (1),1.0
 ByDesign,lifestyle_other,1,1,@odysseas__ (1),1.0
-ByteByteGo,learning,1,1,@ByteByteGo (1),1.0
 CASETiFY,consumer_hardware,1,1,@thetechchap (1),1.0
-CSS Demystified,learning,1,1,@kevinpowell (1),1.0
 Canine,dev_tool,1,1,@TechWithTim (1),1.0
 Cape,consumer_hardware,1,1,@ShortCircuit (1),1.0
 Checkmk,dev_tool,1,1,@NetworkChuck (1),1.0
@@ -276,6 +274,7 @@ Sent DM,productivity_saas,1,1,@theo (1),1.0
 ServerPartDeals,hosting_cloud,1,1,@JeffGeerling (1),1.0
 Shokz,consumer_hardware,1,1,@ShortCircuit (1),1.0
 Shutterstock,productivity_saas,1,1,@pauljlipsky (1),1.0
+Snowflake,dev_tool,1,1,@ByteByteGo (1),1.0
 Spacesheep,unknown,1,1,@matthew_berman (1),1.0
 SpeakOn,ai_tool,1,1,@petematheson (1),1.0
 Stanley,ai_tool,1,1,@aliabdaal (1),1.0
@@ -291,7 +290,6 @@ Templafy,productivity_saas,1,1,@TechWithTim (1),1.0
 Temporal,dev_tool,1,1,@TechWithTim (1),1.0
 TextExpander,productivity_saas,1,1,@toolfinderhq (1),1.0
 The Forever Sock,lifestyle_other,1,1,@ShortCircuit (1),1.0
-The Prime,unknown,1,1,@ThePrimeTimeagen (1),1.0
 Todoist,productivity_saas,1,1,@toolfinderhq (1),1.0
 Topview,ai_tool,1,1,@DavidOndrej (1),1.0
 TripleTen,learning,1,1,@TechWithTim (1),1.0

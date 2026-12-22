@@ -11,6 +11,10 @@ Mammouth: [Mammouth AI]
 Proton: [Proton Drive, Proton Mail]
 Ridge: [Ridge Wallet]
 Torras: [Torras Global, TORRAS x COOLiFY]
+# Ads behind the creator's own short link, so the AI named the creator instead of the advertiser.
+# Checked by following the links: go.bytebytego.com/4cy8F77 -> snowflake.com, trm.sh/g2i -> g2i.co
+Snowflake: [ByteByteGo]
+G2i: [The Prime]
 # Grok Bot is made by SpaceX's AI unit; creators wrote it several ways
 SpaceX AI (Grok): [SpaceX, SpaceXAI, SpaceXSI, xAI, Grok Bot]
 
@@ -23,3 +27,8 @@ CREATOR_OWNED:
   - The AI Advantage Club
   - Terminal.shop          # ThePrimeagen's coffee company
   - Odysseas               # Odysseas's own newsletter
+  - CSS Demystified        # Kevin Powell's own course
+
+# Brands whose type was wrong because the AI had the wrong company
+CATEGORY_FIXES:
+  Snowflake: dev_tool      # data platform (databases)
