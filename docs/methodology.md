@@ -94,7 +94,7 @@ In the test run, an AI Explained video's description says *"AssemblyAI (sponsor)
 
 ### Definition
 A video counts as **sponsored** if it contains **paid brand promotion**: a sponsor read, a paid partnership, a brand's promo code or deal, or a channel partner. It is **not** sponsored if the only links are:
-- the creator's **own** products (courses, newsletters, their own company);
+- the creator's **own** products (courses, newsletters, their own company), unless the paid-promotion box is ticked. This removes 14 videos the text rules had flagged (Step 15);
 - plain **retailer affiliate links** (Amazon / Best Buy gear lists);
 - review units that were loaned or sent for free.
 
@@ -144,7 +144,7 @@ Where we look: the **description**, the **title** and the **creator's own commen
 - **N**: normal video
 
 **Result:** 0 Y, 1 S, 29 N.
-- **No spoken-only sponsorships found.** With 0 of 30, the 95% upper limit is about **10%** (rule of three: 3 ÷ 30), so **at most about 55** of the 556 "not sponsored" videos may hide one, and probably far fewer. The 1,099 sponsored-video count is close to complete.
+- **No spoken-only sponsorships found.** With 0 of 30, the 95% upper limit is about **10%** (rule of three: 3 ÷ 30), so **at most about 55** of the 556 "not sponsored" videos may hide one, and probably far fewer. The sponsored-video count (1,099 at the time, now 1,085) is close to complete.
 - **The 1 suspected case** was a 3-minute, entirely positive car video with an **empty description** and no paid box. It may be a loaned or press car rather than a paid deal, which public data can't tell apart. It stays "not sponsored" and is noted as a grey area.
 - Checklist with answers: `evaluation/watch_checklist.csv`
 
@@ -239,7 +239,7 @@ The notable error: *"This is basically an ad for [competitor]… getting that in
 ## 6. Analysis
 
 ### 6a. Do sponsored videos perform differently? (`src/analysis_performance.py`)
-**Fair-comparison rules (set in Step 2, before seeing any results):** long-form videos only, at least 14 days old, from creators with 6+ such videos. After the 21 Dec 2026 refresh that gives **1,643 videos from 39 creators (1,094 sponsored)**.
+**Fair-comparison rules (set in Step 2, before seeing any results):** long-form videos only, at least 14 days old, from creators with 6+ such videos. After the 21 Dec 2026 refresh that gives **1,643 videos from 39 creators (1,080 sponsored)**.
 
 **Performance index** = a video's views ÷ that creator's median views. 1.0 means "a normal video for this creator", so a 20M-subscriber channel and a 200k one can be compared fairly.
 
@@ -247,16 +247,16 @@ Three comparisons, from simplest to most careful:
 
 | Method | Result | Clear difference? |
 |---|---|---|
-| 1. Median index, sponsored vs not | 0.99 vs 1.03 | Borderline (Mann-Whitney p = 0.04) |
-| 2. Creator by creator (23 creators with 3+ of each) | Sponsored videos below unsponsored ones in 14 of 23; median ratio 0.85 | No (Wilcoxon p = 0.17) |
-| 3. Regression: same creator, video age and length held equal | **−16%** views (95% range −25% to −6%) | Yes (p = 0.002) |
+| 1. Median index, sponsored vs not | 0.99 vs 1.02 | No (Mann-Whitney p = 0.10) |
+| 2. Creator by creator (23 creators with 3+ of each) | Sponsored videos below unsponsored ones in 13 of 23; median ratio 0.88 | No (Wilcoxon p = 0.29) |
+| 3. Regression: same creator, video age and length held equal | **−13%** views (95% range −22% to −3%) | Yes (p = 0.01) |
 
-**Splitting by sponsorship type explains it.** A video counts as **dedicated** if the sponsor's brand is in the title (94 videos), otherwise **integrated** (an ad segment inside a normal video, 1,000 videos):
+**Splitting by sponsorship type explains it.** A video counts as **dedicated** if the sponsor's brand is in the title (94 videos), otherwise **integrated** (an ad segment inside a normal video, 986 videos):
 
 | Type (vs unsponsored, same controls) | Views | Clear difference? |
 |---|---|---|
-| Integrated ad segment | −9% (−18% to +2%) | No (p = 0.10) |
-| **Dedicated video** | **−47%** (−57% to −34%) | **Yes (p < 0.001)** |
+| Integrated ad segment | −5% (−15% to +6%) | No (p = 0.34) |
+| **Dedicated video** | **−46%** (−56% to −33%) | **Yes (p < 0.001)** |
 
 Engagement (likes + comments per 1,000 views) is about the same for all three types.
 

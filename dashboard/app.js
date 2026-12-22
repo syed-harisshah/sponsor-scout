@@ -125,7 +125,7 @@ function compact(table, n, noun) {
 }
 
 /* ---------- overview ---------- */
-const available = () => D.creators.filter(c => c.status === "Available").sort((a, b) => (b.fit ?? -1) - (a.fit ?? -1));
+const available = () => D.creators.filter(c => c.status === "Available").sort((a, b) => (b.fit ?? -1) - (a.fit ?? -1) || b.subscribers - a.subscribers);
 const topRival = () => D.competitors.summary.filter(c => c.creators).sort((a, b) => b.creators - a.creators)[0];
 /* one plain reason to contact a creator, and one thing to check first, straight from their numbers */
 function reasons(c) {
@@ -189,7 +189,7 @@ function renderCreators() {
   const q = $("#c-search").value.toLowerCase(), seg = $("#c-segment").value, st = $("#c-status").value;
   const rows = D.creators.filter(c => (!q || (c.name + c.handle).toLowerCase().includes(q)) && (!seg || c.segment === seg) && (!st || c.status === st));
   rows.sort((a, b) => {
-    if (sortKey === "status") return (STATUS_ORDER.indexOf(a.status) - STATUS_ORDER.indexOf(b.status)) * sortDir || (b.fit ?? -1) - (a.fit ?? -1);
+    if (sortKey === "status") return (STATUS_ORDER.indexOf(a.status) - STATUS_ORDER.indexOf(b.status)) * sortDir || (b.fit ?? -1) - (a.fit ?? -1) || b.subscribers - a.subscribers;
     const x = a[sortKey], y = b[sortKey];
     if (x === null || x === undefined) return 1; if (y === null || y === undefined) return -1;
     return (x > y ? 1 : x < y ? -1 : 0) * sortDir;
@@ -359,7 +359,7 @@ function renderRun(r) {
   const match = Object.keys(segs).filter(s => segs[s] >= 2), comps = r.competitors.map(c => c.toLowerCase()), own = String(r.brand).toLowerCase();
   const taken = new Set(all.flatMap(c => [c.handle, c.creator]).filter(Boolean).map(x => x.toLowerCase()));
   const fresh = D.creators.filter(c => c.source === "tracked" && c.fit != null && match.includes(c.segment) && !taken.has(c.handle.toLowerCase()) && !taken.has(c.name.toLowerCase())
-    && !(c.all_sponsors || []).some(b => comps.includes(b.toLowerCase()) || b.toLowerCase() === own)).sort((a, b) => b.fit - a.fit);
+    && !(c.all_sponsors || []).some(b => comps.includes(b.toLowerCase()) || b.toLowerCase() === own)).sort((a, b) => b.fit - a.fit || b.subscribers - a.subscribers);
   const yt = (h, t) => h ? `<a href="https://www.youtube.com/${esc(h)}" target="_blank" rel="noopener"><b>${esc(t)}</b></a>` : `<b>${esc(t)}</b>`;
   const who = (h, t, subs) => `<td>${yt(h, t)}<span class="sub">${fmtSubs(subs)} subscribers</span></td>`;
   const openWhy = c => `${c.paid ? "Took a paid deal from" : "Shares affiliate links for"} ${listOf(c.competitors)}, last on ${fmtDate(c.published)}`;

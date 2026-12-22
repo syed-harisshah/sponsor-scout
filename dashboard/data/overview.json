@@ -7,17 +7,17 @@
    "window": "1 Jun - 29 Nov 2026"
   },
   "sponsorship_rate": {
-   "sponsored_videos": 1099,
+   "sponsored_videos": 1085,
    "pct_sponsored": 66,
-   "named_sponsor_but_paid_box_not_ticked_pct": 41
+   "named_sponsor_but_paid_box_not_ticked_pct": 40
   },
   "view_effect_vs_unsponsored": {
-   "ad_segment_pct": -9,
+   "ad_segment_pct": -5,
    "ad_segment_clear_difference": false,
-   "dedicated_video_pct": -47,
+   "dedicated_video_pct": -46,
    "dedicated_range_pct": [
-    -57,
-    -34
+    -56,
+    -33
    ],
    "dedicated_clear_difference": true
   },
@@ -78,17 +78,17 @@
   "shortlist_recommended": [
    {
     "recommended_rank": 1,
-    "creator": "@ByteByteGo",
-    "segment": "developer",
-    "shortlist_score_0_100": 71,
-    "ai_tool_competitors": 0
-   },
-   {
-    "recommended_rank": 2,
     "creator": "@aiexplained-official",
     "segment": "ai",
     "shortlist_score_0_100": 69,
     "ai_tool_competitors": 1
+   },
+   {
+    "recommended_rank": 2,
+    "creator": "@ByteByteGo",
+    "segment": "developer",
+    "shortlist_score_0_100": 69,
+    "ai_tool_competitors": 0
    },
    {
     "recommended_rank": 3,
@@ -127,7 +127,7 @@
    {
     "creator": "@WesRoth",
     "ai_tool_sponsors_6m": 9,
-    "overall_shortlist_rank": 19,
+    "overall_shortlist_rank": 20,
     "out_of": 25
    }
   ],

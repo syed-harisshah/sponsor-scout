@@ -1,7 +1,6 @@
 handle,segment,sponsored_median,unsponsored_median,n_sponsored,n_unsponsored,ratio
 @WesRoth,ai,0.57,1.26,25.0,56.0,0.45
 @JeffGeerling,developer,0.75,1.41,9.0,10.0,0.53
-@AllAboutAI,ai,0.83,1.31,19.0,25.0,0.63
 @thetechchap,consumer_tech,0.8,1.26,19.0,22.0,0.63
 @aiexplained-official,ai,0.73,1.16,3.0,12.0,0.63
 @JeffSu,productivity,0.85,1.25,7.0,4.0,0.68
@@ -13,12 +12,13 @@ handle,segment,sponsored_median,unsponsored_median,n_sponsored,n_unsponsored,rat
 @TiagoForte,productivity,0.86,1.01,3.0,20.0,0.85
 @matthew_berman,ai,0.94,1.06,58.0,23.0,0.88
 @pauljlipsky,productivity,0.96,1.07,68.0,31.0,0.9
+@AllAboutAI,ai,1.06,1.0,10.0,34.0,1.06
 @mreflow,ai,1.01,0.88,29.0,17.0,1.15
 @austinevans,consumer_tech,1.17,0.97,20.0,31.0,1.2
 @snazzy,consumer_tech,1.0,0.83,13.0,4.0,1.21
 @JerryRigEverything,consumer_tech,1.03,0.82,25.0,6.0,1.26
-@DavidOndrej,ai,1.05,0.82,38.0,9.0,1.27
 @petematheson,consumer_tech,1.11,0.86,28.0,3.0,1.28
+@DavidOndrej,ai,1.05,0.8,37.0,10.0,1.32
 @HardwareCanucks,consumer_tech,1.13,0.79,18.0,33.0,1.43
-@aiadvantage,ai,1.5,1.0,18.0,25.0,1.5
+@aiadvantage,ai,1.49,1.0,15.0,28.0,1.49
 @ByteByteGo,developer,1.35,0.9,3.0,5.0,1.51

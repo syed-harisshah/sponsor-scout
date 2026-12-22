@@ -108,12 +108,12 @@
  "watch_out": "Granola is the most active rival: 27 sponsored videos across 12 creators. In the last 30 days: Tool Finder, George Vlasyev.",
  "who_to_contact": [
   {
-   "creator": "Jeff Su",
-   "handle": "@JeffSu",
-   "subscribers": "2.0M",
+   "creator": "Tiago Forte",
+   "handle": "@TiagoForte",
+   "subscribers": "390k",
    "niche": "Productivity & work",
-   "why": "Productivity & work audience, where your competitors invest. Big reach. No competitor sponsor in the last 60 days",
-   "score": 48,
+   "why": "Productivity & work audience, where your competitors invest. Viewers react well to sponsors; few sponsors so far. No competitor sponsor in the last 60 days",
+   "score": 47,
    "type": "tracked"
   },
   {
@@ -121,8 +121,8 @@
    "handle": "@ByteByteGo",
    "subscribers": "1.4M",
    "niche": "Software development",
-   "why": "Software development audience, where your competitors invest. Very engaged audience; few sponsors so far. No competitor sponsor in the last 60 days",
-   "score": 71,
+   "why": "Software development audience, where your competitors invest. Very engaged audience; ad segments do well vs their usual views. No competitor sponsor in the last 60 days",
+   "score": 69,
    "type": "tracked"
   }
  ],

@@ -504,4 +504,19 @@ Reviewed every section by asking "does this help a brand decide?". Four changes:
 - No score or percentage changed. The totals went from 309 to 307 brands and from 1,019 to 1,018 sponsorships.
 - The live run's "similar creators" table shows the full list again, with a "Show all" button.
 
-**Still open:** 14 videos count as sponsored although the only thing promoted is the creator's own product and the box isn't ticked (9 are from All About AI). Leaving them out would lower the 66% headline slightly.
+---
+
+## Step 15: Self-promotion no longer counts as sponsored *(21 Dec 2026)*
+
+**Why:** 14 videos counted as sponsored although they only promoted the creator's own product (9 from All About AI, 3 The AI Advantage, 1 David Ondrej, 1 Kevin Powell) and the paid-promotion box wasn't ticked. Our own definition says that isn't sponsorship. The rule now follows the definition.
+
+| Result | Before | After |
+|---|---|---|
+| Sponsored videos | 1,099 (66%) | 1,085 (66%) |
+| Named a sponsor, box not ticked | 41% | 40% |
+| Whole-video ads vs usual views | -47% | -46% (range -56% to -33%) |
+| Short ads vs usual views | -9%, unclear | -5%, still unclear (range -15% to +6%) |
+| All About AI's score | 26 | 44 |
+| ByteByteGo's score | 71 | 69, level with AI Explained |
+
+Most other scores moved by 0 to 2 points, because each creator is ranked against the rest. The main findings are the same. Ties are now ordered by subscribers, on the site and in the email.

@@ -160,6 +160,15 @@ def main(preview: bool = False):
         })
 
     out = pd.DataFrame(rows)
+    # Self-promotion: if the only thing promoted is the creator's own product (marked by clean_brands.py)
+    # and the paid box isn't ticked, nobody paid for the ad, so it isn't a sponsored video.
+    # signal_level is kept, so the accuracy check still scores the text rules themselves.
+    if conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'sponsorships'").fetchone():
+        own = {r[0] for r in conn.execute("""SELECT video_id FROM sponsorships GROUP BY video_id
+                                             HAVING SUM(role <> 'creator_owned') = 0""")}
+        mask = out.video_id.isin(own) & (out.paid_box == 0)
+        out.loc[mask, ["is_sponsored", "disclosure_group"]] = [0, "own_product"]
+        print(f"{mask.sum()} videos only promote the creator's own product: not counted as sponsored")
     if preview:
         out.to_csv(ROOT / "data" / "raw" / "sponsor_detection_preview.csv", index=False)
     else:

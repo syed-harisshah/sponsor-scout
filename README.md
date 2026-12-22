@@ -99,10 +99,10 @@ Enter a brand and up to 5 competitors at [the Try your brand tab](https://sponso
 
 | Finding | Number |
 |---|---|
-| Long-form tech videos that carry paid promotion | **66%** (1,099 of 1,655) |
-| Named a sponsor but didn't tick YouTube's paid-promotion box | **41%** (reported in aggregate only) |
-| Views: **ad segment** inside a normal video vs the creator's usual | **−9%** (range −18% to +2%), not a clear difference |
-| Views: **dedicated** sponsor video vs the creator's usual | **−47%** (range −57% to −34%) |
+| Long-form tech videos that carry paid promotion | **66%** (1,085 of 1,655) |
+| Named a sponsor but didn't tick YouTube's paid-promotion box | **40%** (reported in aggregate only) |
+| Views: **ad segment** inside a normal video vs the creator's usual | **−5%** (range −15% to +6%), not a clear difference |
+| Views: **dedicated** sponsor video vs the creator's usual | **−46%** (range −56% to −33%) |
 | Viewer reactions to sponsors: developer vs AI-channel audiences | 51% vs 24% positive |
 | Biggest sponsor categories | Dev tools 26%, hardware 21%, AI tools 19%; VPNs only 3% |
 | Creators AI-tool brands crowd onto | Tech With Tim (20 AI-tool sponsors in 6 months), Paul J Lipsky (18) |
@@ -194,7 +194,7 @@ The first versions were worse, and the errors drove the fixes. The sponsor rules
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 cp .env.example .env      # add YouTube, Anthropic and Resend keys
 ```
-Pipeline, in order: `resolve_channels` → `collect` → `tag_creator_comments` → `detect_sponsors` → `extract_sponsors --submit/--collect` → `clean_brands` → `find_sponsor_comments` → `label_comments --submit/--collect` → `analysis_performance` → `analysis_competitors` → `scorecard` → `discover_creators` → `competitor_intel` → `recommend` → `digest_charts` → `build_digest` → `send_report --digest` → `export_dashboard` (all in `src/`).
+Pipeline, in order: `resolve_channels` → `collect` → `tag_creator_comments` → `detect_sponsors` → `extract_sponsors --submit/--collect` → `clean_brands` → `detect_sponsors` (again, to drop videos that only promote the creator's own product) → `find_sponsor_comments` → `label_comments --submit/--collect` → `analysis_performance` → `analysis_competitors` → `scorecard` → `discover_creators` → `competitor_intel` → `recommend` → `digest_charts` → `build_digest` → `send_report --digest` → `export_dashboard` (all in `src/`).
 
 To refresh the stored data and redo the results (free, no AI calls): `.venv/bin/python src/refresh.py`
 

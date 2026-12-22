@@ -1,40 +1,40 @@
 handle,segment,size_tier,videos,reach,engagement,consistency,availability,ad_tolerance,reception,sponsor_comments,competitors_used,n_competitors,reach_score,engagement_score,consistency_score,reception_score,ad_tolerance_score,availability_score,data_flags,score_balanced,score_reach_first,coverage_pct,evidence,rank_balanced,rank_reach_first
 @Dave2D,consumer_tech,mid (500k-5M),13,1260643.0,16.767,0.769,1.0,,,0,,0,90.0,41.0,77.0,,,100.0,no reception data; no ad_tolerance data,75.0,80.0,65.0,"Promising, unproven",1,1
-@ByteByteGo,developer,mid (500k-5M),8,65309.0,22.487,0.875,0.625,1.507,,0,,0,23.0,82.0,97.0,,100.0,74.0,no reception data,71.0,57.0,80.0,Recommended,2,16
-@kevinpowell,developer,mid (500k-5M),26,32900.5,36.631,0.846,0.923,,,0,,0,13.0,100.0,90.0,,,97.0,no reception data; no ad_tolerance data,71.0,52.0,65.0,"Promising, unproven",2,19
-@snazzy,consumer_tech,mid (500k-5M),17,486657.0,20.88,0.824,0.235,1.209,,0,"Granola,Wispr Flow,Mammouth",3,79.0,74.0,85.0,,73.0,38.0,no reception data,70.0,73.0,80.0,Recommended,4,5
-@mkbhd,consumer_tech,big (5M+),36,6330844.5,17.083,0.639,0.694,0.75,0.562,16,,0,97.0,46.0,44.0,92.0,36.0,85.0,,70.0,76.0,100.0,Recommended,4,2
-@JerryRigEverything,consumer_tech,big (5M+),31,2469612.0,19.635,0.452,0.194,1.264,0.755,49,,0,95.0,62.0,10.0,100.0,77.0,36.0,,69.0,75.0,100.0,Recommended,6,4
-@aiexplained-official,ai,small (50k-500k),15,159424.0,23.554,0.867,0.8,0.627,,0,AssemblyAI,1,59.0,87.0,95.0,,18.0,90.0,no reception data,69.0,67.0,80.0,Recommended,6,8
-@saradietschy,consumer_tech,mid (500k-5M),6,56704.0,36.006,0.833,0.667,,,0,Anthropic,1,18.0,97.0,87.0,,,79.0,no reception data; no ad_tolerance data,67.0,51.0,65.0,"Promising, unproven",8,22
-@ThePrimeTimeagen,developer,mid (500k-5M),76,384931.0,20.807,0.724,0.026,,0.498,285,SpaceX AI (Grok),1,77.0,72.0,64.0,84.0,,18.0,no ad_tolerance data,66.0,69.0,85.0,Recommended,9,6
+@kevinpowell,developer,mid (500k-5M),26,32900.5,36.631,0.846,0.962,,,0,,0,13.0,100.0,90.0,,,97.0,no reception data; no ad_tolerance data,71.0,52.0,65.0,"Promising, unproven",2,19
+@aiexplained-official,ai,small (50k-500k),15,159424.0,23.554,0.867,0.8,0.627,,0,AssemblyAI,1,59.0,87.0,95.0,,18.0,90.0,no reception data,69.0,67.0,80.0,Recommended,3,8
+@ByteByteGo,developer,mid (500k-5M),8,65309.0,22.487,0.875,0.625,1.507,,0,,0,23.0,82.0,97.0,,95.0,69.0,no reception data,69.0,56.0,80.0,Recommended,3,16
+@snazzy,consumer_tech,mid (500k-5M),17,486657.0,20.88,0.824,0.235,1.209,,0,"Granola,Wispr Flow,Mammouth",3,79.0,74.0,85.0,,68.0,38.0,no reception data,69.0,73.0,80.0,Recommended,3,5
+@JerryRigEverything,consumer_tech,big (5M+),31,2469612.0,19.635,0.452,0.194,1.264,0.755,49,,0,95.0,62.0,10.0,100.0,73.0,33.0,,68.0,74.0,100.0,Recommended,6,4
+@mkbhd,consumer_tech,big (5M+),36,6330844.5,17.083,0.639,0.694,0.75,0.562,16,,0,97.0,46.0,44.0,92.0,32.0,82.0,,68.0,75.0,100.0,Recommended,6,3
+@saradietschy,consumer_tech,mid (500k-5M),6,56704.0,36.006,0.833,0.667,,,0,Anthropic,1,18.0,97.0,87.0,,,77.0,no reception data; no ad_tolerance data,67.0,51.0,65.0,"Promising, unproven",8,21
 @Mrwhosetheboss,consumer_tech,big (5M+),22,9558952.5,13.6,0.636,0.909,,,0,Wispr Flow,1,100.0,23.0,40.0,,,95.0,no reception data; no ad_tolerance data,66.0,76.0,65.0,"Promising, unproven",9,2
-@mreflow,ai,mid (500k-5M),46,136035.0,19.338,0.891,0.37,1.148,0.129,31,"Hyperagent,Artlist,Recraft,Genspark,OpenAI,Nexos",6,54.0,59.0,100.0,72.0,64.0,51.0,,64.0,63.0,100.0,Recommended,11,10
-@beccafarsace,consumer_tech,small (50k-500k),11,135990.0,29.412,0.545,0.182,,0.615,26,,0,51.0,92.0,18.0,96.0,,31.0,no ad_tolerance data,64.0,59.0,85.0,Recommended,11,14
+@ThePrimeTimeagen,developer,mid (500k-5M),76,384931.0,20.807,0.724,0.026,,0.498,285,SpaceX AI (Grok),1,77.0,72.0,64.0,84.0,,18.0,no ad_tolerance data,66.0,69.0,85.0,Recommended,9,6
+@mreflow,ai,mid (500k-5M),46,136035.0,19.338,0.891,0.37,1.148,0.129,31,"Hyperagent,Artlist,Recraft,Genspark,OpenAI,Nexos",6,54.0,59.0,100.0,72.0,59.0,51.0,,64.0,62.0,100.0,Recommended,11,10
+@beccafarsace,consumer_tech,small (50k-500k),11,135990.0,29.412,0.545,0.182,,0.615,26,,0,51.0,92.0,18.0,96.0,,31.0,no ad_tolerance data,64.0,59.0,85.0,Recommended,11,13
 @JeffGeerling,developer,mid (500k-5M),19,330616.0,21.446,0.684,0.526,0.525,0.548,31,,0,74.0,79.0,54.0,88.0,5.0,59.0,,63.0,66.0,100.0,Recommended,13,9
 @Fireship,developer,mid (500k-5M),57,1760754.0,15.236,0.754,0.0,,0.179,162,"Hyperagent,OpenRouter,Omnigent,Lovable,Pioneer,Fastino",6,92.0,31.0,74.0,76.0,,8.0,no ad_tolerance data,57.0,68.0,85.0,Recommended,14,7
-@HardwareCanucks,consumer_tech,mid (500k-5M),51,116374.0,17.989,0.667,0.647,1.45,-0.174,69,,0,41.0,54.0,49.0,36.0,91.0,77.0,,56.0,52.0,100.0,Recommended,15,19
-@NetworkChuck,developer,big (5M+),25,652645.0,16.787,0.6,0.04,,0.122,49,OpenAI,1,85.0,44.0,31.0,68.0,,21.0,no ad_tolerance data,54.0,62.0,85.0,Recommended,16,11
+@HardwareCanucks,consumer_tech,mid (500k-5M),51,116374.0,17.989,0.667,0.647,1.45,-0.174,69,,0,41.0,54.0,49.0,36.0,86.0,72.0,,55.0,51.0,100.0,Recommended,15,21
+@NetworkChuck,developer,big (5M+),25,652645.0,16.787,0.6,0.04,,0.122,49,OpenAI,1,85.0,44.0,31.0,68.0,,21.0,no ad_tolerance data,54.0,62.0,85.0,Recommended,16,10
 @theo,developer,mid (500k-5M),113,171497.0,19.736,0.85,0.0,,-0.021,96,"Firecrawl,Wispr Flow,Magic Patterns,Devin,Parallel,Qdrant",6,64.0,64.0,92.0,48.0,,8.0,no ad_tolerance data,54.0,58.0,85.0,Recommended,16,15
-@austinevans,consumer_tech,big (5M+),51,602387.0,15.651,0.686,0.608,1.2,-0.343,35,,0,82.0,36.0,56.0,12.0,68.0,72.0,,53.0,60.0,100.0,Recommended,18,13
 @codingwithlewis,developer,mid (500k-5M),7,124483.0,31.232,0.143,0.286,,,0,"Devin,Mistral,Anthropic",3,44.0,95.0,3.0,,,44.0,no reception data; no ad_tolerance data,53.0,49.0,65.0,"Promising, unproven",18,23
-@aiadvantage,ai,mid (500k-5M),43,34741.0,16.465,0.698,0.581,1.502,,0,Dots,1,15.0,38.0,62.0,,95.0,69.0,no reception data,52.0,40.0,80.0,Recommended,20,30
-@ColdFusion,ai,big (5M+),22,1123913.5,20.4,0.773,0.091,,-0.6,10,"Wispr Flow,Mammouth",2,87.0,69.0,79.0,4.0,,26.0,no ad_tolerance data,52.0,62.0,85.0,Recommended,20,11
-@TwoMinutePapers,ai,mid (500k-5M),49,161168.0,22.687,0.633,0.02,,-0.056,18,,0,62.0,85.0,36.0,40.0,,15.0,no ad_tolerance data,51.0,54.0,85.0,Recommended,22,18
-@matthew_berman,ai,mid (500k-5M),81,113253.0,20.91,0.778,0.284,0.883,-0.297,74,"Morph,Factory,Viktor,Higgsfield,Accio,SpaceX AI (Grok),Hyperagent,ElevenLabs,Genspark,Merlin AI",10,38.0,77.0,82.0,24.0,45.0,41.0,,49.0,47.0,100.0,Recommended,23,24
-@JeffSu,productivity,mid (500k-5M),11,283393.0,14.243,0.727,0.364,0.679,,0,"Wispr Flow,Granola",2,72.0,28.0,68.0,,27.0,49.0,no reception data,48.0,56.0,80.0,Recommended,24,17
-@TiagoForte,productivity,small (50k-500k),23,17676.0,12.79,0.652,0.87,,0.316,19,,0,8.0,18.0,46.0,80.0,,92.0,no ad_tolerance data,47.0,35.0,85.0,Recommended,25,34
-@odysseas__,productivity,small (50k-500k),9,125547.0,24.947,0.556,0.0,,,0,Wispr Flow,1,46.0,90.0,22.0,,,8.0,no reception data; no ad_tolerance data,47.0,47.0,65.0,"Promising, unproven",25,24
-@briantong,consumer_tech,small (50k-500k),88,68062.0,17.402,0.511,0.705,0.911,-0.028,72,,0,26.0,51.0,13.0,44.0,50.0,87.0,,46.0,40.0,100.0,Recommended,27,30
-@pauljlipsky,productivity,mid (500k-5M),99,135043.0,13.648,0.556,0.313,0.955,0.035,113,"Wispr Flow,SpaceX AI (Grok),Higgsfield,i10x,Viktor,Abacus AI,Anthropic,Genspark,OpenArt,Okou,Emergent,Fish Audio,Lovart,Hyperagent,Reception.ai,Kortex,PepoChat,WhisPrompt",18,49.0,26.0,22.0,60.0,59.0,46.0,,45.0,45.0,100.0,Recommended,28,27
-@ShortCircuit,consumer_tech,mid (500k-5M),99,226069.0,17.267,0.727,0.0,,-0.192,271,,0,67.0,49.0,68.0,32.0,,8.0,no ad_tolerance data,44.0,52.0,85.0,Recommended,29,19
-@WesRoth,ai,small (50k-500k),81,107508.0,20.186,0.691,0.691,0.544,-0.483,89,"Genspark,Runway,ElevenLabs,Higgsfield,Lovable,SpaceX AI (Grok),HeyGen,Abacus AI,Granola",9,36.0,67.0,59.0,8.0,9.0,82.0,,42.0,41.0,100.0,Recommended,30,28
-@thetechchap,consumer_tech,mid (500k-5M),41,254729.0,11.21,0.512,0.537,0.625,0.024,207,,0,69.0,10.0,15.0,56.0,14.0,64.0,,40.0,47.0,100.0,Recommended,31,24
-@petematheson,consumer_tech,small (50k-500k),31,95432.0,12.389,0.387,0.097,1.284,0.088,68,SpeakOn,1,31.0,15.0,5.0,64.0,86.0,28.0,,40.0,36.0,100.0,Recommended,31,33
-@matthewmoniz,consumer_tech,mid (500k-5M),45,99821.0,10.731,0.733,0.533,0.731,-0.012,85,,0,33.0,5.0,72.0,52.0,32.0,62.0,,39.0,38.0,100.0,Recommended,33,32
-@vickyzhaobeeamp,productivity,small (50k-500k),12,19327.5,18.144,0.583,0.417,0.828,,0,,0,10.0,56.0,28.0,,41.0,56.0,no reception data,38.0,29.0,80.0,Recommended,34,36
-@DavidOndrej,ai,small (50k-500k),47,71765.0,15.393,0.617,0.191,1.269,-0.309,68,"Topview,Kimi,MiniMax,Accio,Fireworks AI,Higgsfield",6,28.0,33.0,33.0,20.0,82.0,33.0,,37.0,34.0,100.0,Recommended,35,35
-@aliabdaal,productivity,big (5M+),25,148601.0,12.802,0.68,0.08,,-0.286,14,"Wispr Flow,Lovable,Stanley,Perplexity",4,56.0,21.0,51.0,28.0,,23.0,no ad_tolerance data,35.0,41.0,85.0,Recommended,36,28
-@AllAboutAI,ai,small (50k-500k),44,4535.0,11.728,0.636,0.568,0.635,,0,"Mistral,Kimi",2,3.0,13.0,40.0,,23.0,67.0,no reception data,26.0,19.0,80.0,Recommended,37,37
-@toolfinderhq,productivity,small (50k-500k),60,7114.5,9.297,0.45,0.4,0.942,,0,"Gamma,Granola,Wispr Flow",3,5.0,3.0,8.0,,55.0,54.0,no reception data,23.0,17.0,80.0,Recommended,38,38
+@aiadvantage,ai,mid (500k-5M),43,34741.0,16.465,0.698,0.651,1.492,,0,Dots,1,15.0,38.0,62.0,,91.0,74.0,no reception data,52.0,40.0,80.0,Recommended,19,29
+@ColdFusion,ai,big (5M+),22,1123913.5,20.4,0.773,0.091,,-0.6,10,"Wispr Flow,Mammouth",2,87.0,69.0,79.0,4.0,,26.0,no ad_tolerance data,52.0,62.0,85.0,Recommended,19,10
+@TwoMinutePapers,ai,mid (500k-5M),49,161168.0,22.687,0.633,0.02,,-0.056,18,,0,62.0,85.0,36.0,40.0,,15.0,no ad_tolerance data,51.0,54.0,85.0,Recommended,21,18
+@austinevans,consumer_tech,big (5M+),51,602387.0,15.651,0.686,0.608,1.2,-0.343,35,,0,82.0,36.0,56.0,12.0,64.0,67.0,,51.0,59.0,100.0,Recommended,21,13
+@matthew_berman,ai,mid (500k-5M),81,113253.0,20.91,0.778,0.284,0.883,-0.297,74,"Morph,Factory,Viktor,Higgsfield,Accio,SpaceX AI (Grok),Hyperagent,ElevenLabs,Genspark,Merlin AI",10,38.0,77.0,82.0,24.0,41.0,41.0,,48.0,47.0,100.0,Recommended,23,24
+@odysseas__,productivity,small (50k-500k),9,125547.0,24.947,0.556,0.0,,,0,Wispr Flow,1,46.0,90.0,22.0,,,8.0,no reception data; no ad_tolerance data,47.0,47.0,65.0,"Promising, unproven",24,24
+@TiagoForte,productivity,small (50k-500k),23,17676.0,12.79,0.652,0.87,,0.316,19,,0,8.0,18.0,46.0,80.0,,92.0,no ad_tolerance data,47.0,35.0,85.0,Recommended,24,33
+@JeffSu,productivity,mid (500k-5M),11,283393.0,14.243,0.727,0.364,0.679,,0,"Wispr Flow,Granola",2,72.0,28.0,68.0,,23.0,49.0,no reception data,47.0,55.0,80.0,Recommended,24,17
+@briantong,consumer_tech,small (50k-500k),88,68062.0,17.402,0.511,0.705,0.911,-0.028,72,,0,26.0,51.0,13.0,44.0,45.0,85.0,,45.0,39.0,100.0,Recommended,27,31
+@pauljlipsky,productivity,mid (500k-5M),99,135043.0,13.648,0.556,0.313,0.955,0.035,113,"Wispr Flow,SpaceX AI (Grok),Higgsfield,i10x,Viktor,Abacus AI,Anthropic,Genspark,OpenArt,Okou,Emergent,Fish Audio,Lovart,Hyperagent,Reception.ai,Kortex,PepoChat,WhisPrompt",18,49.0,26.0,22.0,60.0,55.0,46.0,,44.0,45.0,100.0,Recommended,28,27
+@AllAboutAI,ai,small (50k-500k),44,4535.0,11.728,0.636,0.773,1.59,,0,"Mistral,Kimi",2,3.0,13.0,40.0,,100.0,87.0,no reception data,44.0,30.0,80.0,Recommended,28,36
+@ShortCircuit,consumer_tech,mid (500k-5M),99,226069.0,17.267,0.727,0.0,,-0.192,271,,0,67.0,49.0,68.0,32.0,,8.0,no ad_tolerance data,44.0,52.0,85.0,Recommended,28,19
+@WesRoth,ai,small (50k-500k),81,107508.0,20.186,0.691,0.691,0.544,-0.483,89,"Genspark,Runway,ElevenLabs,Higgsfield,Lovable,SpaceX AI (Grok),HeyGen,Abacus AI,Granola",9,36.0,67.0,59.0,8.0,9.0,79.0,,41.0,40.0,100.0,Recommended,31,29
+@thetechchap,consumer_tech,mid (500k-5M),41,254729.0,11.21,0.512,0.537,0.625,0.024,207,,0,69.0,10.0,15.0,56.0,14.0,64.0,,40.0,47.0,100.0,Recommended,32,24
+@matthewmoniz,consumer_tech,mid (500k-5M),45,99821.0,10.731,0.733,0.533,0.731,-0.012,85,,0,33.0,5.0,72.0,52.0,27.0,62.0,,39.0,38.0,100.0,Recommended,33,32
+@petematheson,consumer_tech,small (50k-500k),31,95432.0,12.389,0.387,0.097,1.284,0.088,68,SpeakOn,1,31.0,15.0,5.0,64.0,77.0,28.0,,38.0,35.0,100.0,Recommended,34,33
+@DavidOndrej,ai,small (50k-500k),47,71765.0,15.393,0.617,0.213,1.315,-0.309,68,"Topview,Kimi,MiniMax,Accio,Fireworks AI,Higgsfield",6,28.0,33.0,33.0,20.0,82.0,36.0,,37.0,34.0,100.0,Recommended,35,35
+@vickyzhaobeeamp,productivity,small (50k-500k),12,19327.5,18.144,0.583,0.417,0.828,,0,,0,10.0,56.0,28.0,,36.0,56.0,no reception data,37.0,29.0,80.0,Recommended,35,37
+@aliabdaal,productivity,big (5M+),25,148601.0,12.802,0.68,0.08,,-0.286,14,"Wispr Flow,Lovable,Stanley,Perplexity",4,56.0,21.0,51.0,28.0,,23.0,no ad_tolerance data,35.0,41.0,85.0,Recommended,37,28
+@toolfinderhq,productivity,small (50k-500k),60,7114.5,9.297,0.45,0.4,0.942,,0,"Gamma,Granola,Wispr Flow",3,5.0,3.0,8.0,,50.0,54.0,no reception data,22.0,16.0,80.0,Recommended,38,39
 @TechWithTim,developer,mid (500k-5M),103,64548.0,10.908,0.583,0.0,,-0.33,100,"Synthesia,Higgsfield,Granola,AssemblyAI,EvoMap,Viktor,MindsHub,Perplexity,OpenRouter,Base44,Hyperagent,Accio,Analemma AI,MiniMax,Genspark,Wispr Flow,HeyGen,Runable,Browser Use,Agentspan",20,21.0,8.0,26.0,16.0,,8.0,no ad_tolerance data,15.0,17.0,85.0,Recommended,39,38

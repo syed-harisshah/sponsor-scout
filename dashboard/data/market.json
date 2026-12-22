@@ -196,12 +196,12 @@
   {
    "segment": "AI",
    "tone": "negative",
-   "n": 165
+   "n": 164
   },
   {
    "segment": "AI",
    "tone": "neutral",
-   "n": 59
+   "n": 58
   },
   {
    "segment": "AI",
@@ -3259,23 +3259,23 @@
  "format_effect": [
   {
    "label": "Ad segment in a normal video",
-   "effect_pct": -9.0,
-   "ci_low_pct": -18.5,
-   "ci_high_pct": 1.7
+   "effect_pct": -5.3,
+   "ci_low_pct": -15.4,
+   "ci_high_pct": 5.9
   },
   {
    "label": "Dedicated sponsor video",
-   "effect_pct": -47.1,
-   "ci_low_pct": -57.5,
-   "ci_high_pct": -34.3
+   "effect_pct": -45.9,
+   "ci_low_pct": -56.5,
+   "ci_high_pct": -32.8
   }
  ],
  "sponsor_rate_by_segment": [
   {
    "segment": "AI",
    "videos": 428,
-   "sponsored": 258,
-   "gap_pct": 35
+   "sponsored": 245,
+   "gap_pct": 31
   },
   {
    "segment": "Consumer tech",
@@ -3286,7 +3286,7 @@
   {
    "segment": "Developer",
    "videos": 442,
-   "sponsored": 393,
+   "sponsored": 392,
    "gap_pct": 39
   },
   {
