@@ -58,7 +58,7 @@ def chart_effect(conn):
     ax.set_xlabel("Views vs unsponsored videos, % (line = 95% range)", fontsize=10)
     ax.grid(axis="x", color=GRID, lw=0.8)
     ax.set_axisbelow(True)
-    finish(fig, ax, "Dedicated sponsor videos get far fewer views",
+    finish(fig, ax, "Views: whole-video ads vs short ads",
            f"Same creator, video age and length held equal · {n_videos:,} videos, {n_creators} creators")
     fig.savefig(OUT / "1_view_effect.png")
 
@@ -90,7 +90,7 @@ def chart_categories(conn):
     ax.spines["bottom"].set_visible(False)
     ax.legend(ncol=3, loc="upper left", bbox_to_anchor=(-0.02, -0.02), frameon=False, fontsize=9.5,
               handlelength=1, columnspacing=1.5)
-    finish(fig, ax, "Who sponsors each kind of creator", "Share of sponsor reads by brand category · 1,022 sponsorships")
+    finish(fig, ax, "Who sponsors each kind of creator", "Share of sponsor reads by brand category")
     fig.savefig(OUT / "2_categories_by_segment.png")
 
 
@@ -117,7 +117,7 @@ def chart_reception(conn):
     ax.set_xticks([])
     ax.spines["bottom"].set_visible(False)
     finish(fig, ax, "How viewers react when they mention a sponsor",
-           "Tone of 2,126 viewer comments about the sponsor or the ad · grey = neutral")
+           "Tone of viewer comments about the sponsor or the ad · grey = neutral")
     fig.savefig(OUT / "3_reception_by_segment.png")
 
 

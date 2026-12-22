@@ -3,28 +3,28 @@
   "key": "ai_tool",
   "name": "AI tool",
   "definition": "AI apps, chatbots, AI models and AI APIs (e.g. Claude, Kimi, Granola, Wispr Flow)",
-  "sponsorships": 108,
+  "sponsorships": 106,
   "examples": [
    "Wispr Flow",
-   "Granola",
-   "Higgsfield",
+   "SpaceX AI (Grok)",
+   "Lovable",
    "Hyperagent",
-   "Genspark",
-   "SpaceX AI (Grok)"
+   "Higgsfield",
+   "Granola"
   ]
  },
  {
   "key": "dev_tool",
   "name": "Dev tool",
   "definition": "software for developers: code review, IDEs, databases, APIs, browser infra (e.g. CodeRabbit, JetBrains, Mux)",
-  "sponsorships": 90,
+  "sponsorships": 84,
   "examples": [
    "CodeRabbit",
    "Apify",
    "Supabase",
    "Greptile",
-   "SerpApi",
-   "Sentry"
+   "Sentry",
+   "Blacksmith"
   ]
  },
  {
@@ -36,8 +36,8 @@
    "Hostinger",
    "Saily",
    "Railway",
-   "Render",
    "here.now",
+   "Cloudinary",
    "CoreWeave"
   ]
  },
@@ -45,69 +45,68 @@
   "key": "vpn_security",
   "name": "VPN / security",
   "definition": "VPNs, password managers, antivirus, data removal, security software (e.g. NordVPN, ThreatLocker)",
-  "sponsorships": 14,
+  "sponsorships": 17,
   "examples": [
    "Bitdefender",
-   "NordVPN",
+   "Incogni",
    "1Password",
    "Bitwarden",
    "Flare",
-   "Incogni"
+   "NordVPN"
   ]
  },
  {
   "key": "productivity_saas",
   "name": "Productivity SaaS",
   "definition": "non-AI productivity & business software: notes, tasks, docs, automation (e.g. Notion, Zapier, Linear)",
-  "sponsorships": 47,
+  "sponsorships": 50,
   "examples": [
    "HubSpot",
    "Zapier",
-   "Box",
-   "Recall",
+   "G2i",
    "Proton",
-   "Epidemic Sound"
+   "Superhuman",
+   "Make"
   ]
  },
  {
   "key": "learning",
   "name": "Learning",
   "definition": "courses & learning platforms (e.g. Brilliant, DataCamp, boot.dev)",
-  "sponsorships": 12,
+  "sponsorships": 13,
   "examples": [
    "Brilliant",
+   "Scrimba",
    "boot.dev",
    "BlueDot Impact",
    "DataCamp",
-   "Outskill",
-   "Scrimba"
+   "Outskill"
   ]
  },
  {
   "key": "consumer_hardware",
   "name": "Hardware",
   "definition": "physical tech: phones, laptops, chargers, cases/skins, monitors, audio, smart home, drones",
-  "sponsorships": 136,
+  "sponsorships": 142,
   "examples": [
-   "dbrand",
-   "Anker",
    "ASUS",
+   "Anker",
+   "dbrand",
    "LG",
-   "Lenovo",
-   "UGREEN"
+   "Even Realities",
+   "Lenovo"
   ]
  },
  {
   "key": "finance",
   "name": "Finance",
   "definition": "banking, payments, investing, trading, prediction markets (e.g. Revolut, Kalshi)",
-  "sponsorships": 6,
+  "sponsorships": 5,
   "examples": [
    "Jarsy",
    "Monarch",
    "Nori",
    "Public",
-   "Revolut",
    "Trading 212"
   ]
  },
@@ -127,14 +126,14 @@
   "key": "lifestyle_other",
   "name": "Lifestyle / other",
   "definition": "anything else: furniture, sleep, food & drink, clothing, retail stores",
-  "sponsorships": 29,
+  "sponsorships": 31,
   "examples": [
-   "Micro Center",
    "Ridge",
+   "Micro Center",
    "LiberNovo",
    "Best Buy",
    "Baron Fig",
-   "Pollock Elevators"
+   "Odd Pieces"
   ]
  }
 ]

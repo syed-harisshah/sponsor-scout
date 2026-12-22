@@ -137,6 +137,11 @@ function reasons(c) {
   return { good, check };
 }
 const cap = t => t ? t[0].toUpperCase() + t.slice(1) : t;
+const LONG_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+function monthsText() {      // "June to November 2026"
+  const { from, to } = D.overview.facts.dataset, [y1, m1] = from.split("-"), [y2, m2] = to.split("-");
+  return `${LONG_MONTHS[m1 - 1]}${y1 !== y2 ? " " + y1 : ""} to ${LONG_MONTHS[m2 - 1]} ${y2}`;
+}
 function overview() {
   const f = D.overview.facts, v = f.view_effect_vs_unsponsored, rival = topRival(), free = available();
   const nm = esc(D.overview.client);
@@ -147,11 +152,13 @@ function overview() {
       return `<li><button data-profile="${esc(c.handle)}">${esc(c.name)}</button> <span class="muted">${fmtSubs(c.subscribers)} subscribers, score ${c.fit}</span>
         ${r.good[0] ? `<span class="why">${esc(cap(r.good[0]))}</span>` : ""}${r.check[0] ? `<span class="why check">Check: ${esc(r.check[0])}</span>` : ""}</li>`; }).join("")}</ol>
       <a href="#" data-goto="creators">See all ${free.length} available creators</a></div>
-    <div><h3>Watch this competitor</h3><p><b class="big">${esc(rival.competitor)}</b>It sponsored ${rival.videos} videos with ${rival.creators} creators. No other competitor we checked comes close.</p>
+    <div><h3>Watch this competitor</h3><p><b class="big">${esc(rival.competitor)}</b>It sponsored ${rival.videos} videos with ${rival.creators} creators.${D.competitors.summary.every(c => c === rival || (c.creators || 0) * 2 <= rival.creators) ? " No other competitor we checked comes close." : ""}</p>
       <a href="#" data-goto="competitors">See who they pay</a></div>
     <div><h3>Ask for this kind of ad</h3><p><b class="big">A short ad</b>Mention the product inside a normal video. Whole videos about a sponsor got ${Math.abs(v.dedicated_video_pct)}% fewer views than usual.</p>
       <a href="#" data-goto="market">See the evidence</a></div></div>`;
-  $("#ov-sample").textContent = `Based on ${f.dataset.long_form_videos.toLocaleString()} full-length videos from ${f.dataset.creators} tech YouTubers, June to November 2026.`;
+  $("#ov-sample").textContent = `Based on ${f.dataset.long_form_videos.toLocaleString()} full-length videos from ${f.dataset.creators} tech YouTubers, ${monthsText()}.`;
+  $$("[data-months]").forEach(e => { e.textContent = monthsText(); });
+  $$("[data-week]").forEach(e => { e.textContent = D.overview.digest.week; });
   const r = f.viewer_reception_pct;
   $("#kpis").innerHTML = [
     [f.sponsorship_rate.pct_sponsored + "%", "of videos have a sponsor", "Sponsors are normal here, so viewers won't be surprised by yours. Standing out is the hard part."],
@@ -280,9 +287,12 @@ function market() {
       return { label, n, neg: Math.round(100 * t.negative / n), neu: Math.round(100 * t.neutral / n), pos: Math.round(100 * t.positive / n) }; }); };
   const rec = tone(M.reception_by_segment, "segment").sort((a, b) => (b.pos - b.neg) - (a.pos - a.neg)), warm = rec[0], cold = rec.at(-1);
   $("#rec-title").textContent = `${warm.label} viewers are the kindest to ads. ${cold.label} viewers complain most.`;
+  $("#cold-type").textContent = lower(cold.label);
+  const fx = D.overview.facts.view_effect_vs_unsponsored;
+  $("#fmt-title").textContent = `Videos entirely about a sponsor get ${Math.abs(fx.dedicated_video_pct)}% fewer views. Short ads show ${fx.ad_segment_clear_difference ? "a smaller drop" : "no clear drop"}.`;
   divergeH($("#ch-reception"), rec, { labelWidth: 150 });
   const F = D.overview.facts;
-  $("#mk-answer").innerHTML = `Two in three tech videos have a sponsor (${F.sponsorship_rate.pct_sponsored}%). Short ads show no clear drop in views, whole-video ads get about ${Math.abs(F.view_effect_vs_unsponsored.dedicated_video_pct)}% fewer, and viewers on ${esc(warm.label.toLowerCase())} channels react best.`;
+  $("#mk-answer").innerHTML = `${F.sponsorship_rate.pct_sponsored}% of tech videos have a sponsor. Short ads show ${F.view_effect_vs_unsponsored.ad_segment_clear_difference ? "a small drop" : "no clear drop"} in views, whole-video ads get about ${Math.abs(F.view_effect_vs_unsponsored.dedicated_video_pct)}% fewer, and viewers on ${esc(warm.label.toLowerCase())} channels react best.`;
   const cats = ["AI tool", "Dev tool", "Hardware", "Hosting / cloud", "Productivity SaaS"], cc = [C.s1, C.s2, C.s3, C.s4, C.s5, C.other];
   stackH($("#ch-catseg"), M.segments.map(seg => { const r = M.category_by_segment.filter(x => x.segment === seg), tot = r.reduce((a, x) => a + x.n, 0);
     const val = c => r.filter(x => c === "Other" ? !cats.includes(x.category) : x.category === c).reduce((a, x) => a + x.n, 0);

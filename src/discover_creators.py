@@ -105,7 +105,15 @@ def main():
     # Claude double-check, only on candidates that pass the size/length filter (saves cost)
     df["size_ok"] = (df.subscribers >= MIN_SUBS) & (df.seconds >= MIN_SECONDS)
     df["claude_ok"], df["claude_reason"], df["deal_type"] = None, None, None
+    # Videos Claude already judged keep their answer: cheaper, and results don't flip between runs
+    has_old = conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'discovery_hits'").fetchone()
+    old = pd.read_sql_query("SELECT * FROM discovery_hits", conn) if has_old else pd.DataFrame()
+    judged = {(r.competitor, r.video_id): r for r in old.itertuples() if r.size_ok and r.claude_ok is not None} if len(old) else {}
     for i, r in df[df.size_ok].iterrows():
+        if prev := judged.get((r.competitor, r.video_id)):
+            df.at[i, "claude_ok"], df.at[i, "claude_reason"] = bool(prev.claude_ok), prev.claude_reason
+            df.at[i, "deal_type"] = prev.deal_type
+            continue
         msg = claude.messages.create(
             model=MODEL, max_tokens=1500, system=CHECK_SYSTEM,
             output_config={"effort": "low", "format": {"type": "json_schema", "schema": CHECK_SCHEMA}},
@@ -114,7 +122,15 @@ def main():
         df.at[i, "claude_ok"], df.at[i, "claude_reason"] = ans["is_paid_sponsor"], ans["reason"]
         df.at[i, "deal_type"] = ans["deal_type"]
     df["kept"] = df.size_ok & (df.claude_ok == True)  # noqa: E712
+    # A search only goes back 90 days. Keep earlier confirmed deals until they leave the 6-month window
+    if len(old):
+        cut, seen = f"{datetime.now(timezone.utc) - timedelta(days=182):%Y-%m-%d}", set(zip(df.competitor, df.video_id))
+        is_new = pd.Series([k not in seen for k in zip(old.competitor, old.video_id)], index=old.index)
+        keep = old[(old.kept == 1) & (old.published >= cut) & is_new]
+        if len(keep):
+            df = pd.concat([df, keep.drop(columns=["found_at"]).astype({"kept": bool, "size_ok": bool})], ignore_index=True)
     df["found_at"] = datetime.now(timezone.utc).isoformat()
+    df = df.astype({"kept": bool, "size_ok": bool})
     df.drop(columns=["description"]).to_sql("discovery_hits", conn, if_exists="replace", index=False)
     conn.commit()
 

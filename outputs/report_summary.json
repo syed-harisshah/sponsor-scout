@@ -1,14 +1,14 @@
 {
-  "headline": "Developer creators like @ByteByteGo draw fewer AI tool rivals, and developer viewers react more positively than AI-focused audiences.",
+  "headline": "Developer creators like @JeffGeerling carry fewer AI tool rivals, while AI-topic audiences react negatively.",
   "summary": [
-    "Developer viewers reacted more positively (51%) than AI-focused viewers (24%), who were more negative (56%).",
-    "Dedicated sponsor videos got 46% fewer views than unsponsored videos, while mid-video ad segments showed no clear view difference.",
-    "@TechWithTim had 20 AI tool sponsors in 6 months and ranked 25 of 25 on our shortlist score."
+    "Dedicated sponsored videos were associated with 44% fewer views than unsponsored videos, while sponsor ad segments showed no clear difference (-5%).",
+    "Developer audiences were the most positive at 52%, while AI-topic audiences were the most negative at 55%.",
+    "AI tool sponsors made up 20% of 1,023 sponsorships, and @pauljlipsky had 21 AI tool sponsors, ranking 19 of 25 on the shortlist."
   ],
   "recommendations": [
-    "Shortlist @ByteByteGo first, since it had 0 AI tool competitors and scored 69 out of 100.",
-    "Prioritise @aiexplained-official (score 69) and @ThePrimeTimeagen (score 66), with 1 AI tool competitor each.",
-    "Avoid @TechWithTim, with 20 AI tool sponsors in 6 months, and @pauljlipsky, with 18, to limit competitor overlap."
+    "Shortlist @JeffGeerling first, who had 0 AI tool competitors and a shortlist score of 67 out of 100.",
+    "Prioritize developer-focused @ThePrimeTimeagen, with 1 AI tool competitor, over heavily crowded @pauljlipsky and @TechWithTim.",
+    "Favor integrated ad segments over dedicated videos with @mreflow and @Fireship, since dedicated videos were associated with 44% fewer views."
   ],
   "number_check": "passed"
 }

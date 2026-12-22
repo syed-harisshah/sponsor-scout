@@ -520,3 +520,31 @@ Reviewed every section by asking "does this help a brand decide?". Four changes:
 | ByteByteGo's score | 71 | 69, level with AI Explained |
 
 Most other scores moved by 0 to 2 points, because each creator is ranked against the rest. The main findings are the same. Ties are now ordered by subscribers, on the site and in the email.
+
+---
+
+## Step 16: One command to update everything *(21 Dec 2026)*
+
+**Why:** the tabs stopped at 29 November. The steps to add new videos existed, but had to be run by hand in the right order, and some would have crashed on a second run.
+
+**What it does:** `src/update.py` backs up the database, drops videos older than 6 months, refreshes the rest and collects new uploads, all for free. It then shows the AI cost and asks before spending. After that Claude reads only what is new, competitor deals are searched again, and every score, tab and email is rebuilt. It ends with a before and after list. Publishing stays a separate, manual step.
+
+**Problems found by testing on a copy first**
+- Saving new sponsors and new comments would have crashed, because both tables had gained a column since the first run.
+- Dates ("June to November 2026") and some conclusions ("only competitor buying at scale") were typed in by hand. They now come from the data.
+- Each new video's comments were downloaded twice, one video at a time. Now once, 8 at a time.
+- Competitor deals older than 90 days would have been forgotten. They are now kept for 6 months, and Claude's earlier verdicts are reused so they don't flip between runs.
+
+**How it was tested:** real YouTube data with a stand-in for Claude, so the test cost nothing. It covered a crash halfway, an AI answer that failed, and continuing without sending the same batch twice.
+
+**First real run:** 184 new videos, 140 with sponsors to read and 260 comments, for US$0.04 plus a few small checks. No failures.
+
+| Result | 1 Jun to 29 Nov | 23 Jun to 22 Dec |
+|---|---|---|
+| Sponsored videos | 1,085 of 1,655 (66%) | 1,092 of 1,638 (67%) |
+| Whole-video ads vs usual views | -46% | -44% |
+| Short ads vs usual views | -5%, unclear | -5%, still unclear |
+| Available creators for Jotwise | 17 | 15 |
+| Top 3 | ByteByteGo, AI Explained, The PrimeTime | Jeff Geerling, The PrimeTime, Matt Wolfe |
+
+ByteByteGo, AI Explained and ColdFusion moved to "Unproven": with fewer videos in the window, under 70% of their score can be measured. That is the rule from Step 6 working as intended. The new sponsor names were read through by Claude, and two were merged: Grok with SpaceX AI, and "shortlinus", a short link that leads to dbrand.

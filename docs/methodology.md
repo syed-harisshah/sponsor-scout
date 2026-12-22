@@ -239,7 +239,7 @@ The notable error: *"This is basically an ad for [competitor]… getting that in
 ## 6. Analysis
 
 ### 6a. Do sponsored videos perform differently? (`src/analysis_performance.py`)
-**Fair-comparison rules (set in Step 2, before seeing any results):** long-form videos only, at least 14 days old, from creators with 6+ such videos. After the 21 Dec 2026 refresh that gives **1,643 videos from 39 creators (1,080 sponsored)**.
+**Fair-comparison rules (set in Step 2, before seeing any results):** long-form videos only, at least 14 days old, from creators with 6+ such videos. The tables below use the first data set (1 Jun to 29 Nov 2026); current figures are in the README and on the site. That data set gives **1,643 videos from 39 creators (1,080 sponsored)**.
 
 **Performance index** = a video's views ÷ that creator's median views. 1.0 means "a normal video for this creator", so a 20M-subscriber channel and a 200k one can be compared fairly.
 

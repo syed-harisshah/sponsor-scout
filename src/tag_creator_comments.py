@@ -10,6 +10,7 @@ Cost: 1 quota unit per long-form video (~1,650 units). Safe to re-run.
 Run:  .venv/bin/python src/tag_creator_comments.py
 """
 
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
 from db import connect
@@ -31,11 +32,26 @@ def main():
     yt = YouTubeClient()
     print(f"{len(todo)} videos to tag")
 
-    for i, row in enumerate(todo, 1):
+    def fetch(row):                             # YouTube calls run 8 at a time; saving stays in order
         try:
-            items = yt.top_comments(row["video_id"])
-        except (CommentsDisabled, RuntimeError):
-            items = []
+            return row, yt.top_comments(row["video_id"]), "ok"
+        except CommentsDisabled:
+            return row, [], "comments_disabled"
+        except RuntimeError as e:
+            if "quota" in str(e).lower():       # don't mark videos as done when the daily allowance is used up
+                raise
+            return row, [], "error"
+
+    with ThreadPoolExecutor(8) as pool:
+        fetched = pool.map(fetch, todo)
+        save(conn, fetched, len(todo), yt)
+    conn.commit()
+    n = conn.execute("SELECT COUNT(*) FROM comments WHERE by_creator = 1").fetchone()[0]
+    print(f"Done. {n} comments by the creator themself. Quota used: {yt.units_used}")
+
+
+def save(conn, fetched, total: int, yt):
+    for i, (row, items, status) in enumerate(fetched, 1):
         n_creator = 0
         for it in items:
             c = it["snippet"]["topLevelComment"]
@@ -52,12 +68,11 @@ def main():
             conn.execute("UPDATE comments SET by_creator = ? WHERE comment_id = ?", (by_creator, c["id"]))
         conn.execute("INSERT OR REPLACE INTO creator_comment_tagging VALUES (?,?,?)",
                      (row["video_id"], datetime.now(timezone.utc).isoformat(), n_creator))
+        conn.execute("INSERT OR REPLACE INTO comment_fetch_status VALUES (?,?,?,?)",
+                     (row["video_id"], status, len(items), None))
         if i % 100 == 0:
             conn.commit()
-            print(f"  {i}/{len(todo)} done, quota {yt.units_used}")
-    conn.commit()
-    n = conn.execute("SELECT COUNT(*) FROM comments WHERE by_creator = 1").fetchone()[0]
-    print(f"Done. {n} comments by the creator themself. Quota used: {yt.units_used}")
+            print(f"  {i}/{total} done, quota {yt.units_used}")
 
 
 if __name__ == "__main__":

@@ -55,7 +55,8 @@ def reach(b):
     ax.set_xticks([])
     ax.spines["bottom"].set_visible(False)
     ax.legend(loc="lower right", frameon=False, fontsize=9)
-    finish(fig, ax, "Granola is the only competitor buying YouTube at scale",
+    top = by.sum(axis=1).idxmax()
+    finish(fig, ax, f"{top} works with the most creators",
            "Creators each competitor sponsored in the last ~6 months (our 42 creators + YouTube search)")
     fig.savefig(OUT / "d1_competitor_reach.png")
 
@@ -77,7 +78,7 @@ def results():
     ax.set_xlabel("Views on the sponsored video ÷ creator's usual views (capped at 3×)", fontsize=9)
     ax.grid(axis="x", color=GRID, lw=0.8)
     ax.set_axisbelow(True)
-    finish(fig, ax, "Most competitor sponsorships get the creator's usual views",
+    finish(fig, ax, f"{int((d.perf_index >= 0.95).sum())} of {len(d)} got about their usual views or more",
            "Each bar = one creator's competitor-sponsored video(s) · dashed line = normal for that creator")
     fig.savefig(OUT / "d2_competitor_results.png")
 
@@ -105,7 +106,7 @@ def reactions(category):
     ax.set_xlim(-90, 90)
     ax.set_xticks([])
     ax.spines["bottom"].set_visible(False)
-    finish(fig, ax, "How viewers react to AI-tool sponsor reads",
+    finish(fig, ax, "How viewers react to ads for AI tools",
            "Comments about the ad · red negative · blue positive · brands with 10+ comments")
     fig.savefig(OUT / "d3_category_reactions.png")
 

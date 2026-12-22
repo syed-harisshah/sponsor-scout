@@ -10,6 +10,7 @@ Run:  .venv/bin/python src/report_summary.py   → outputs/report_facts.json, ou
 
 import json
 import re
+from datetime import date
 
 import anthropic
 import pandas as pd
@@ -44,9 +45,11 @@ def facts() -> dict:
     rec_list = short[short.evidence == "Recommended"].head(4)
     crowded = short.sort_values("n_competitors", ascending=False).head(4)
     n_sp = int(cats.sum())
+    lo, hi = conn.execute("SELECT MIN(date(published_at)), MAX(date(published_at)) FROM videos").fetchone()
+    lo, hi = date.fromisoformat(lo), date.fromisoformat(hi)
     return {
-        "dataset": {"creators": 42, "long_form_videos": long_form, "comments_collected": 128125,
-                    "window": "1 Jun - 29 Nov 2026"},
+        "dataset": {"creators": one("SELECT COUNT(*) FROM channels"), "long_form_videos": long_form, "comments_collected": one("SELECT COUNT(*) FROM comments"),
+                    "window": f"{lo:%-d %b} - {hi:%-d %b %Y}", "from": str(lo), "to": str(hi)},
         "sponsorship_rate": {"sponsored_videos": int(sponsored), "pct_sponsored": round(100 * sponsored / long_form),
                              "named_sponsor_but_paid_box_not_ticked_pct": round(100 * gap / named)},
         "view_effect_vs_unsponsored": {
@@ -103,7 +106,7 @@ def numbers_in(text: str) -> set[str]:
 
 
 def check(summary: dict, fct: dict) -> set[str]:
-    allowed = numbers_in(json.dumps(fct)) | {"1", "2", "3", "4", "2026"}
+    allowed = numbers_in(json.dumps(fct)) | {"1", "2", "3", "4"}
     used = numbers_in(" ".join([summary["headline"], *summary["summary"], *summary["recommendations"]]))
     # creator handles contain no digits we care about; allow digits that are part of the allowed set
     return {n for n in used if n.lstrip("-") not in allowed and n not in allowed}

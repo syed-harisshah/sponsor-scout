@@ -9,32 +9,32 @@
   {
    "segment": "AI",
    "category": "AI tool",
-   "n": 64
+   "n": 73
   },
   {
    "segment": "AI",
    "category": "Hardware",
-   "n": 7
+   "n": 5
   },
   {
    "segment": "AI",
    "category": "Dev tool",
-   "n": 39
+   "n": 34
   },
   {
    "segment": "AI",
    "category": "Finance",
-   "n": 3
+   "n": 2
   },
   {
    "segment": "AI",
    "category": "Hosting / cloud",
-   "n": 69
+   "n": 67
   },
   {
    "segment": "AI",
    "category": "Learning",
-   "n": 8
+   "n": 7
   },
   {
    "segment": "AI",
@@ -44,7 +44,7 @@
   {
    "segment": "AI",
    "category": "Productivity SaaS",
-   "n": 20
+   "n": 19
   },
   {
    "segment": "AI",
@@ -54,12 +54,12 @@
   {
    "segment": "Consumer tech",
    "category": "AI tool",
-   "n": 6
+   "n": 5
   },
   {
    "segment": "Consumer tech",
    "category": "Hardware",
-   "n": 195
+   "n": 187
   },
   {
    "segment": "Consumer tech",
@@ -89,7 +89,7 @@
   {
    "segment": "Consumer tech",
    "category": "Lifestyle / other",
-   "n": 25
+   "n": 27
   },
   {
    "segment": "Consumer tech",
@@ -104,47 +104,47 @@
   {
    "segment": "Consumer tech",
    "category": "VPN / security",
-   "n": 13
+   "n": 15
   },
   {
    "segment": "Developer",
    "category": "AI tool",
-   "n": 53
+   "n": 52
   },
   {
    "segment": "Developer",
    "category": "Hardware",
-   "n": 6
+   "n": 11
   },
   {
    "segment": "Developer",
    "category": "Dev tool",
-   "n": 223
+   "n": 222
   },
   {
    "segment": "Developer",
    "category": "Hosting / cloud",
-   "n": 30
-  },
-  {
-   "segment": "Developer",
-   "category": "Learning",
-   "n": 21
-  },
-  {
-   "segment": "Developer",
-   "category": "Lifestyle / other",
-   "n": 2
-  },
-  {
-   "segment": "Developer",
-   "category": "Productivity SaaS",
    "n": 27
   },
   {
    "segment": "Developer",
+   "category": "Learning",
+   "n": 24
+  },
+  {
+   "segment": "Developer",
+   "category": "Lifestyle / other",
+   "n": 3
+  },
+  {
+   "segment": "Developer",
+   "category": "Productivity SaaS",
+   "n": 30
+  },
+  {
+   "segment": "Developer",
    "category": "Unknown",
-   "n": 2
+   "n": 3
   },
   {
    "segment": "Developer",
@@ -154,7 +154,7 @@
   {
    "segment": "Productivity",
    "category": "AI tool",
-   "n": 68
+   "n": 73
   },
   {
    "segment": "Productivity",
@@ -164,17 +164,17 @@
   {
    "segment": "Productivity",
    "category": "Dev tool",
-   "n": 3
+   "n": 4
   },
   {
    "segment": "Productivity",
    "category": "Finance",
-   "n": 2
+   "n": 1
   },
   {
    "segment": "Productivity",
    "category": "Learning",
-   "n": 6
+   "n": 7
   },
   {
    "segment": "Productivity",
@@ -184,7 +184,7 @@
   {
    "segment": "Productivity",
    "category": "Productivity SaaS",
-   "n": 45
+   "n": 44
   },
   {
    "segment": "Productivity",
@@ -196,32 +196,32 @@
   {
    "segment": "AI",
    "tone": "negative",
-   "n": 164
+   "n": 143
   },
   {
    "segment": "AI",
    "tone": "neutral",
-   "n": 58
+   "n": 53
   },
   {
    "segment": "AI",
    "tone": "positive",
-   "n": 72
+   "n": 64
   },
   {
    "segment": "Consumer tech",
    "tone": "negative",
-   "n": 373
+   "n": 355
   },
   {
    "segment": "Consumer tech",
    "tone": "neutral",
-   "n": 193
+   "n": 180
   },
   {
    "segment": "Consumer tech",
    "tone": "positive",
-   "n": 357
+   "n": 322
   },
   {
    "segment": "Developer",
@@ -231,17 +231,17 @@
   {
    "segment": "Developer",
    "tone": "neutral",
-   "n": 145
+   "n": 144
   },
   {
    "segment": "Developer",
    "tone": "positive",
-   "n": 373
+   "n": 389
   },
   {
    "segment": "Productivity",
    "tone": "negative",
-   "n": 59
+   "n": 63
   },
   {
    "segment": "Productivity",
@@ -251,7 +251,7 @@
   {
    "segment": "Productivity",
    "tone": "positive",
-   "n": 68
+   "n": 67
   }
  ],
  "brand_reactions": [
@@ -277,117 +277,81 @@
    "brand": "ASUS",
    "category": "Hardware",
    "tone": "negative",
-   "n": 32
+   "n": 27
   },
   {
    "brand": "ASUS",
    "category": "Hardware",
    "tone": "neutral",
-   "n": 19
+   "n": 12
   },
   {
    "brand": "ASUS",
    "category": "Hardware",
-   "tone": "positive",
-   "n": 19
-  },
-  {
-   "brand": "Abacus AI",
-   "category": "AI tool",
-   "tone": "negative",
-   "n": 6
-  },
-  {
-   "brand": "Abacus AI",
-   "category": "AI tool",
-   "tone": "neutral",
-   "n": 1
-  },
-  {
-   "brand": "Acer",
-   "category": "Hardware",
-   "tone": "negative",
-   "n": 1
-  },
-  {
-   "brand": "Acer",
-   "category": "Hardware",
-   "tone": "neutral",
-   "n": 2
-  },
-  {
-   "brand": "Acer",
-   "category": "Hardware",
-   "tone": "positive",
-   "n": 4
-  },
-  {
-   "brand": "Agentspan",
-   "category": "AI tool",
-   "tone": "negative",
-   "n": 2
-  },
-  {
-   "brand": "Agentspan",
-   "category": "AI tool",
-   "tone": "neutral",
-   "n": 2
-  },
-  {
-   "brand": "Alienware",
-   "category": "Hardware",
-   "tone": "negative",
-   "n": 1
-  },
-  {
-   "brand": "Alienware",
-   "category": "Hardware",
-   "tone": "neutral",
-   "n": 2
-  },
-  {
-   "brand": "Alienware",
-   "category": "Hardware",
-   "tone": "positive",
-   "n": 3
-  },
-  {
-   "brand": "Anker",
-   "category": "Hardware",
-   "tone": "negative",
-   "n": 9
-  },
-  {
-   "brand": "Anker",
-   "category": "Hardware",
-   "tone": "neutral",
-   "n": 3
-  },
-  {
-   "brand": "Anker",
-   "category": "Hardware",
-   "tone": "positive",
-   "n": 13
-  },
-  {
-   "brand": "Anthropic",
-   "category": "AI tool",
-   "tone": "negative",
-   "n": 5
-  },
-  {
-   "brand": "Anthropic",
-   "category": "AI tool",
-   "tone": "neutral",
-   "n": 1
-  },
-  {
-   "brand": "Anthropic",
-   "category": "AI tool",
    "tone": "positive",
    "n": 11
   },
   {
+   "brand": "Abacus AI",
+   "category": "AI tool",
+   "tone": "negative",
+   "n": 7
+  },
+  {
+   "brand": "Abacus AI",
+   "category": "AI tool",
+   "tone": "neutral",
+   "n": 1
+  },
+  {
+   "brand": "Acer",
+   "category": "Hardware",
+   "tone": "negative",
+   "n": 2
+  },
+  {
+   "brand": "Acer",
+   "category": "Hardware",
+   "tone": "positive",
+   "n": 1
+  },
+  {
+   "brand": "Anker",
+   "category": "Hardware",
+   "tone": "negative",
+   "n": 7
+  },
+  {
+   "brand": "Anker",
+   "category": "Hardware",
+   "tone": "neutral",
+   "n": 3
+  },
+  {
+   "brand": "Anker",
+   "category": "Hardware",
+   "tone": "positive",
+   "n": 10
+  },
+  {
+   "brand": "Anthropic",
+   "category": "AI tool",
+   "tone": "negative",
+   "n": 4
+  },
+  {
+   "brand": "Anthropic",
+   "category": "AI tool",
+   "tone": "neutral",
+   "n": 1
+  },
+  {
+   "brand": "Anthropic",
+   "category": "AI tool",
+   "tone": "positive",
+   "n": 9
+  },
+  {
    "brand": "Antigravity",
    "category": "Hardware",
    "tone": "negative",
@@ -409,19 +373,25 @@
    "brand": "Apify",
    "category": "Dev tool",
    "tone": "negative",
-   "n": 7
+   "n": 1
   },
   {
    "brand": "Apify",
    "category": "Dev tool",
    "tone": "neutral",
-   "n": 4
+   "n": 3
   },
   {
    "brand": "Apify",
    "category": "Dev tool",
    "tone": "positive",
-   "n": 2
+   "n": 4
+  },
+  {
+   "brand": "Aputure",
+   "category": "Hardware",
+   "tone": "neutral",
+   "n": 1
   },
   {
    "brand": "Aqara",
@@ -469,12 +439,18 @@
    "brand": "Base44",
    "category": "AI tool",
    "tone": "positive",
-   "n": 1
+   "n": 2
   },
   {
    "brand": "Best Buy",
    "category": "Lifestyle / other",
    "tone": "negative",
+   "n": 1
+  },
+  {
+   "brand": "Best Buy",
+   "category": "Lifestyle / other",
+   "tone": "neutral",
    "n": 1
   },
   {
@@ -535,7 +511,7 @@
    "brand": "BlueDot Impact",
    "category": "Learning",
    "tone": "positive",
-   "n": 3
+   "n": 2
   },
   {
    "brand": "Board",
@@ -568,24 +544,6 @@
    "n": 12
   },
   {
-   "brand": "Bose",
-   "category": "Hardware",
-   "tone": "negative",
-   "n": 8
-  },
-  {
-   "brand": "Bose",
-   "category": "Hardware",
-   "tone": "neutral",
-   "n": 2
-  },
-  {
-   "brand": "Bose",
-   "category": "Hardware",
-   "tone": "positive",
-   "n": 3
-  },
-  {
    "brand": "Box",
    "category": "Productivity SaaS",
    "tone": "negative",
@@ -601,7 +559,7 @@
    "brand": "Brilliant",
    "category": "Learning",
    "tone": "negative",
-   "n": 3
+   "n": 2
   },
   {
    "brand": "Brilliant",
@@ -625,7 +583,7 @@
    "brand": "Browserbase",
    "category": "Dev tool",
    "tone": "negative",
-   "n": 5
+   "n": 3
   },
   {
    "brand": "Browserbase",
@@ -637,7 +595,7 @@
    "brand": "Browserbase",
    "category": "Dev tool",
    "tone": "positive",
-   "n": 5
+   "n": 4
   },
   {
    "brand": "CASETiFY",
@@ -670,18 +628,6 @@
    "n": 7
   },
   {
-   "brand": "Chef iQ",
-   "category": "Lifestyle / other",
-   "tone": "negative",
-   "n": 1
-  },
-  {
-   "brand": "Chef iQ",
-   "category": "Lifestyle / other",
-   "tone": "positive",
-   "n": 2
-  },
-  {
    "brand": "Clerk",
    "category": "Dev tool",
    "tone": "negative",
@@ -709,7 +655,7 @@
    "brand": "CodeRabbit",
    "category": "Dev tool",
    "tone": "negative",
-   "n": 9
+   "n": 11
   },
   {
    "brand": "CodeRabbit",
@@ -721,19 +667,7 @@
    "brand": "CodeRabbit",
    "category": "Dev tool",
    "tone": "positive",
-   "n": 23
-  },
-  {
-   "brand": "Coder",
-   "category": "Dev tool",
-   "tone": "negative",
-   "n": 1
-  },
-  {
-   "brand": "Coder",
-   "category": "Dev tool",
-   "tone": "neutral",
-   "n": 1
+   "n": 26
   },
   {
    "brand": "Convex",
@@ -784,18 +718,6 @@
    "n": 1
   },
   {
-   "brand": "Cursor",
-   "category": "Dev tool",
-   "tone": "negative",
-   "n": 2
-  },
-  {
-   "brand": "Cursor",
-   "category": "Dev tool",
-   "tone": "positive",
-   "n": 1
-  },
-  {
    "brand": "Cybopal",
    "category": "Hardware",
    "tone": "negative",
@@ -832,22 +754,46 @@
    "n": 1
   },
   {
+   "brand": "DUVA",
+   "category": "Lifestyle / other",
+   "tone": "neutral",
+   "n": 2
+  },
+  {
+   "brand": "DUVA",
+   "category": "Lifestyle / other",
+   "tone": "positive",
+   "n": 3
+  },
+  {
    "brand": "DataCamp",
    "category": "Learning",
    "tone": "negative",
-   "n": 12
+   "n": 10
   },
   {
    "brand": "DataCamp",
    "category": "Learning",
    "tone": "neutral",
-   "n": 4
+   "n": 1
   },
   {
    "brand": "DataCamp",
    "category": "Learning",
    "tone": "positive",
    "n": 2
+  },
+  {
+   "brand": "DataVendor",
+   "category": "Unknown",
+   "tone": "negative",
+   "n": 2
+  },
+  {
+   "brand": "DataVendor",
+   "category": "Unknown",
+   "tone": "neutral",
+   "n": 1
   },
   {
    "brand": "Databricks",
@@ -877,7 +823,7 @@
    "brand": "Depot",
    "category": "Dev tool",
    "tone": "negative",
-   "n": 3
+   "n": 2
   },
   {
    "brand": "Depot",
@@ -889,7 +835,7 @@
    "brand": "Depot",
    "category": "Dev tool",
    "tone": "positive",
-   "n": 2
+   "n": 1
   },
   {
    "brand": "Descope",
@@ -912,6 +858,30 @@
   {
    "brand": "Devin",
    "category": "AI tool",
+   "tone": "positive",
+   "n": 1
+  },
+  {
+   "brand": "Docker",
+   "category": "Dev tool",
+   "tone": "negative",
+   "n": 14
+  },
+  {
+   "brand": "Docker",
+   "category": "Dev tool",
+   "tone": "neutral",
+   "n": 6
+  },
+  {
+   "brand": "Docker",
+   "category": "Dev tool",
+   "tone": "positive",
+   "n": 11
+  },
+  {
+   "brand": "Dragon Labs",
+   "category": "Hardware",
    "tone": "positive",
    "n": 1
   },
@@ -942,12 +912,6 @@
   {
    "brand": "ElevenLabs",
    "category": "AI tool",
-   "tone": "negative",
-   "n": 1
-  },
-  {
-   "brand": "ElevenLabs",
-   "category": "AI tool",
    "tone": "neutral",
    "n": 1
   },
@@ -967,12 +931,18 @@
    "brand": "Even Realities",
    "category": "Hardware",
    "tone": "negative",
-   "n": 1
+   "n": 4
   },
   {
    "brand": "Even Realities",
    "category": "Hardware",
    "tone": "positive",
+   "n": 2
+  },
+  {
+   "brand": "Exa",
+   "category": "Dev tool",
+   "tone": "neutral",
    "n": 1
   },
   {
@@ -1008,8 +978,14 @@
   {
    "brand": "Firecrawl",
    "category": "AI tool",
-   "tone": "positive",
+   "tone": "negative",
    "n": 1
+  },
+  {
+   "brand": "Firecrawl",
+   "category": "AI tool",
+   "tone": "positive",
+   "n": 2
   },
   {
    "brand": "Fireworks AI",
@@ -1051,13 +1027,25 @@
    "brand": "Formlabs",
    "category": "Hardware",
    "tone": "negative",
-   "n": 8
+   "n": 9
   },
   {
    "brand": "Formlabs",
    "category": "Hardware",
    "tone": "positive",
    "n": 11
+  },
+  {
+   "brand": "Freebuff",
+   "category": "AI tool",
+   "tone": "negative",
+   "n": 1
+  },
+  {
+   "brand": "Freebuff",
+   "category": "AI tool",
+   "tone": "positive",
+   "n": 3
   },
   {
    "brand": "Fyxer",
@@ -1078,6 +1066,12 @@
    "n": 3
   },
   {
+   "brand": "Gamma",
+   "category": "AI tool",
+   "tone": "neutral",
+   "n": 1
+  },
+  {
    "brand": "General Translation",
    "category": "Dev tool",
    "tone": "negative",
@@ -1093,13 +1087,13 @@
    "brand": "Genspark",
    "category": "AI tool",
    "tone": "negative",
-   "n": 18
+   "n": 14
   },
   {
    "brand": "Genspark",
    "category": "AI tool",
    "tone": "neutral",
-   "n": 4
+   "n": 3
   },
   {
    "brand": "Genspark",
@@ -1108,22 +1102,16 @@
    "n": 10
   },
   {
-   "brand": "Gigabyte",
-   "category": "Hardware",
+   "brand": "GoDaddy",
+   "category": "Hosting / cloud",
    "tone": "negative",
-   "n": 3
-  },
-  {
-   "brand": "Gigabyte",
-   "category": "Hardware",
-   "tone": "positive",
-   "n": 3
+   "n": 1
   },
   {
    "brand": "Google",
    "category": "Hardware",
    "tone": "negative",
-   "n": 4
+   "n": 5
   },
   {
    "brand": "Google",
@@ -1218,26 +1206,14 @@
   {
    "brand": "HeyGen",
    "category": "AI tool",
-   "tone": "negative",
-   "n": 3
-  },
-  {
-   "brand": "HeyGen",
-   "category": "AI tool",
    "tone": "neutral",
-   "n": 3
-  },
-  {
-   "brand": "HeyGen",
-   "category": "AI tool",
-   "tone": "positive",
-   "n": 3
+   "n": 1
   },
   {
    "brand": "Higgsfield",
    "category": "AI tool",
    "tone": "negative",
-   "n": 19
+   "n": 20
   },
   {
    "brand": "Higgsfield",
@@ -1261,7 +1237,7 @@
    "brand": "Hostinger",
    "category": "Hosting / cloud",
    "tone": "negative",
-   "n": 75
+   "n": 70
   },
   {
    "brand": "Hostinger",
@@ -1273,7 +1249,7 @@
    "brand": "Hostinger",
    "category": "Hosting / cloud",
    "tone": "positive",
-   "n": 9
+   "n": 11
   },
   {
    "brand": "Huawei",
@@ -1348,34 +1324,40 @@
    "n": 2
   },
   {
-   "brand": "Infinite Red",
-   "category": "Dev tool",
+   "brand": "Incogni",
+   "category": "VPN / security",
    "tone": "negative",
-   "n": 2
+   "n": 6
+  },
+  {
+   "brand": "Incogni",
+   "category": "VPN / security",
+   "tone": "positive",
+   "n": 3
   },
   {
    "brand": "Infinite Red",
    "category": "Dev tool",
    "tone": "positive",
-   "n": 5
+   "n": 4
   },
   {
    "brand": "Insta360",
    "category": "Hardware",
    "tone": "neutral",
-   "n": 4
+   "n": 2
   },
   {
    "brand": "Insta360",
    "category": "Hardware",
    "tone": "positive",
-   "n": 7
+   "n": 2
   },
   {
    "brand": "Intel",
    "category": "Hardware",
    "tone": "negative",
-   "n": 4
+   "n": 5
   },
   {
    "brand": "Intel",
@@ -1411,7 +1393,7 @@
    "brand": "JetBrains",
    "category": "Dev tool",
    "tone": "negative",
-   "n": 6
+   "n": 5
   },
   {
    "brand": "JetBrains",
@@ -1462,12 +1444,6 @@
    "n": 7
   },
   {
-   "brand": "Kortex",
-   "category": "AI tool",
-   "tone": "neutral",
-   "n": 2
-  },
-  {
    "brand": "Kylon",
    "category": "Unknown",
    "tone": "positive",
@@ -1501,7 +1477,7 @@
    "brand": "Lambda",
    "category": "Hosting / cloud",
    "tone": "negative",
-   "n": 6
+   "n": 5
   },
   {
    "brand": "Lambda",
@@ -1513,7 +1489,7 @@
    "brand": "Lambda",
    "category": "Hosting / cloud",
    "tone": "positive",
-   "n": 7
+   "n": 6
   },
   {
    "brand": "Lenovo",
@@ -1579,13 +1555,13 @@
    "brand": "Lovable",
    "category": "AI tool",
    "tone": "negative",
-   "n": 7
+   "n": 9
   },
   {
    "brand": "Lovable",
    "category": "AI tool",
    "tone": "neutral",
-   "n": 5
+   "n": 6
   },
   {
    "brand": "Lovable",
@@ -1621,37 +1597,37 @@
    "brand": "MSI",
    "category": "Hardware",
    "tone": "negative",
-   "n": 16
+   "n": 15
   },
   {
    "brand": "MSI",
    "category": "Hardware",
    "tone": "neutral",
-   "n": 11
+   "n": 9
   },
   {
    "brand": "MSI",
    "category": "Hardware",
    "tone": "positive",
-   "n": 15
+   "n": 11
   },
   {
    "brand": "Macroscope",
    "category": "Dev tool",
    "tone": "negative",
-   "n": 4
+   "n": 5
   },
   {
    "brand": "Macroscope",
    "category": "Dev tool",
    "tone": "neutral",
-   "n": 2
+   "n": 3
   },
   {
    "brand": "Macroscope",
    "category": "Dev tool",
    "tone": "positive",
-   "n": 3
+   "n": 4
   },
   {
    "brand": "MagBak",
@@ -1708,6 +1684,30 @@
    "n": 2
   },
   {
+   "brand": "Manus",
+   "category": "AI tool",
+   "tone": "negative",
+   "n": 3
+  },
+  {
+   "brand": "Manus",
+   "category": "AI tool",
+   "tone": "neutral",
+   "n": 3
+  },
+  {
+   "brand": "Manus",
+   "category": "AI tool",
+   "tone": "positive",
+   "n": 3
+  },
+  {
+   "brand": "Manychat",
+   "category": "Productivity SaaS",
+   "tone": "neutral",
+   "n": 1
+  },
+  {
    "brand": "Memoket",
    "category": "Hardware",
    "tone": "positive",
@@ -1723,103 +1723,85 @@
    "brand": "MetaPCs",
    "category": "Hardware",
    "tone": "negative",
-   "n": 5
+   "n": 6
   },
   {
    "brand": "Micro Center",
    "category": "Lifestyle / other",
-   "tone": "negative",
-   "n": 5
-  },
-  {
-   "brand": "Micro Center",
-   "category": "Lifestyle / other",
-   "tone": "neutral",
-   "n": 3
-  },
-  {
-   "brand": "Micro Center",
-   "category": "Lifestyle / other",
-   "tone": "positive",
-   "n": 5
-  },
-  {
-   "brand": "Microsoft",
-   "category": "Unknown",
-   "tone": "negative",
-   "n": 3
-  },
-  {
-   "brand": "Microsoft",
-   "category": "Unknown",
-   "tone": "neutral",
-   "n": 1
-  },
-  {
-   "brand": "MindsHub",
-   "category": "AI tool",
-   "tone": "negative",
-   "n": 1
-  },
-  {
-   "brand": "MindsHub",
-   "category": "AI tool",
-   "tone": "positive",
-   "n": 2
-  },
-  {
-   "brand": "MiniMax",
-   "category": "AI tool",
-   "tone": "negative",
-   "n": 8
-  },
-  {
-   "brand": "MiniMax",
-   "category": "AI tool",
-   "tone": "neutral",
-   "n": 3
-  },
-  {
-   "brand": "MiniMax",
-   "category": "AI tool",
-   "tone": "positive",
-   "n": 3
-  },
-  {
-   "brand": "Mobbin",
-   "category": "Dev tool",
-   "tone": "negative",
-   "n": 2
-  },
-  {
-   "brand": "Mobbin",
-   "category": "Dev tool",
-   "tone": "neutral",
-   "n": 3
-  },
-  {
-   "brand": "Mobbin",
-   "category": "Dev tool",
-   "tone": "positive",
-   "n": 8
-  },
-  {
-   "brand": "Montech",
-   "category": "Hardware",
    "tone": "negative",
    "n": 7
   },
   {
+   "brand": "Micro Center",
+   "category": "Lifestyle / other",
+   "tone": "neutral",
+   "n": 4
+  },
+  {
+   "brand": "Micro Center",
+   "category": "Lifestyle / other",
+   "tone": "positive",
+   "n": 8
+  },
+  {
+   "brand": "Microsoft",
+   "category": "Unknown",
+   "tone": "negative",
+   "n": 3
+  },
+  {
+   "brand": "Microsoft",
+   "category": "Unknown",
+   "tone": "neutral",
+   "n": 1
+  },
+  {
+   "brand": "MindsHub",
+   "category": "AI tool",
+   "tone": "negative",
+   "n": 1
+  },
+  {
+   "brand": "MindsHub",
+   "category": "AI tool",
+   "tone": "positive",
+   "n": 2
+  },
+  {
+   "brand": "Mobbin",
+   "category": "Dev tool",
+   "tone": "negative",
+   "n": 2
+  },
+  {
+   "brand": "Mobbin",
+   "category": "Dev tool",
+   "tone": "neutral",
+   "n": 3
+  },
+  {
+   "brand": "Mobbin",
+   "category": "Dev tool",
+   "tone": "positive",
+   "n": 8
+  },
+  {
+   "brand": "Montech",
+   "category": "Hardware",
+   "tone": "negative",
+   "n": 4
+  },
+  {
    "brand": "Montech",
    "category": "Hardware",
    "tone": "neutral",
-   "n": 2
+   "n": 1
   },
   {
    "brand": "Montech",
    "category": "Hardware",
    "tone": "positive",
-   "n": 12
+   "n": 8
   },
   {
    "brand": "Morph",
@@ -1836,52 +1818,34 @@
   {
    "brand": "NVIDIA",
    "category": "Hardware",
-   "tone": "negative",
-   "n": 7
+   "tone": "positive",
+   "n": 1
   },
   {
-   "brand": "NVIDIA",
+   "brand": "NZXT",
    "category": "Hardware",
+   "tone": "positive",
+   "n": 1
+  },
+  {
+   "brand": "Namespace",
+   "category": "Dev tool",
+   "tone": "negative",
+   "n": 2
+  },
+  {
+   "brand": "Namespace",
+   "category": "Dev tool",
    "tone": "neutral",
+   "n": 2
+  },
+  {
+   "brand": "Namespace",
+   "category": "Dev tool",
+   "tone": "positive",
    "n": 4
   },
   {
-   "brand": "NVIDIA",
-   "category": "Hardware",
-   "tone": "positive",
-   "n": 7
-  },
-  {
-   "brand": "NZXT",
-   "category": "Hardware",
-   "tone": "negative",
-   "n": 1
-  },
-  {
-   "brand": "NZXT",
-   "category": "Hardware",
-   "tone": "positive",
-   "n": 3
-  },
-  {
-   "brand": "Namespace",
-   "category": "Dev tool",
-   "tone": "negative",
-   "n": 2
-  },
-  {
-   "brand": "Namespace",
-   "category": "Dev tool",
-   "tone": "neutral",
-   "n": 1
-  },
-  {
-   "brand": "Namespace",
-   "category": "Dev tool",
-   "tone": "positive",
-   "n": 2
-  },
-  {
    "brand": "Nanoleaf",
    "category": "Hardware",
    "tone": "negative",
@@ -1892,12 +1856,6 @@
    "category": "Hardware",
    "tone": "positive",
    "n": 1
-  },
-  {
-   "brand": "NordVPN",
-   "category": "VPN / security",
-   "tone": "negative",
-   "n": 7
   },
   {
    "brand": "Nori",
@@ -1957,19 +1915,19 @@
    "brand": "OpenAI",
    "category": "AI tool",
    "tone": "negative",
-   "n": 4
+   "n": 8
   },
   {
    "brand": "OpenAI",
    "category": "AI tool",
    "tone": "neutral",
-   "n": 5
+   "n": 1
   },
   {
    "brand": "OpenAI",
    "category": "AI tool",
    "tone": "positive",
-   "n": 8
+   "n": 9
   },
   {
    "brand": "OpenArt",
@@ -1981,7 +1939,7 @@
    "brand": "OpenRouter",
    "category": "AI tool",
    "tone": "negative",
-   "n": 3
+   "n": 4
   },
   {
    "brand": "OpenRouter",
@@ -1993,7 +1951,7 @@
    "brand": "OpenRouter",
    "category": "AI tool",
    "tone": "positive",
-   "n": 5
+   "n": 6
   },
   {
    "brand": "Optimizely",
@@ -2040,20 +1998,20 @@
   {
    "brand": "Phanteks",
    "category": "Hardware",
+   "tone": "negative",
+   "n": 7
+  },
+  {
+   "brand": "Phanteks",
+   "category": "Hardware",
    "tone": "neutral",
-   "n": 1
+   "n": 3
   },
   {
    "brand": "Phanteks",
    "category": "Hardware",
    "tone": "positive",
-   "n": 3
-  },
-  {
-   "brand": "Pioneer",
-   "category": "AI tool",
-   "tone": "negative",
-   "n": 3
+   "n": 6
   },
   {
    "brand": "PlanetScale",
@@ -2071,7 +2029,7 @@
    "brand": "PlanetScale",
    "category": "Dev tool",
    "tone": "positive",
-   "n": 42
+   "n": 34
   },
   {
    "brand": "Plaud",
@@ -2083,12 +2041,6 @@
    "brand": "Plaud",
    "category": "Hardware",
    "tone": "neutral",
-   "n": 2
-  },
-  {
-   "brand": "Plaud",
-   "category": "Hardware",
-   "tone": "positive",
    "n": 2
   },
   {
@@ -2161,7 +2113,7 @@
    "brand": "Railway",
    "category": "Hosting / cloud",
    "tone": "negative",
-   "n": 1
+   "n": 2
   },
   {
    "brand": "Railway",
@@ -2173,7 +2125,13 @@
    "brand": "Railway",
    "category": "Hosting / cloud",
    "tone": "positive",
-   "n": 26
+   "n": 27
+  },
+  {
+   "brand": "RayNeo",
+   "category": "Hardware",
+   "tone": "neutral",
+   "n": 1
   },
   {
    "brand": "Razer",
@@ -2185,13 +2143,13 @@
    "brand": "Razer",
    "category": "Hardware",
    "tone": "neutral",
-   "n": 10
+   "n": 8
   },
   {
    "brand": "Razer",
    "category": "Hardware",
    "tone": "positive",
-   "n": 3
+   "n": 4
   },
   {
    "brand": "Recall",
@@ -2212,30 +2170,6 @@
    "n": 10
   },
   {
-   "brand": "Recraft",
-   "category": "AI tool",
-   "tone": "negative",
-   "n": 1
-  },
-  {
-   "brand": "Redtiger",
-   "category": "Hardware",
-   "tone": "neutral",
-   "n": 1
-  },
-  {
-   "brand": "Redtiger",
-   "category": "Hardware",
-   "tone": "positive",
-   "n": 1
-  },
-  {
-   "brand": "Render",
-   "category": "Hosting / cloud",
-   "tone": "positive",
-   "n": 1
-  },
-  {
    "brand": "Retool",
    "category": "Dev tool",
    "tone": "neutral",
@@ -2245,12 +2179,6 @@
    "brand": "Retool",
    "category": "Dev tool",
    "tone": "positive",
-   "n": 1
-  },
-  {
-   "brand": "Revolut",
-   "category": "Finance",
-   "tone": "negative",
    "n": 1
   },
   {
@@ -2311,47 +2239,35 @@
    "brand": "Samsung",
    "category": "Hardware",
    "tone": "negative",
+   "n": 4
+  },
+  {
+   "brand": "Samsung",
+   "category": "Hardware",
+   "tone": "neutral",
    "n": 3
   },
   {
    "brand": "Samsung",
    "category": "Hardware",
-   "tone": "neutral",
-   "n": 1
-  },
-  {
-   "brand": "Samsung",
-   "category": "Hardware",
    "tone": "positive",
-   "n": 4
-  },
-  {
-   "brand": "Scrimba",
-   "category": "Learning",
-   "tone": "negative",
-   "n": 1
-  },
-  {
-   "brand": "Scrimba",
-   "category": "Learning",
-   "tone": "neutral",
-   "n": 1
-  },
-  {
-   "brand": "Scrimba",
-   "category": "Learning",
-   "tone": "positive",
-   "n": 1
-  },
-  {
-   "brand": "Secretlab",
-   "category": "Lifestyle / other",
-   "tone": "negative",
    "n": 5
   },
   {
-   "brand": "Secretlab",
-   "category": "Lifestyle / other",
+   "brand": "Scrimba",
+   "category": "Learning",
+   "tone": "negative",
+   "n": 1
+  },
+  {
+   "brand": "Scrimba",
+   "category": "Learning",
+   "tone": "neutral",
+   "n": 1
+  },
+  {
+   "brand": "Scrimba",
+   "category": "Learning",
    "tone": "positive",
    "n": 1
   },
@@ -2461,19 +2377,19 @@
    "brand": "SpaceX AI (Grok)",
    "category": "AI tool",
    "tone": "negative",
-   "n": 35
+   "n": 41
   },
   {
    "brand": "SpaceX AI (Grok)",
    "category": "AI tool",
    "tone": "neutral",
-   "n": 26
+   "n": 27
   },
   {
    "brand": "SpaceX AI (Grok)",
    "category": "AI tool",
    "tone": "positive",
-   "n": 12
+   "n": 14
   },
   {
    "brand": "SpeakOn",
@@ -2508,12 +2424,6 @@
   {
    "brand": "Supabase",
    "category": "Dev tool",
-   "tone": "negative",
-   "n": 1
-  },
-  {
-   "brand": "Supabase",
-   "category": "Dev tool",
    "tone": "neutral",
    "n": 1
   },
@@ -2530,6 +2440,42 @@
    "n": 7
   },
   {
+   "brand": "Surfshark",
+   "category": "VPN / security",
+   "tone": "negative",
+   "n": 1
+  },
+  {
+   "brand": "Surfshark",
+   "category": "VPN / security",
+   "tone": "positive",
+   "n": 2
+  },
+  {
+   "brand": "Suunto",
+   "category": "Hardware",
+   "tone": "negative",
+   "n": 3
+  },
+  {
+   "brand": "Suunto",
+   "category": "Hardware",
+   "tone": "neutral",
+   "n": 1
+  },
+  {
+   "brand": "Suunto",
+   "category": "Hardware",
+   "tone": "positive",
+   "n": 4
+  },
+  {
+   "brand": "Switch Rooms",
+   "category": "Productivity SaaS",
+   "tone": "neutral",
+   "n": 1
+  },
+  {
    "brand": "Synthesia",
    "category": "AI tool",
    "tone": "negative",
@@ -2544,14 +2490,8 @@
   {
    "brand": "TCL",
    "category": "Hardware",
-   "tone": "neutral",
-   "n": 1
-  },
-  {
-   "brand": "TCL",
-   "category": "Hardware",
    "tone": "positive",
-   "n": 7
+   "n": 6
   },
   {
    "brand": "TRMNL",
@@ -2570,12 +2510,6 @@
    "category": "Hardware",
    "tone": "positive",
    "n": 1
-  },
-  {
-   "brand": "Temporal",
-   "category": "Dev tool",
-   "tone": "positive",
-   "n": 2
   },
   {
    "brand": "The Forever Sock",
@@ -2638,16 +2572,10 @@
    "n": 1
   },
   {
-   "brand": "Torras",
-   "category": "Hardware",
-   "tone": "negative",
-   "n": 1
-  },
-  {
    "brand": "Trading 212",
    "category": "Finance",
    "tone": "negative",
-   "n": 2
+   "n": 1
   },
   {
    "brand": "Traycer",
@@ -2664,6 +2592,18 @@
   {
    "brand": "Traycer",
    "category": "Dev tool",
+   "tone": "positive",
+   "n": 2
+  },
+  {
+   "brand": "TryHackMe",
+   "category": "Learning",
+   "tone": "negative",
+   "n": 1
+  },
+  {
+   "brand": "TryHackMe",
+   "category": "Learning",
    "tone": "positive",
    "n": 2
   },
@@ -2696,6 +2636,18 @@
    "category": "Hardware",
    "tone": "negative",
    "n": 1
+  },
+  {
+   "brand": "UNA",
+   "category": "Hardware",
+   "tone": "negative",
+   "n": 1
+  },
+  {
+   "brand": "UNA",
+   "category": "Hardware",
+   "tone": "positive",
+   "n": 2
   },
   {
    "brand": "VITURE",
@@ -2746,6 +2698,18 @@
    "n": 3
   },
   {
+   "brand": "Vuori",
+   "category": "Lifestyle / other",
+   "tone": "neutral",
+   "n": 1
+  },
+  {
+   "brand": "Vuori",
+   "category": "Lifestyle / other",
+   "tone": "positive",
+   "n": 1
+  },
+  {
    "brand": "Waking Up",
    "category": "Lifestyle / other",
    "tone": "neutral",
@@ -2760,20 +2724,8 @@
   {
    "brand": "War Thunder",
    "category": "Gaming",
-   "tone": "negative",
-   "n": 11
-  },
-  {
-   "brand": "War Thunder",
-   "category": "Gaming",
    "tone": "neutral",
-   "n": 8
-  },
-  {
-   "brand": "War Thunder",
-   "category": "Gaming",
-   "tone": "positive",
-   "n": 1
+   "n": 2
   },
   {
    "brand": "Warp",
@@ -2857,7 +2809,7 @@
    "brand": "Wispr Flow",
    "category": "AI tool",
    "tone": "negative",
-   "n": 6
+   "n": 7
   },
   {
    "brand": "Wispr Flow",
@@ -2869,7 +2821,7 @@
    "brand": "Wispr Flow",
    "category": "AI tool",
    "tone": "positive",
-   "n": 12
+   "n": 9
   },
   {
    "brand": "Wiz",
@@ -2887,7 +2839,7 @@
    "brand": "WorkOS",
    "category": "Dev tool",
    "tone": "neutral",
-   "n": 5
+   "n": 6
   },
   {
    "brand": "WorkOS",
@@ -2929,13 +2881,13 @@
    "brand": "Zapier",
    "category": "Productivity SaaS",
    "tone": "negative",
-   "n": 4
+   "n": 5
   },
   {
    "brand": "Zapier",
    "category": "Productivity SaaS",
    "tone": "neutral",
-   "n": 4
+   "n": 3
   },
   {
    "brand": "Zapier",
@@ -2959,7 +2911,7 @@
    "brand": "dbrand",
    "category": "Hardware",
    "tone": "neutral",
-   "n": 8
+   "n": 10
   },
   {
    "brand": "dbrand",
@@ -2968,21 +2920,21 @@
    "n": 9
   },
   {
-   "brand": "here.now",
-   "category": "Hosting / cloud",
+   "brand": "eM Client",
+   "category": "Productivity SaaS",
    "tone": "negative",
-   "n": 3
+   "n": 1
+  },
+  {
+   "brand": "ego lite",
+   "category": "Productivity SaaS",
+   "tone": "negative",
+   "n": 1
   },
   {
    "brand": "here.now",
    "category": "Hosting / cloud",
    "tone": "neutral",
-   "n": 3
-  },
-  {
-   "brand": "i10x",
-   "category": "AI tool",
-   "tone": "negative",
    "n": 1
   },
   {
@@ -3019,39 +2971,39 @@
  "offers": [
   {
    "offer": "none_stated",
-   "n": 571
-  },
-  {
-   "offer": "percent_off",
-   "n": 165
+   "n": 575
   },
   {
    "offer": "promo_code",
-   "n": 164
+   "n": 158
+  },
+  {
+   "offer": "percent_off",
+   "n": 158
   },
   {
    "offer": "free_trial",
-   "n": 140
+   "n": 146
   },
   {
    "offer": "limited_time",
-   "n": 96
+   "n": 89
   },
   {
    "offer": "free_download_or_plan",
-   "n": 73
+   "n": 83
   },
   {
    "offer": "free_credits",
-   "n": 73
+   "n": 77
   },
   {
    "offer": "money_off",
-   "n": 44
+   "n": 47
   },
   {
    "offer": "giveaway",
-   "n": 9
+   "n": 7
   }
  ],
  "top_brands": [
@@ -3059,81 +3011,89 @@
    "brand": "CodeRabbit",
    "category": "Dev tool",
    "creators": 10,
-   "videos": 38,
-   "creator_list": "@theo (13), @Fireship (7), @DavidOndrej (5), @ThePrimeTimeagen (4), @matthew_berman (2), @ByteByteGo (2), @pauljlipsky (2), @NetworkChuck (1), @TechWithTim (1), @WesRoth (1)",
-   "videos_per_creator": 3.8
+   "videos": 41,
+   "creator_list": "@theo (14), @Fireship (8), @DavidOndrej (5), @ThePrimeTimeagen (4), @pauljlipsky (3), @matthew_berman (2), @ByteByteGo (2), @NetworkChuck (1), @TechWithTim (1), @WesRoth (1)",
+   "videos_per_creator": 4.1
   },
   {
    "brand": "Wispr Flow",
    "category": "AI tool",
-   "creators": 10,
-   "videos": 21,
-   "creator_list": "@aliabdaal (5), @pauljlipsky (4), @ColdFusion (3), @JeffSu (2), @toolfinderhq (2), @theo (1), @Mrwhosetheboss (1), @snazzy (1), @TechWithTim (1), @odysseas__ (1)",
-   "videos_per_creator": 2.1
+   "creators": 9,
+   "videos": 20,
+   "creator_list": "@aliabdaal (4), @pauljlipsky (4), @ColdFusion (4), @JeffSu (2), @toolfinderhq (2), @Mrwhosetheboss (1), @snazzy (1), @TechWithTim (1), @odysseas__ (1)",
+   "videos_per_creator": 2.2
   },
   {
    "brand": "Hostinger",
    "category": "Hosting / cloud",
    "creators": 7,
-   "videos": 31,
-   "creator_list": "@TechWithTim (9), @DavidOndrej (9), @WesRoth (4), @NetworkChuck (4), @Fireship (2), @matthew_berman (2), @AllAboutAI (1)",
-   "videos_per_creator": 4.4
+   "videos": 29,
+   "creator_list": "@TechWithTim (8), @DavidOndrej (8), @WesRoth (4), @NetworkChuck (4), @Fireship (2), @matthew_berman (2), @AllAboutAI (1)",
+   "videos_per_creator": 4.1
+  },
+  {
+   "brand": "ASUS",
+   "category": "Hardware",
+   "creators": 7,
+   "videos": 10,
+   "creator_list": "@ShortCircuit (4), @matthewmoniz (1), @pauljlipsky (1), @briantong (1), @thetechchap (1), @TechWithTim (1), @HardwareCanucks (1)",
+   "videos_per_creator": 1.4
   },
   {
    "brand": "dbrand",
    "category": "Hardware",
    "creators": 6,
-   "videos": 14,
-   "creator_list": "@JerryRigEverything (6), @ShortCircuit (3), @mkbhd (2), @austinevans (1), @petematheson (1), @briantong (1)",
-   "videos_per_creator": 2.3
+   "videos": 15,
+   "creator_list": "@JerryRigEverything (6), @ShortCircuit (4), @mkbhd (2), @austinevans (1), @petematheson (1), @briantong (1)",
+   "videos_per_creator": 2.5
   },
   {
    "brand": "Anker",
    "category": "Hardware",
    "creators": 6,
-   "videos": 10,
-   "creator_list": "@briantong (3), @JerryRigEverything (3), @austinevans (1), @petematheson (1), @HardwareCanucks (1), @snazzy (1)",
-   "videos_per_creator": 1.7
+   "videos": 9,
+   "creator_list": "@briantong (3), @JerryRigEverything (2), @austinevans (1), @petematheson (1), @HardwareCanucks (1), @snazzy (1)",
+   "videos_per_creator": 1.5
   },
   {
    "brand": "Granola",
    "category": "AI tool",
    "creators": 5,
-   "videos": 19,
-   "creator_list": "@toolfinderhq (13), @TechWithTim (3), @JeffSu (1), @snazzy (1), @WesRoth (1)",
-   "videos_per_creator": 3.8
+   "videos": 24,
+   "creator_list": "@toolfinderhq (18), @TechWithTim (3), @JeffSu (1), @snazzy (1), @WesRoth (1)",
+   "videos_per_creator": 4.8
+  },
+  {
+   "brand": "Higgsfield",
+   "category": "AI tool",
+   "creators": 5,
+   "videos": 15,
+   "creator_list": "@pauljlipsky (6), @WesRoth (3), @matthew_berman (3), @TechWithTim (2), @DavidOndrej (1)",
+   "videos_per_creator": 3.0
+  },
+  {
+   "brand": "Hyperagent",
+   "category": "AI tool",
+   "creators": 5,
+   "videos": 15,
+   "creator_list": "@mreflow (6), @Fireship (4), @pauljlipsky (3), @TechWithTim (1), @matthew_berman (1)",
+   "videos_per_creator": 3.0
+  },
+  {
+   "brand": "SpaceX AI (Grok)",
+   "category": "AI tool",
+   "creators": 5,
+   "videos": 15,
+   "creator_list": "@WesRoth (4), @matthew_berman (4), @pauljlipsky (3), @ThePrimeTimeagen (3), @codingwithlewis (1)",
+   "videos_per_creator": 3.0
   },
   {
    "brand": "Genspark",
    "category": "AI tool",
    "creators": 5,
    "videos": 14,
-   "creator_list": "@WesRoth (5), @mreflow (4), @pauljlipsky (2), @TechWithTim (2), @matthew_berman (1)",
+   "creator_list": "@mreflow (5), @WesRoth (4), @pauljlipsky (2), @TechWithTim (2), @matthew_berman (1)",
    "videos_per_creator": 2.8
-  },
-  {
-   "brand": "Higgsfield",
-   "category": "AI tool",
-   "creators": 5,
-   "videos": 14,
-   "creator_list": "@pauljlipsky (6), @WesRoth (3), @matthew_berman (3), @TechWithTim (1), @DavidOndrej (1)",
-   "videos_per_creator": 2.8
-  },
-  {
-   "brand": "Hyperagent",
-   "category": "AI tool",
-   "creators": 5,
-   "videos": 13,
-   "creator_list": "@mreflow (5), @Fireship (4), @pauljlipsky (2), @TechWithTim (1), @matthew_berman (1)",
-   "videos_per_creator": 2.6
-  },
-  {
-   "brand": "ASUS",
-   "category": "Hardware",
-   "creators": 5,
-   "videos": 11,
-   "creator_list": "@ShortCircuit (5), @thetechchap (2), @matthewmoniz (2), @pauljlipsky (1), @briantong (1)",
-   "videos_per_creator": 2.2
   },
   {
    "brand": "LG",
@@ -3144,28 +3104,28 @@
    "videos_per_creator": 1.6
   },
   {
+   "brand": "Lovable",
+   "category": "AI tool",
+   "creators": 5,
+   "videos": 6,
+   "creator_list": "@matthew_berman (2), @WesRoth (1), @aliabdaal (1), @Fireship (1), @pauljlipsky (1)",
+   "videos_per_creator": 1.2
+  },
+  {
    "brand": "Zapier",
    "category": "Productivity SaaS",
    "creators": 4,
    "videos": 17,
-   "creator_list": "@matthew_berman (9), @austinevans (5), @pauljlipsky (2), @TechWithTim (1)",
+   "creator_list": "@matthew_berman (9), @austinevans (6), @TechWithTim (1), @pauljlipsky (1)",
    "videos_per_creator": 4.2
   },
   {
    "brand": "HubSpot",
    "category": "Productivity SaaS",
    "creators": 4,
-   "videos": 9,
-   "creator_list": "@TechWithTim (5), @JeffSu (2), @snazzy (1), @pauljlipsky (1)",
-   "videos_per_creator": 2.2
-  },
-  {
-   "brand": "SpaceX AI (Grok)",
-   "category": "AI tool",
-   "creators": 4,
-   "videos": 9,
-   "creator_list": "@pauljlipsky (3), @WesRoth (2), @ThePrimeTimeagen (2), @matthew_berman (2)",
-   "videos_per_creator": 2.2
+   "videos": 10,
+   "creator_list": "@TechWithTim (6), @JeffSu (2), @snazzy (1), @pauljlipsky (1)",
+   "videos_per_creator": 2.5
   },
   {
    "brand": "Lenovo",
@@ -3176,20 +3136,20 @@
    "videos_per_creator": 1.5
   },
   {
-   "brand": "Apify",
-   "category": "Dev tool",
+   "brand": "Even Realities",
+   "category": "Hardware",
    "creators": 4,
    "videos": 4,
-   "creator_list": "@DavidOndrej (1), @TechWithTim (1), @theo (1), @Fireship (1)",
+   "creator_list": "@odysseas__ (1), @tld (1), @pauljlipsky (1), @briantong (1)",
    "videos_per_creator": 1.0
   },
   {
    "brand": "Blacksmith",
    "category": "Dev tool",
    "creators": 3,
-   "videos": 18,
-   "creator_list": "@theo (12), @Fireship (4), @ThePrimeTimeagen (2)",
-   "videos_per_creator": 6.0
+   "videos": 20,
+   "creator_list": "@theo (14), @Fireship (5), @ThePrimeTimeagen (1)",
+   "videos_per_creator": 6.7
   },
   {
    "brand": "Sentry",
@@ -3203,25 +3163,25 @@
    "brand": "Brilliant",
    "category": "Learning",
    "creators": 3,
-   "videos": 11,
-   "creator_list": "@ColdFusion (7), @TheCodingSloth (3), @aliabdaal (1)",
-   "videos_per_creator": 3.7
+   "videos": 12,
+   "creator_list": "@ColdFusion (6), @TheCodingSloth (4), @aliabdaal (2)",
+   "videos_per_creator": 4.0
   },
   {
    "brand": "Greptile",
    "category": "Dev tool",
    "creators": 3,
-   "videos": 10,
-   "creator_list": "@theo (5), @matthew_berman (3), @Fireship (2)",
-   "videos_per_creator": 3.3
+   "videos": 11,
+   "creator_list": "@theo (5), @matthew_berman (3), @Fireship (3)",
+   "videos_per_creator": 3.7
   },
   {
    "brand": "JetBrains",
    "category": "Dev tool",
    "creators": 3,
-   "videos": 10,
-   "creator_list": "@TechWithTim (5), @Fireship (3), @matthew_berman (2)",
-   "videos_per_creator": 3.3
+   "videos": 11,
+   "creator_list": "@TechWithTim (5), @matthew_berman (4), @Fireship (2)",
+   "videos_per_creator": 3.7
   },
   {
    "brand": "Saily",
@@ -3232,67 +3192,59 @@
    "videos_per_creator": 3.0
   },
   {
-   "brand": "Plaud",
-   "category": "Hardware",
-   "creators": 3,
-   "videos": 8,
-   "creator_list": "@ShortCircuit (3), @ColdFusion (3), @pauljlipsky (2)",
-   "videos_per_creator": 2.7
-  },
-  {
-   "brand": "Ridge",
+   "brand": "Micro Center",
    "category": "Lifestyle / other",
    "creators": 3,
-   "videos": 7,
-   "creator_list": "@mkbhd (4), @JerryRigEverything (2), @austinevans (1)",
-   "videos_per_creator": 2.3
+   "videos": 6,
+   "creator_list": "@austinevans (3), @JeffGeerling (2), @NetworkChuck (1)",
+   "videos_per_creator": 2.0
   },
   {
-   "brand": "boot.dev",
-   "category": "Learning",
+   "brand": "OpenRouter",
+   "category": "AI tool",
    "creators": 3,
-   "videos": 7,
-   "creator_list": "@TechWithTim (5), @ShortCircuit (1), @ColdFusion (1)",
-   "videos_per_creator": 2.3
+   "videos": 6,
+   "creator_list": "@TechWithTim (3), @Fireship (2), @AllAboutAI (1)",
+   "videos_per_creator": 2.0
   }
  ],
  "format_effect": [
   {
    "label": "Ad segment in a normal video",
-   "effect_pct": -5.3,
-   "ci_low_pct": -15.4,
-   "ci_high_pct": 5.9
+   "effect_pct": -5.4,
+   "ci_low_pct": -16.0,
+   "ci_high_pct": 6.5
   },
   {
    "label": "Dedicated sponsor video",
-   "effect_pct": -45.9,
-   "ci_low_pct": -56.5,
-   "ci_high_pct": -32.8
+   "effect_pct": -44.1,
+   "ci_low_pct": -55.6,
+   "ci_high_pct": -29.6
   }
  ],
  "sponsor_rate_by_segment": [
   {
    "segment": "AI",
-   "videos": 428,
+   "videos": 422,
    "sponsored": 245,
-   "gap_pct": 31
+   "gap_pct": 30
   },
   {
    "segment": "Consumer tech",
-   "videos": 546,
-   "sponsored": 295,
-   "gap_pct": 60
+   "videos": 525,
+   "sponsored": 290,
+   "gap_pct": 61
   },
   {
    "segment": "Developer",
-   "videos": 442,
-   "sponsored": 392,
-   "gap_pct": 39
+   "videos": 448,
+   "sponsored": 400,
+   "gap_pct": 38
   },
   {
    "segment": "Productivity",
-   "videos": 239,
-   "sponsored": 153,
+   "videos": 243,
+   "sponsored": 157,
    "gap_pct": 17
   }
  ]

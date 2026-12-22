@@ -7,19 +7,19 @@
   "subscribers": 21500000,
   "source": "tracked",
   "status": "Not a fit for this client",
-  "fit": 68,
+  "fit": 70,
   "evidence": "Recommended",
   "scores": {
    "reach": 97,
-   "engagement": 46,
-   "reception": 92,
-   "ad_tolerance": 32,
+   "engagement": 50,
+   "reception": 93,
+   "ad_tolerance": 35,
    "availability": 82,
-   "consistency": 44
+   "consistency": 47
   },
-  "long_form_videos": 36,
-  "pct_sponsored": 31,
-  "distinct_sponsors": 5,
+  "long_form_videos": 37,
+  "pct_sponsored": 27,
+  "distinct_sponsors": 4,
   "viewers_positive_pct": null,
   "ad_segment_views": null,
   "brand_video_views": null,
@@ -28,26 +28,27 @@
   "top_sponsors": [
    {
     "brand": "Ridge",
-    "videos": 4
+    "videos": 3
+   },
+   {
+    "brand": "Best Buy",
+    "videos": 2
    },
    {
     "brand": "dbrand",
     "videos": 2
    },
    {
-    "brand": "Best Buy",
-    "videos": 1
-   },
-   {
     "brand": "Antigravity",
-    "videos": 1
-   },
-   {
-    "brand": "Chef iQ",
     "videos": 1
    }
   ],
   "recent_sponsors": [
+   {
+    "date": "2026-12-06",
+    "brand": "Best Buy",
+    "category": "Lifestyle / other"
+   },
    {
     "date": "2026-11-25",
     "brand": "dbrand",
@@ -59,25 +60,14 @@
     "category": "Lifestyle / other"
    },
    {
-    "date": "2026-08-21",
-    "brand": "Best Buy",
-    "category": "Lifestyle / other"
-   },
-   {
     "date": "2026-06-29",
     "brand": "Antigravity",
     "category": "Hardware"
-   },
-   {
-    "date": "2026-06-16",
-    "brand": "Chef iQ",
-    "category": "Lifestyle / other"
    }
   ],
   "all_sponsors": [
    "Antigravity",
    "Best Buy",
-   "Chef iQ",
    "Ridge",
    "dbrand"
   ]
@@ -94,11 +84,11 @@
   "evidence": "Promising, unproven",
   "scores": {
    "reach": 100,
-   "engagement": 23,
+   "engagement": 24,
    "reception": null,
    "ad_tolerance": null,
-   "availability": 95,
-   "consistency": 40
+   "availability": 92,
+   "consistency": 41
   },
   "long_form_videos": 22,
   "pct_sponsored": 9,
@@ -153,19 +143,19 @@
   "subscribers": 10400000,
   "source": "tracked",
   "status": "Not a fit for this client",
-  "fit": 68,
+  "fit": 71,
   "evidence": "Recommended",
   "scores": {
    "reach": 95,
-   "engagement": 62,
+   "engagement": 61,
    "reception": 100,
-   "ad_tolerance": 73,
-   "availability": 33,
-   "consistency": 10
+   "ad_tolerance": 85,
+   "availability": 37,
+   "consistency": 13
   },
   "long_form_videos": 31,
   "pct_sponsored": 81,
-  "distinct_sponsors": 14,
+  "distinct_sponsors": 16,
   "viewers_positive_pct": null,
   "ad_segment_views": null,
   "brand_video_views": null,
@@ -177,8 +167,12 @@
     "videos": 6
    },
    {
+    "brand": "Surfshark",
+    "videos": 2
+   },
+   {
     "brand": "Anker",
-    "videos": 3
+    "videos": 2
    },
    {
     "brand": "Ridge",
@@ -187,13 +181,29 @@
    {
     "brand": "Saily",
     "videos": 2
-   },
-   {
-    "brand": "REDMAGIC",
-    "videos": 1
    }
   ],
   "recent_sponsors": [
+   {
+    "date": "2026-12-18",
+    "brand": "Surfshark",
+    "category": "VPN / security"
+   },
+   {
+    "date": "2026-12-18",
+    "brand": "UNA",
+    "category": "Hardware"
+   },
+   {
+    "date": "2026-12-14",
+    "brand": "Bitdefender",
+    "category": "VPN / security"
+   },
+   {
+    "date": "2026-12-01",
+    "brand": "Incogni",
+    "category": "VPN / security"
+   },
    {
     "date": "2026-11-29",
     "brand": "dbrand",
@@ -203,34 +213,15 @@
     "date": "2026-11-07",
     "brand": "REDMAGIC",
     "category": "Gaming"
-   },
-   {
-    "date": "2026-10-21",
-    "brand": "OPPO",
-    "category": "Hardware"
-   },
-   {
-    "date": "2026-10-12",
-    "brand": "Anker",
-    "category": "Hardware"
-   },
-   {
-    "date": "2026-09-19",
-    "brand": "Ridge",
-    "category": "Lifestyle / other"
-   },
-   {
-    "date": "2026-09-02",
-    "brand": "Surfshark",
-    "category": "VPN / security"
    }
   ],
   "all_sponsors": [
    "Anker",
+   "Bitdefender",
    "DrinkBison",
+   "Incogni",
    "MOVA",
    "MacroFactor",
-   "NordVPN",
    "OPPO",
    "Pollock Elevators",
    "REDMAGIC",
@@ -238,6 +229,7 @@
    "Saily",
    "Surfshark",
    "Tello",
+   "UNA",
    "Western Stairlifts",
    "dbrand"
   ]
@@ -250,18 +242,18 @@
   "subscribers": 5880000,
   "source": "tracked",
   "status": "Not a fit for this client",
-  "fit": 51,
+  "fit": 54,
   "evidence": "Recommended",
   "scores": {
-   "reach": 82,
-   "engagement": 36,
-   "reception": 12,
-   "ad_tolerance": 64,
-   "availability": 67,
-   "consistency": 56
+   "reach": 84,
+   "engagement": 37,
+   "reception": 7,
+   "ad_tolerance": 75,
+   "availability": 71,
+   "consistency": 63
   },
   "long_form_videos": 51,
-  "pct_sponsored": 39,
+  "pct_sponsored": 43,
   "distinct_sponsors": 13,
   "viewers_positive_pct": null,
   "ad_segment_views": null,
@@ -271,11 +263,11 @@
   "top_sponsors": [
    {
     "brand": "Zapier",
-    "videos": 5
+    "videos": 6
    },
    {
     "brand": "Micro Center",
-    "videos": 2
+    "videos": 3
    },
    {
     "brand": "Aura Frames",
@@ -291,6 +283,16 @@
    }
   ],
   "recent_sponsors": [
+   {
+    "date": "2026-12-20",
+    "brand": "Zapier",
+    "category": "Productivity SaaS"
+   },
+   {
+    "date": "2026-12-06",
+    "brand": "Micro Center",
+    "category": "Lifestyle / other"
+   },
    {
     "date": "2026-11-23",
     "brand": "Aura Frames",
@@ -310,16 +312,6 @@
     "date": "2026-11-05",
     "brand": "Anker",
     "category": "Hardware"
-   },
-   {
-    "date": "2026-11-01",
-    "brand": "Helix Sleep",
-    "category": "Lifestyle / other"
-   },
-   {
-    "date": "2026-10-24",
-    "brand": "Ridge",
-    "category": "Lifestyle / other"
    }
   ],
   "all_sponsors": [
@@ -346,17 +338,17 @@
   "subscribers": 3680000,
   "source": "tracked",
   "status": "Not a fit for this client",
-  "fit": 75,
+  "fit": 76,
   "evidence": "Promising, unproven",
   "scores": {
-   "reach": 90,
-   "engagement": 41,
+   "reach": 89,
+   "engagement": 42,
    "reception": null,
    "ad_tolerance": null,
    "availability": 100,
-   "consistency": 77
+   "consistency": 82
   },
-  "long_form_videos": 13,
+  "long_form_videos": 10,
   "pct_sponsored": 0,
   "distinct_sponsors": 0,
   "viewers_positive_pct": null,
@@ -386,15 +378,27 @@
    "availability": null,
    "consistency": null
   },
-  "long_form_videos": 4,
-  "pct_sponsored": 50,
-  "distinct_sponsors": 2,
+  "long_form_videos": 7,
+  "pct_sponsored": 71,
+  "distinct_sponsors": 5,
   "viewers_positive_pct": null,
   "ad_segment_views": null,
   "brand_video_views": null,
   "last_competitor_deal": null,
   "rival_ai_sponsors_6m": null,
   "top_sponsors": [
+   {
+    "brand": "Even Realities",
+    "videos": 1
+   },
+   {
+    "brand": "RayNeo",
+    "videos": 1
+   },
+   {
+    "brand": "Vuori",
+    "videos": 1
+   },
    {
     "brand": "Speediance",
     "videos": 1
@@ -405,6 +409,21 @@
    }
   ],
   "recent_sponsors": [
+   {
+    "date": "2026-12-19",
+    "brand": "Even Realities",
+    "category": "Hardware"
+   },
+   {
+    "date": "2026-12-16",
+    "brand": "RayNeo",
+    "category": "Hardware"
+   },
+   {
+    "date": "2026-12-01",
+    "brand": "Vuori",
+    "category": "Lifestyle / other"
+   },
    {
     "date": "2026-09-28",
     "brand": "Speediance",
@@ -417,8 +436,11 @@
    }
   ],
   "all_sponsors": [
+   "Even Realities",
    "Hisense",
-   "Speediance"
+   "RayNeo",
+   "Speediance",
+   "Vuori"
   ]
  },
  {
@@ -429,19 +451,19 @@
   "subscribers": 2550000,
   "source": "tracked",
   "status": "Not a fit for this client",
-  "fit": 44,
+  "fit": 40,
   "evidence": "Recommended",
   "scores": {
-   "reach": 67,
-   "engagement": 49,
-   "reception": 32,
+   "reach": 66,
+   "engagement": 45,
+   "reception": 19,
    "ad_tolerance": null,
    "availability": 8,
-   "consistency": 68
+   "consistency": 71
   },
   "long_form_videos": 99,
   "pct_sponsored": 100,
-  "distinct_sponsors": 42,
+  "distinct_sponsors": 41,
   "viewers_positive_pct": null,
   "ad_segment_views": null,
   "brand_video_views": null,
@@ -450,14 +472,14 @@
   "top_sponsors": [
    {
     "brand": "MSI",
-    "videos": 9
-   },
-   {
-    "brand": "Saily",
-    "videos": 6
+    "videos": 8
    },
    {
     "brand": "War Thunder",
+    "videos": 7
+   },
+   {
+    "brand": "Saily",
     "videos": 6
    },
    {
@@ -465,46 +487,46 @@
     "videos": 6
    },
    {
-    "brand": "ASUS",
+    "brand": "Jawa",
     "videos": 5
    }
   ],
   "recent_sponsors": [
    {
-    "date": "2026-11-28",
-    "brand": "Omada",
+    "date": "2026-12-19",
+    "brand": "Hammer-on Guitars",
+    "category": "Lifestyle / other"
+   },
+   {
+    "date": "2026-12-16",
+    "brand": "War Thunder",
+    "category": "Gaming"
+   },
+   {
+    "date": "2026-12-13",
+    "brand": "Odd Pieces",
+    "category": "Lifestyle / other"
+   },
+   {
+    "date": "2026-12-12",
+    "brand": "dbrand",
     "category": "Hardware"
    },
    {
-    "date": "2026-11-26",
-    "brand": "MSI",
+    "date": "2026-12-12",
+    "brand": "Aputure",
     "category": "Hardware"
    },
    {
-    "date": "2026-11-25",
-    "brand": "RayNeo",
-    "category": "Hardware"
-   },
-   {
-    "date": "2026-11-22",
-    "brand": "Saily",
-    "category": "Hosting / cloud"
-   },
-   {
-    "date": "2026-11-21",
-    "brand": "MetaPCs",
-    "category": "Hardware"
-   },
-   {
-    "date": "2026-11-21",
-    "brand": "Formlabs",
+    "date": "2026-11-30",
+    "brand": "Razer",
     "category": "Hardware"
    }
   ],
   "all_sponsors": [
    "45Drives",
    "ASUS",
-   "Alienware",
+   "Aputure",
    "Bitdefender",
    "Board",
    "Cape",
@@ -512,6 +534,7 @@
    "Edifier",
    "Formlabs",
    "HBADA",
+   "Hammer-on Guitars",
    "INMO",
    "Jawa",
    "L'Atitude 52°N",
@@ -521,7 +544,7 @@
    "MetaPCs",
    "Millerain",
    "MotionGrey",
-   "NZXT",
+   "Odd Pieces",
    "Omada",
    "Plaud",
    "Private Internet Access",
@@ -529,7 +552,6 @@
    "REDMAGIC",
    "RayNeo",
    "Razer",
-   "Redtiger",
    "Saily",
    "Shokz",
    "Sihoo",
@@ -537,7 +559,6 @@
    "Stream",
    "TP-Link",
    "The Forever Sock",
-   "UGREEN",
    "VIVERSE",
    "War Thunder",
    "Wolfbox",
@@ -554,19 +575,19 @@
   "subscribers": 1920000,
   "source": "tracked",
   "status": "Not a fit for this client",
-  "fit": 55,
+  "fit": 46,
   "evidence": "Recommended",
   "scores": {
-   "reach": 41,
-   "engagement": 54,
-   "reception": 36,
-   "ad_tolerance": 86,
-   "availability": 72,
-   "consistency": 49
+   "reach": 42,
+   "engagement": 32,
+   "reception": 22,
+   "ad_tolerance": 65,
+   "availability": 63,
+   "consistency": 74
   },
-  "long_form_videos": 51,
-  "pct_sponsored": 35,
-  "distinct_sponsors": 10,
+  "long_form_videos": 43,
+  "pct_sponsored": 47,
+  "distinct_sponsors": 11,
   "viewers_positive_pct": null,
   "ad_segment_views": null,
   "brand_video_views": null,
@@ -575,29 +596,44 @@
   "top_sponsors": [
    {
     "brand": "Razer",
-    "videos": 5
+    "videos": 7
    },
    {
     "brand": "Phanteks",
-    "videos": 3
+    "videos": 4
    },
    {
     "brand": "Thermaltake",
     "videos": 3
    },
    {
-    "brand": "Montech",
-    "videos": 2
+    "brand": "ASUS",
+    "videos": 1
    },
    {
-    "brand": "Corsair",
+    "brand": "NZXT",
     "videos": 1
    }
   ],
   "recent_sponsors": [
    {
-    "date": "2026-11-17",
+    "date": "2026-12-13",
+    "brand": "Razer",
+    "category": "Hardware"
+   },
+   {
+    "date": "2026-12-10",
     "brand": "Phanteks",
+    "category": "Hardware"
+   },
+   {
+    "date": "2026-12-10",
+    "brand": "ASUS",
+    "category": "Hardware"
+   },
+   {
+    "date": "2026-12-01",
+    "brand": "NZXT",
     "category": "Hardware"
    },
    {
@@ -609,24 +645,10 @@
     "date": "2026-10-15",
     "brand": "Thermaltake",
     "category": "Hardware"
-   },
-   {
-    "date": "2026-10-15",
-    "brand": "Montech",
-    "category": "Hardware"
-   },
-   {
-    "date": "2026-10-05",
-    "brand": "Razer",
-    "category": "Hardware"
-   },
-   {
-    "date": "2026-10-01",
-    "brand": "Microsoft",
-    "category": "Unknown"
    }
   ],
   "all_sponsors": [
+   "ASUS",
    "Anker",
    "Corsair",
    "LG",
@@ -647,19 +669,19 @@
   "subscribers": 1660000,
   "source": "tracked",
   "status": "Not a fit for this client",
-  "fit": 40,
+  "fit": 43,
   "evidence": "Recommended",
   "scores": {
-   "reach": 69,
-   "engagement": 10,
+   "reach": 74,
+   "engagement": 13,
    "reception": 56,
-   "ad_tolerance": 14,
-   "availability": 64,
-   "consistency": 15
+   "ad_tolerance": 20,
+   "availability": 66,
+   "consistency": 11
   },
-  "long_form_videos": 41,
-  "pct_sponsored": 46,
-  "distinct_sponsors": 14,
+  "long_form_videos": 38,
+  "pct_sponsored": 42,
+  "distinct_sponsors": 13,
   "viewers_positive_pct": null,
   "ad_segment_views": null,
   "brand_video_views": null,
@@ -675,16 +697,16 @@
     "videos": 2
    },
    {
-    "brand": "ASUS",
-    "videos": 2
-   },
-   {
     "brand": "Lenovo",
     "videos": 2
    },
    {
-    "brand": "Insta360",
-    "videos": 2
+    "brand": "Ring",
+    "videos": 1
+   },
+   {
+    "brand": "Paperlike",
+    "videos": 1
    }
   ],
   "recent_sponsors": [
@@ -727,7 +749,6 @@
    "Insta360",
    "LG",
    "Lenovo",
-   "NVIDIA",
    "OPPO",
    "POCO",
    "Paperlike",
@@ -744,19 +765,19 @@
   "subscribers": 1270000,
   "source": "tracked",
   "status": "Not a fit for this client",
-  "fit": 69,
+  "fit": 67,
   "evidence": "Recommended",
   "scores": {
    "reach": 79,
-   "engagement": 74,
-   "reception": null,
-   "ad_tolerance": 68,
-   "availability": 38,
-   "consistency": 85
+   "engagement": 87,
+   "reception": 52,
+   "ad_tolerance": null,
+   "availability": 24,
+   "consistency": 99
   },
-  "long_form_videos": 17,
-  "pct_sponsored": 76,
-  "distinct_sponsors": 10,
+  "long_form_videos": 15,
+  "pct_sponsored": 93,
+  "distinct_sponsors": 11,
   "viewers_positive_pct": null,
   "ad_segment_views": null,
   "brand_video_views": null,
@@ -766,6 +787,10 @@
    {
     "brand": "Fitnexa",
     "videos": 3
+   },
+   {
+    "brand": "DUVA",
+    "videos": 1
    },
    {
     "brand": "RingConn",
@@ -778,13 +803,14 @@
    {
     "brand": "Omada",
     "videos": 1
-   },
-   {
-    "brand": "Anker",
-    "videos": 1
    }
   ],
   "recent_sponsors": [
+   {
+    "date": "2026-12-18",
+    "brand": "DUVA",
+    "category": "Lifestyle / other"
+   },
    {
     "date": "2026-11-27",
     "brand": "RingConn",
@@ -809,15 +835,11 @@
     "date": "2026-10-08",
     "brand": "Fitnexa",
     "category": "Hardware"
-   },
-   {
-    "date": "2026-10-02",
-    "brand": "Make",
-    "category": "Productivity SaaS"
    }
   ],
   "all_sponsors": [
    "Anker",
+   "DUVA",
    "Fitnexa",
    "Granola",
    "HubSpot",
@@ -837,19 +859,19 @@
   "subscribers": 950000,
   "source": "tracked",
   "status": "Not a fit for this client",
-  "fit": 39,
+  "fit": 42,
   "evidence": "Recommended",
   "scores": {
-   "reach": 33,
+   "reach": 32,
    "engagement": 5,
-   "reception": 52,
-   "ad_tolerance": 27,
-   "availability": 62,
-   "consistency": 72
+   "reception": 59,
+   "ad_tolerance": 30,
+   "availability": 74,
+   "consistency": 68
   },
-  "long_form_videos": 45,
-  "pct_sponsored": 47,
-  "distinct_sponsors": 12,
+  "long_form_videos": 41,
+  "pct_sponsored": 39,
+  "distinct_sponsors": 10,
   "viewers_positive_pct": null,
   "ad_segment_views": null,
   "brand_video_views": null,
@@ -861,23 +883,28 @@
     "videos": 3
    },
    {
-    "brand": "Acer",
-    "videos": 2
-   },
-   {
     "brand": "Intel",
-    "videos": 2
-   },
-   {
-    "brand": "Roborock",
     "videos": 2
    },
    {
     "brand": "Proton",
     "videos": 2
+   },
+   {
+    "brand": "Lenovo",
+    "videos": 2
+   },
+   {
+    "brand": "NVIDIA",
+    "videos": 1
    }
   ],
   "recent_sponsors": [
+   {
+    "date": "2026-12-17",
+    "brand": "NVIDIA",
+    "category": "Hardware"
+   },
    {
     "date": "2026-11-28",
     "brand": "LG",
@@ -902,18 +929,11 @@
     "date": "2026-11-07",
     "brand": "Proton",
     "category": "Productivity SaaS"
-   },
-   {
-    "date": "2026-09-24",
-    "brand": "Lenovo",
-    "category": "Hardware"
    }
   ],
   "all_sponsors": [
    "ASUS",
    "Acer",
-   "Bose",
-   "Gigabyte",
    "Huawei",
    "Intel",
    "LG",
@@ -932,19 +952,19 @@
   "subscribers": 932000,
   "source": "tracked",
   "status": "Not a fit for this client",
-  "fit": 67,
-  "evidence": "Promising, unproven",
+  "fit": null,
+  "evidence": null,
   "scores": {
-   "reach": 18,
-   "engagement": 97,
+   "reach": null,
+   "engagement": null,
    "reception": null,
    "ad_tolerance": null,
-   "availability": 77,
-   "consistency": 87
+   "availability": null,
+   "consistency": null
   },
-  "long_form_videos": 6,
-  "pct_sponsored": 33,
-  "distinct_sponsors": 2,
+  "long_form_videos": 4,
+  "pct_sponsored": 25,
+  "distinct_sponsors": 1,
   "viewers_positive_pct": null,
   "ad_segment_views": null,
   "brand_video_views": null,
@@ -954,10 +974,6 @@
    {
     "brand": "Google",
     "videos": 1
-   },
-   {
-    "brand": "Anthropic",
-    "videos": 1
    }
   ],
   "recent_sponsors": [
@@ -965,15 +981,9 @@
     "date": "2026-09-17",
     "brand": "Google",
     "category": "Hardware"
-   },
-   {
-    "date": "2026-06-01",
-    "brand": "Anthropic",
-    "category": "AI tool"
    }
   ],
   "all_sponsors": [
-   "Anthropic",
    "Google"
   ]
  },
@@ -989,14 +999,14 @@
   "evidence": "Recommended",
   "scores": {
    "reach": 26,
-   "engagement": 51,
-   "reception": 44,
-   "ad_tolerance": 45,
-   "availability": 85,
-   "consistency": 13
+   "engagement": 63,
+   "reception": 41,
+   "ad_tolerance": 40,
+   "availability": 84,
+   "consistency": 8
   },
-  "long_form_videos": 88,
-  "pct_sponsored": 30,
+  "long_form_videos": 85,
+  "pct_sponsored": 27,
   "distinct_sponsors": 16,
   "viewers_positive_pct": null,
   "ad_segment_views": null,
@@ -1013,19 +1023,24 @@
     "videos": 3
    },
    {
+    "brand": "Even Realities",
+    "videos": 1
+   },
+   {
     "brand": "TCL",
-    "videos": 2
+    "videos": 1
    },
    {
-    "brand": "Roborock",
-    "videos": 2
-   },
-   {
-    "brand": "UGREEN",
-    "videos": 2
+    "brand": "ASUS",
+    "videos": 1
    }
   ],
   "recent_sponsors": [
+   {
+    "date": "2026-12-15",
+    "brand": "Even Realities",
+    "category": "Hardware"
+   },
    {
     "date": "2026-11-28",
     "brand": "TCL",
@@ -1050,11 +1065,6 @@
     "date": "2026-11-18",
     "brand": "RingConn",
     "category": "Hardware"
-   },
-   {
-    "date": "2026-11-05",
-    "brand": "Anker",
-    "category": "Hardware"
    }
   ],
   "all_sponsors": [
@@ -1062,6 +1072,7 @@
    "Anker",
    "Aqara",
    "Dreame",
+   "Even Realities",
    "Govee",
    "MOFT",
    "Nanoleaf",
@@ -1070,7 +1081,6 @@
    "SUPCASE",
    "Sony",
    "TCL",
-   "Torras",
    "UGREEN",
    "XREAL",
    "dbrand"
@@ -1084,17 +1094,17 @@
   "subscribers": 334000,
   "source": "tracked",
   "status": "Not a fit for this client",
-  "fit": 38,
+  "fit": 39,
   "evidence": "Recommended",
   "scores": {
-   "reach": 31,
-   "engagement": 15,
-   "reception": 64,
-   "ad_tolerance": 77,
-   "availability": 28,
+   "reach": 29,
+   "engagement": 16,
+   "reception": 67,
+   "ad_tolerance": 80,
+   "availability": 29,
    "consistency": 5
   },
-  "long_form_videos": 31,
+  "long_form_videos": 30,
   "pct_sponsored": 90,
   "distinct_sponsors": 21,
   "viewers_positive_pct": null,
@@ -1108,23 +1118,33 @@
     "videos": 6
    },
    {
-    "brand": "Incogni",
-    "videos": 3
-   },
-   {
     "brand": "UGREEN",
     "videos": 2
    },
    {
-    "brand": "OPPO",
+    "brand": "Incogni",
+    "videos": 2
+   },
+   {
+    "brand": "Astropad",
     "videos": 1
    },
    {
-    "brand": "Hisense",
+    "brand": "Norton",
     "videos": 1
    }
   ],
   "recent_sponsors": [
+   {
+    "date": "2026-12-11",
+    "brand": "Astropad",
+    "category": "Hardware"
+   },
+   {
+    "date": "2026-12-04",
+    "brand": "Norton",
+    "category": "VPN / security"
+   },
    {
     "date": "2026-11-20",
     "brand": "MagBak",
@@ -1144,20 +1164,11 @@
     "date": "2026-10-28",
     "brand": "Hisense",
     "category": "Hardware"
-   },
-   {
-    "date": "2026-10-23",
-    "brand": "LG",
-    "category": "Hardware"
-   },
-   {
-    "date": "2026-10-21",
-    "brand": "Paperlike",
-    "category": "Hardware"
    }
   ],
   "all_sponsors": [
    "Anker",
+   "Astropad",
    "BERFY",
    "ClickClack",
    "ELEGOO",
@@ -1168,16 +1179,15 @@
    "MOFT",
    "MagBak",
    "Nori",
+   "Norton",
    "OPPO",
    "PITAKA",
    "Paperlike",
-   "Secretlab",
    "SpeakOn",
    "TCL",
    "Torras",
    "UGREEN",
-   "dbrand",
-   "iFLYTEK"
+   "dbrand"
   ]
  },
  {
@@ -1188,19 +1198,19 @@
   "subscribers": 217000,
   "source": "tracked",
   "status": "Not a fit for this client",
-  "fit": 64,
+  "fit": 65,
   "evidence": "Recommended",
   "scores": {
-   "reach": 51,
-   "engagement": 92,
-   "reception": 96,
+   "reach": 53,
+   "engagement": 97,
+   "reception": 85,
    "ad_tolerance": null,
-   "availability": 31,
-   "consistency": 18
+   "availability": 34,
+   "consistency": 30
   },
-  "long_form_videos": 11,
-  "pct_sponsored": 82,
-  "distinct_sponsors": 7,
+  "long_form_videos": 12,
+  "pct_sponsored": 83,
+  "distinct_sponsors": 9,
   "viewers_positive_pct": null,
   "ad_segment_views": null,
   "brand_video_views": null,
@@ -1212,23 +1222,33 @@
     "videos": 2
    },
    {
-    "brand": "Epidemic Sound",
-    "videos": 2
-   },
-   {
     "brand": "XGIMI",
     "videos": 2
    },
    {
-    "brand": "Google",
+    "brand": "Suunto",
     "videos": 1
    },
    {
-    "brand": "Best Buy",
+    "brand": "Samsung",
+    "videos": 1
+   },
+   {
+    "brand": "Google",
     "videos": 1
    }
   ],
   "recent_sponsors": [
+   {
+    "date": "2026-12-16",
+    "brand": "Suunto",
+    "category": "Hardware"
+   },
+   {
+    "date": "2026-12-08",
+    "brand": "Samsung",
+    "category": "Hardware"
+   },
    {
     "date": "2026-11-22",
     "brand": "Google",
@@ -1248,16 +1268,6 @@
     "date": "2026-10-01",
     "brand": "Torras",
     "category": "Hardware"
-   },
-   {
-    "date": "2026-09-02",
-    "brand": "Epidemic Sound",
-    "category": "Productivity SaaS"
-   },
-   {
-    "date": "2026-08-30",
-    "brand": "XGIMI",
-    "category": "Hardware"
    }
   ],
   "all_sponsors": [
@@ -1266,6 +1276,8 @@
    "Epidemic Sound",
    "Google",
    "Lexar",
+   "Samsung",
+   "Suunto",
    "Torras",
    "XGIMI"
   ]
@@ -1277,51 +1289,56 @@
   "country": "AU",
   "subscribers": 5270000,
   "source": "tracked",
-  "status": "Available",
-  "fit": 52,
-  "evidence": "Recommended",
+  "status": "Unproven",
+  "fit": 69,
+  "evidence": "Promising, unproven",
   "scores": {
    "reach": 87,
-   "engagement": 69,
-   "reception": 4,
+   "engagement": 66,
+   "reception": null,
    "ad_tolerance": null,
-   "availability": 26,
-   "consistency": 79
+   "availability": 32,
+   "consistency": 92
   },
-  "long_form_videos": 22,
-  "pct_sponsored": 91,
-  "distinct_sponsors": 7,
-  "viewers_positive_pct": 0,
-  "ad_segment_views": "≈ usual · 20",
+  "long_form_videos": 19,
+  "pct_sponsored": 89,
+  "distinct_sponsors": 5,
+  "viewers_positive_pct": null,
+  "ad_segment_views": "≈ usual · 16",
   "brand_video_views": "none",
   "last_competitor_deal": null,
   "rival_ai_sponsors_6m": 2,
   "top_sponsors": [
    {
     "brand": "Brilliant",
-    "videos": 7
-   },
-   {
-    "brand": "Plaud",
-    "videos": 3
-   },
-   {
-    "brand": "Raycon",
-    "videos": 3
+    "videos": 6
    },
    {
     "brand": "Wispr Flow",
-    "videos": 3
+    "videos": 4
    },
    {
     "brand": "Mammouth",
+    "videos": 3
+   },
+   {
+    "brand": "Plaud",
+    "videos": 2
+   },
+   {
+    "brand": "Raycon",
     "videos": 2
    }
   ],
   "recent_sponsors": [
    {
-    "date": "2026-11-28",
+    "date": "2026-12-16",
     "brand": "Mammouth",
+    "category": "AI tool"
+   },
+   {
+    "date": "2026-11-30",
+    "brand": "Wispr Flow",
     "category": "AI tool"
    },
    {
@@ -1338,16 +1355,6 @@
     "date": "2026-11-11",
     "brand": "Raycon",
     "category": "Hardware"
-   },
-   {
-    "date": "2026-10-28",
-    "brand": "Wispr Flow",
-    "category": "AI tool"
-   },
-   {
-    "date": "2026-06-17",
-    "brand": "boot.dev",
-    "category": "Learning"
    }
   ],
   "all_sponsors": [
@@ -1355,9 +1362,7 @@
    "Mammouth",
    "Plaud",
    "Raycon",
-   "Revolut",
-   "Wispr Flow",
-   "boot.dev"
+   "Wispr Flow"
   ]
  },
  {
@@ -1368,37 +1373,37 @@
   "subscribers": 1850000,
   "source": "tracked",
   "status": "Available",
-  "fit": 51,
+  "fit": 53,
   "evidence": "Recommended",
   "scores": {
-   "reach": 62,
-   "engagement": 85,
-   "reception": 40,
+   "reach": 63,
+   "engagement": 82,
+   "reception": 37,
    "ad_tolerance": null,
-   "availability": 15,
-   "consistency": 36
+   "availability": 18,
+   "consistency": 58
   },
   "long_form_videos": 49,
   "pct_sponsored": 98,
   "distinct_sponsors": 2,
-  "viewers_positive_pct": 39,
-  "ad_segment_views": "≈ usual · 48",
+  "viewers_positive_pct": 38,
+  "ad_segment_views": "≈ usual · 43",
   "brand_video_views": "none",
   "last_competitor_deal": null,
   "rival_ai_sponsors_6m": 0,
   "top_sponsors": [
    {
     "brand": "Lambda",
-    "videos": 41
+    "videos": 43
    },
    {
     "brand": "Weights & Biases",
-    "videos": 6
+    "videos": 4
    }
   ],
   "recent_sponsors": [
    {
-    "date": "2026-11-27",
+    "date": "2026-12-16",
     "brand": "Lambda",
     "category": "Hosting / cloud"
    },
@@ -1421,36 +1426,36 @@
   "subscribers": 1040000,
   "source": "tracked",
   "status": "Available",
-  "fit": 64,
+  "fit": 62,
   "evidence": "Recommended",
   "scores": {
-   "reach": 54,
-   "engagement": 59,
-   "reception": 72,
-   "ad_tolerance": 59,
-   "availability": 51,
-   "consistency": 100
+   "reach": 47,
+   "engagement": 76,
+   "reception": 63,
+   "ad_tolerance": 60,
+   "availability": 47,
+   "consistency": 89
   },
-  "long_form_videos": 46,
-  "pct_sponsored": 63,
-  "distinct_sponsors": 11,
+  "long_form_videos": 47,
+  "pct_sponsored": 64,
+  "distinct_sponsors": 9,
   "viewers_positive_pct": 52,
-  "ad_segment_views": "≈ usual · 28",
+  "ad_segment_views": "≈ usual · 27",
   "brand_video_views": "too few · 1",
   "last_competitor_deal": null,
-  "rival_ai_sponsors_6m": 6,
+  "rival_ai_sponsors_6m": 5,
   "top_sponsors": [
    {
     "brand": "Hyperagent",
+    "videos": 6
+   },
+   {
+    "brand": "Genspark",
     "videos": 5
    },
    {
     "brand": "OpenAI",
-    "videos": 4
-   },
-   {
-    "brand": "Genspark",
-    "videos": 4
+    "videos": 5
    },
    {
     "brand": "Optimizely",
@@ -1463,12 +1468,17 @@
   ],
   "recent_sponsors": [
    {
-    "date": "2026-11-20",
+    "date": "2026-12-18",
+    "brand": "Genspark",
+    "category": "AI tool"
+   },
+   {
+    "date": "2026-12-11",
     "brand": "Hyperagent",
     "category": "AI tool"
    },
    {
-    "date": "2026-11-13",
+    "date": "2026-12-04",
     "brand": "OpenAI",
     "category": "AI tool"
    },
@@ -1486,22 +1496,15 @@
     "date": "2026-10-30",
     "brand": "Warp",
     "category": "Dev tool"
-   },
-   {
-    "date": "2026-10-16",
-    "brand": "Genspark",
-    "category": "AI tool"
    }
   ],
   "all_sponsors": [
    "Artlist",
-   "Box",
    "Genspark",
    "Hyperagent",
    "Nexos",
    "OpenAI",
    "Optimizely",
-   "Recraft",
    "Retool",
    "Warp",
    "vidIQ"
@@ -1518,21 +1521,21 @@
   "fit": 48,
   "evidence": "Recommended",
   "scores": {
-   "reach": 38,
-   "engagement": 77,
-   "reception": 24,
-   "ad_tolerance": 41,
-   "availability": 41,
-   "consistency": 82
+   "reach": 37,
+   "engagement": 84,
+   "reception": 11,
+   "ad_tolerance": 50,
+   "availability": 42,
+   "consistency": 76
   },
-  "long_form_videos": 81,
-  "pct_sponsored": 72,
-  "distinct_sponsors": 24,
-  "viewers_positive_pct": 23,
-  "ad_segment_views": "≈ usual · 58",
+  "long_form_videos": 84,
+  "pct_sponsored": 71,
+  "distinct_sponsors": 25,
+  "viewers_positive_pct": 20,
+  "ad_segment_views": "≈ usual · 53",
   "brand_video_views": "none",
   "last_competitor_deal": null,
-  "rival_ai_sponsors_6m": 10,
+  "rival_ai_sponsors_6m": 11,
   "top_sponsors": [
    {
     "brand": "Zapier",
@@ -1540,51 +1543,51 @@
    },
    {
     "brand": "here.now",
-    "videos": 7
+    "videos": 5
+   },
+   {
+    "brand": "JetBrains",
+    "videos": 4
+   },
+   {
+    "brand": "SpaceX AI (Grok)",
+    "videos": 4
    },
    {
     "brand": "Box",
     "videos": 4
-   },
-   {
-    "brand": "Eight Sleep",
-    "videos": 3
-   },
-   {
-    "brand": "Greptile",
-    "videos": 3
    }
   ],
   "recent_sponsors": [
    {
-    "date": "2026-11-25",
-    "brand": "Eight Sleep",
-    "category": "Lifestyle / other"
-   },
-   {
-    "date": "2026-11-24",
-    "brand": "SpaceX AI (Grok)",
-    "category": "AI tool"
-   },
-   {
-    "date": "2026-11-19",
-    "brand": "Spacesheep",
-    "category": "Unknown"
-   },
-   {
-    "date": "2026-11-11",
-    "brand": "Viktor",
-    "category": "AI tool"
-   },
-   {
-    "date": "2026-11-07",
+    "date": "2026-12-21",
     "brand": "JetBrains",
     "category": "Dev tool"
    },
    {
-    "date": "2026-11-04",
-    "brand": "Kylon",
-    "category": "Unknown"
+    "date": "2026-12-18",
+    "brand": "Lovable",
+    "category": "AI tool"
+   },
+   {
+    "date": "2026-12-16",
+    "brand": "Zapier",
+    "category": "Productivity SaaS"
+   },
+   {
+    "date": "2026-12-15",
+    "brand": "Firecrawl",
+    "category": "AI tool"
+   },
+   {
+    "date": "2026-12-11",
+    "brand": "Greptile",
+    "category": "Dev tool"
+   },
+   {
+    "date": "2026-12-10",
+    "brand": "SpaceX AI (Grok)",
+    "category": "AI tool"
    }
   ],
   "all_sponsors": [
@@ -1594,8 +1597,8 @@
    "CoreWeave",
    "DigitalOcean",
    "Eight Sleep",
-   "ElevenLabs",
    "Factory",
+   "Firecrawl",
    "Genspark",
    "Greptile",
    "Higgsfield",
@@ -1603,6 +1606,7 @@
    "Hyperagent",
    "JetBrains",
    "Kylon",
+   "Lovable",
    "Merlin AI",
    "Morph",
    "NVIDIA",
@@ -1622,21 +1626,21 @@
   "subscribers": 517000,
   "source": "tracked",
   "status": "Available",
-  "fit": 52,
+  "fit": 55,
   "evidence": "Recommended",
   "scores": {
-   "reach": 15,
-   "engagement": 38,
+   "reach": 16,
+   "engagement": 55,
    "reception": null,
-   "ad_tolerance": 91,
-   "availability": 74,
-   "consistency": 62
+   "ad_tolerance": 95,
+   "availability": 68,
+   "consistency": 51
   },
-  "long_form_videos": 43,
-  "pct_sponsored": 35,
+  "long_form_videos": 44,
+  "pct_sponsored": 45,
   "distinct_sponsors": 1,
   "viewers_positive_pct": null,
-  "ad_segment_views": "+49% · 15",
+  "ad_segment_views": "+37% · 17",
   "brand_video_views": "none",
   "last_competitor_deal": null,
   "rival_ai_sponsors_6m": 1,
@@ -1664,29 +1668,29 @@
   "country": "GB",
   "subscribers": 465000,
   "source": "tracked",
-  "status": "Available",
-  "fit": 69,
-  "evidence": "Recommended",
+  "status": "Unproven",
+  "fit": 78,
+  "evidence": "Promising, unproven",
   "scores": {
-   "reach": 59,
-   "engagement": 87,
+   "reach": 55,
+   "engagement": 79,
    "reception": null,
-   "ad_tolerance": 18,
-   "availability": 90,
-   "consistency": 95
+   "ad_tolerance": null,
+   "availability": 95,
+   "consistency": 99
   },
   "long_form_videos": 15,
-  "pct_sponsored": 20,
+  "pct_sponsored": 13,
   "distinct_sponsors": 1,
   "viewers_positive_pct": null,
-  "ad_segment_views": "-27% · 3",
+  "ad_segment_views": "too few · 1",
   "brand_video_views": "none",
   "last_competitor_deal": null,
   "rival_ai_sponsors_6m": 1,
   "top_sponsors": [
    {
     "brand": "AssemblyAI",
-    "videos": 2
+    "videos": 1
    }
   ],
   "recent_sponsors": [
@@ -1708,28 +1712,28 @@
   "subscribers": 439000,
   "source": "tracked",
   "status": "Available",
-  "fit": 37,
+  "fit": 40,
   "evidence": "Recommended",
   "scores": {
-   "reach": 28,
-   "engagement": 33,
-   "reception": 20,
-   "ad_tolerance": 82,
-   "availability": 36,
-   "consistency": 33
+   "reach": 24,
+   "engagement": 34,
+   "reception": 30,
+   "ad_tolerance": 90,
+   "availability": 39,
+   "consistency": 30
   },
-  "long_form_videos": 47,
-  "pct_sponsored": 79,
-  "distinct_sponsors": 14,
-  "viewers_positive_pct": 22,
-  "ad_segment_views": "≈ usual · 36",
+  "long_form_videos": 42,
+  "pct_sponsored": 71,
+  "distinct_sponsors": 11,
+  "viewers_positive_pct": 27,
+  "ad_segment_views": "≈ usual · 29",
   "brand_video_views": "too few · 1",
   "last_competitor_deal": null,
-  "rival_ai_sponsors_6m": 6,
+  "rival_ai_sponsors_6m": 5,
   "top_sponsors": [
    {
     "brand": "Hostinger",
-    "videos": 9
+    "videos": 8
    },
    {
     "brand": "PostHog",
@@ -1741,7 +1745,7 @@
    },
    {
     "brand": "Supabase",
-    "videos": 3
+    "videos": 2
    },
    {
     "brand": "Kimi",
@@ -1782,17 +1786,14 @@
   ],
   "all_sponsors": [
    "Accio",
-   "Apify",
    "CodeRabbit",
    "DeepAPI",
    "Fireworks AI",
    "Higgsfield",
    "Hostinger",
    "Kimi",
-   "MiniMax",
    "Oxylabs",
    "PostHog",
-   "SerpApi",
    "Supabase",
    "Topview"
   ]
@@ -1805,31 +1806,35 @@
   "subscribers": 339000,
   "source": "tracked",
   "status": "Crowded",
-  "fit": 41,
+  "fit": 40,
   "evidence": "Recommended",
   "scores": {
-   "reach": 36,
-   "engagement": 67,
-   "reception": 8,
-   "ad_tolerance": 9,
+   "reach": 34,
+   "engagement": 71,
+   "reception": 4,
+   "ad_tolerance": 10,
    "availability": 79,
-   "consistency": 59
+   "consistency": 45
   },
   "long_form_videos": 81,
-  "pct_sponsored": 31,
+  "pct_sponsored": 33,
   "distinct_sponsors": 15,
-  "viewers_positive_pct": 19,
-  "ad_segment_views": "-31% · 23",
+  "viewers_positive_pct": 18,
+  "ad_segment_views": "-29% · 22",
   "brand_video_views": "too few · 2",
   "last_competitor_deal": "Granola, 29 Sep",
   "rival_ai_sponsors_6m": 9,
   "top_sponsors": [
    {
-    "brand": "Genspark",
-    "videos": 5
+    "brand": "SpaceX AI (Grok)",
+    "videos": 4
    },
    {
     "brand": "Hostinger",
+    "videos": 4
+   },
+   {
+    "brand": "Genspark",
     "videos": 4
    },
    {
@@ -1837,15 +1842,26 @@
     "videos": 3
    },
    {
-    "brand": "SpaceX AI (Grok)",
-    "videos": 2
-   },
-   {
     "brand": "Crusoe",
-    "videos": 1
+    "videos": 2
    }
   ],
   "recent_sponsors": [
+   {
+    "date": "2026-12-19",
+    "brand": "SpaceX AI (Grok)",
+    "category": "AI tool"
+   },
+   {
+    "date": "2026-12-17",
+    "brand": "Crusoe",
+    "category": "Hosting / cloud"
+   },
+   {
+    "date": "2026-12-05",
+    "brand": "Manus",
+    "category": "AI tool"
+   },
    {
     "date": "2026-11-26",
     "brand": "Hostinger",
@@ -1857,23 +1873,8 @@
     "category": "AI tool"
    },
    {
-    "date": "2026-11-05",
-    "brand": "SpaceX AI (Grok)",
-    "category": "AI tool"
-   },
-   {
-    "date": "2026-10-24",
-    "brand": "Crusoe",
-    "category": "Hosting / cloud"
-   },
-   {
     "date": "2026-10-13",
     "brand": "Superblocks",
-    "category": "Dev tool"
-   },
-   {
-    "date": "2026-10-01",
-    "brand": "CodeRabbit",
     "category": "Dev tool"
    }
   ],
@@ -1884,12 +1885,12 @@
    "ElevenLabs",
    "Genspark",
    "Granola",
-   "HeyGen",
    "Higgsfield",
    "Hostinger",
    "Jarsy",
    "Lovable",
    "Make",
+   "Manus",
    "Runway",
    "SpaceX AI (Grok)",
    "Superblocks"
@@ -1903,28 +1904,36 @@
   "subscribers": 227000,
   "source": "tracked",
   "status": "Available",
-  "fit": 44,
+  "fit": 40,
   "evidence": "Recommended",
   "scores": {
    "reach": 3,
-   "engagement": 13,
+   "engagement": 8,
    "reception": null,
    "ad_tolerance": 100,
    "availability": 87,
-   "consistency": 40
+   "consistency": 21
   },
-  "long_form_videos": 44,
-  "pct_sponsored": 23,
-  "distinct_sponsors": 6,
+  "long_form_videos": 41,
+  "pct_sponsored": 27,
+  "distinct_sponsors": 7,
   "viewers_positive_pct": null,
-  "ad_segment_views": "+59% · 7",
-  "brand_video_views": "-22% · 3",
+  "ad_segment_views": "+91% · 6",
+  "brand_video_views": "-25% · 3",
   "last_competitor_deal": null,
-  "rival_ai_sponsors_6m": 2,
+  "rival_ai_sponsors_6m": 3,
   "top_sponsors": [
    {
     "brand": "SerpApi",
     "videos": 2
+   },
+   {
+    "brand": "OpenRouter",
+    "videos": 1
+   },
+   {
+    "brand": "Scrimba",
+    "videos": 1
    },
    {
     "brand": "Public",
@@ -1933,17 +1942,19 @@
    {
     "brand": "Kimi",
     "videos": 1
-   },
-   {
-    "brand": "Hostinger",
-    "videos": 1
-   },
-   {
-    "brand": "Mistral",
-    "videos": 1
    }
   ],
   "recent_sponsors": [
+   {
+    "date": "2026-12-18",
+    "brand": "OpenRouter",
+    "category": "AI tool"
+   },
+   {
+    "date": "2026-12-11",
+    "brand": "Scrimba",
+    "category": "Learning"
+   },
    {
     "date": "2026-11-10",
     "brand": "Public",
@@ -1963,24 +1974,15 @@
     "date": "2026-09-01",
     "brand": "SerpApi",
     "category": "Dev tool"
-   },
-   {
-    "date": "2026-07-04",
-    "brand": "Mistral",
-    "category": "AI tool"
-   },
-   {
-    "date": "2026-06-01",
-    "brand": "BetterDB",
-    "category": "Dev tool"
    }
   ],
   "all_sponsors": [
-   "BetterDB",
    "Hostinger",
    "Kimi",
    "Mistral",
+   "OpenRouter",
    "Public",
+   "Scrimba",
    "SerpApi"
   ]
  },
@@ -1992,61 +1994,66 @@
   "subscribers": 6720000,
   "source": "tracked",
   "status": "Available",
-  "fit": 35,
+  "fit": 38,
   "evidence": "Recommended",
   "scores": {
-   "reach": 56,
+   "reach": 58,
    "engagement": 21,
-   "reception": 28,
+   "reception": 33,
    "ad_tolerance": null,
-   "availability": 23,
-   "consistency": 51
+   "availability": 26,
+   "consistency": 61
   },
-  "long_form_videos": 25,
-  "pct_sponsored": 92,
+  "long_form_videos": 27,
+  "pct_sponsored": 89,
   "distinct_sponsors": 13,
-  "viewers_positive_pct": 29,
-  "ad_segment_views": "+17% · 23",
+  "viewers_positive_pct": 33,
+  "ad_segment_views": "≈ usual · 22",
   "brand_video_views": "none",
   "last_competitor_deal": null,
   "rival_ai_sponsors_6m": 4,
   "top_sponsors": [
    {
-    "brand": "Wispr Flow",
-    "videos": 5
+    "brand": "Manychat",
+    "videos": 4
    },
    {
-    "brand": "Manychat",
-    "videos": 3
+    "brand": "Wispr Flow",
+    "videos": 4
+   },
+   {
+    "brand": "Brilliant",
+    "videos": 2
+   },
+   {
+    "brand": "Epidemic Sound",
+    "videos": 2
    },
    {
     "brand": "Stan",
-    "videos": 2
-   },
-   {
-    "brand": "Perplexity",
-    "videos": 2
-   },
-   {
-    "brand": "Trading 212",
     "videos": 2
    }
   ],
   "recent_sponsors": [
    {
-    "date": "2026-11-25",
+    "date": "2026-12-21",
+    "brand": "Brilliant",
+    "category": "Learning"
+   },
+   {
+    "date": "2026-12-14",
     "brand": "Manychat",
+    "category": "Productivity SaaS"
+   },
+   {
+    "date": "2026-11-30",
+    "brand": "Epidemic Sound",
     "category": "Productivity SaaS"
    },
    {
     "date": "2026-11-20",
     "brand": "Waking Up",
     "category": "Lifestyle / other"
-   },
-   {
-    "date": "2026-11-17",
-    "brand": "Brilliant",
-    "category": "Learning"
    },
    {
     "date": "2026-11-12",
@@ -2057,11 +2064,6 @@
     "date": "2026-11-06",
     "brand": "Lovable",
     "category": "AI tool"
-   },
-   {
-    "date": "2026-10-30",
-    "brand": "Baron Fig",
-    "category": "Lifestyle / other"
    }
   ],
   "all_sponsors": [
@@ -2088,21 +2090,21 @@
   "subscribers": 1980000,
   "source": "tracked",
   "status": "Available",
-  "fit": 47,
+  "fit": 46,
   "evidence": "Recommended",
   "scores": {
-   "reach": 72,
-   "engagement": 28,
+   "reach": 68,
+   "engagement": 29,
    "reception": null,
-   "ad_tolerance": 23,
-   "availability": 49,
-   "consistency": 68
+   "ad_tolerance": 15,
+   "availability": 55,
+   "consistency": 66
   },
   "long_form_videos": 11,
-  "pct_sponsored": 64,
+  "pct_sponsored": 55,
   "distinct_sponsors": 4,
   "viewers_positive_pct": null,
-  "ad_segment_views": "-15% · 7",
+  "ad_segment_views": "-21% · 6",
   "brand_video_views": "none",
   "last_competitor_deal": "Granola, 12 Aug",
   "rival_ai_sponsors_6m": 2,
@@ -2161,36 +2163,32 @@
   "subscribers": 456000,
   "source": "tracked",
   "status": "With a competitor recently",
-  "fit": 22,
+  "fit": 35,
   "evidence": "Recommended",
   "scores": {
    "reach": 5,
    "engagement": 3,
-   "reception": null,
-   "ad_tolerance": 50,
-   "availability": 54,
-   "consistency": 8
+   "reception": 81,
+   "ad_tolerance": 45,
+   "availability": 53,
+   "consistency": 24
   },
-  "long_form_videos": 60,
-  "pct_sponsored": 60,
-  "distinct_sponsors": 14,
-  "viewers_positive_pct": null,
-  "ad_segment_views": "≈ usual · 26",
-  "brand_video_views": "-52% · 10",
-  "last_competitor_deal": "Granola, 24 Nov",
+  "long_form_videos": 62,
+  "pct_sponsored": 63,
+  "distinct_sponsors": 15,
+  "viewers_positive_pct": 60,
+  "ad_segment_views": "+14% · 24",
+  "brand_video_views": "-40% · 10",
+  "last_competitor_deal": "Granola, 14 Dec",
   "rival_ai_sponsors_6m": 3,
   "top_sponsors": [
    {
     "brand": "Granola",
-    "videos": 13
+    "videos": 18
    },
    {
     "brand": "Setapp",
-    "videos": 11
-   },
-   {
-    "brand": "Fyxer",
-    "videos": 2
+    "videos": 8
    },
    {
     "brand": "Wispr Flow",
@@ -2199,13 +2197,22 @@
    {
     "brand": "Softr",
     "videos": 2
+   },
+   {
+    "brand": "Akiflow",
+    "videos": 2
    }
   ],
   "recent_sponsors": [
    {
-    "date": "2026-11-24",
+    "date": "2026-12-14",
     "brand": "Granola",
     "category": "AI tool"
+   },
+   {
+    "date": "2026-12-07",
+    "brand": "eM Client",
+    "category": "Productivity SaaS"
    },
    {
     "date": "2026-11-12",
@@ -2226,11 +2233,6 @@
     "date": "2026-10-29",
     "brand": "Wispr Flow",
     "category": "AI tool"
-   },
-   {
-    "date": "2026-10-16",
-    "brand": "Vaiz",
-    "category": "Productivity SaaS"
    }
   ],
   "all_sponsors": [
@@ -2247,7 +2249,8 @@
    "TextExpander",
    "Todoist",
    "Vaiz",
-   "Wispr Flow"
+   "Wispr Flow",
+   "eM Client"
   ]
  },
  {
@@ -2258,18 +2261,18 @@
   "subscribers": 390000,
   "source": "tracked",
   "status": "Available",
-  "fit": 47,
+  "fit": 45,
   "evidence": "Recommended",
   "scores": {
    "reach": 8,
    "engagement": 18,
-   "reception": 80,
+   "reception": 78,
    "ad_tolerance": null,
-   "availability": 92,
-   "consistency": 46
+   "availability": 89,
+   "consistency": 41
   },
   "long_form_videos": 23,
-  "pct_sponsored": 13,
+  "pct_sponsored": 17,
   "distinct_sponsors": 1,
   "viewers_positive_pct": 53,
   "ad_segment_views": "too few · 2",
@@ -2301,76 +2304,76 @@
   "subscribers": 547000,
   "source": "tracked",
   "status": "Crowded",
-  "fit": 44,
+  "fit": 41,
   "evidence": "Recommended",
   "scores": {
-   "reach": 49,
+   "reach": 45,
    "engagement": 26,
-   "reception": 60,
+   "reception": 48,
    "ad_tolerance": 55,
-   "availability": 46,
-   "consistency": 22
+   "availability": 45,
+   "consistency": 26
   },
-  "long_form_videos": 99,
-  "pct_sponsored": 69,
-  "distinct_sponsors": 37,
-  "viewers_positive_pct": 39,
-  "ad_segment_views": "≈ usual · 58",
-  "brand_video_views": "-87% · 10",
+  "long_form_videos": 100,
+  "pct_sponsored": 70,
+  "distinct_sponsors": 42,
+  "viewers_positive_pct": 37,
+  "ad_segment_views": "≈ usual · 55",
+  "brand_video_views": "-85% · 9",
   "last_competitor_deal": null,
-  "rival_ai_sponsors_6m": 18,
+  "rival_ai_sponsors_6m": 21,
   "top_sponsors": [
    {
-    "brand": "Higgsfield",
+    "brand": "Abacus AI",
     "videos": 6
    },
    {
-    "brand": "Abacus AI",
-    "videos": 5
+    "brand": "Higgsfield",
+    "videos": 6
    },
    {
     "brand": "Wispr Flow",
     "videos": 4
    },
    {
-    "brand": "SpaceX AI (Grok)",
+    "brand": "Hyperagent",
     "videos": 3
    },
    {
-    "brand": "i10x",
+    "brand": "CodeRabbit",
     "videos": 3
    }
   ],
   "recent_sponsors": [
    {
-    "date": "2026-11-27",
-    "brand": "DataImpulse",
-    "category": "Dev tool"
+    "date": "2026-12-18",
+    "brand": "Lovable",
+    "category": "AI tool"
    },
    {
-    "date": "2026-11-24",
+    "date": "2026-12-15",
     "brand": "Hyperagent",
     "category": "AI tool"
    },
    {
-    "date": "2026-11-23",
-    "brand": "Higgsfield",
+    "date": "2026-12-14",
+    "brand": "Abacus AI",
     "category": "AI tool"
    },
    {
-    "date": "2026-11-20",
-    "brand": "ASUS",
-    "category": "Hardware"
+    "date": "2026-12-14",
+    "brand": "OpenAI",
+    "category": "AI tool"
    },
    {
-    "date": "2026-11-20",
-    "brand": "AMD",
-    "category": "Hardware"
+    "date": "2026-12-11",
+    "brand": "Switch AI",
+    "category": "AI tool"
    },
    {
-    "date": "2026-11-19",
-    "brand": "Semrush",
-    "category": "Productivity SaaS"
+    "date": "2026-12-08",
+    "brand": "Even Realities",
+    "category": "Hardware"
    }
   ],
   "all_sponsors": [
@@ -2384,16 +2387,20 @@
    "DataImpulse",
    "Design.com",
    "Emergent",
+   "Even Realities",
    "Fish Audio",
    "Fitnexa",
+   "Gamma",
    "Genspark",
    "Higgsfield",
    "HubSpot",
    "Hyperagent",
    "Kortex",
+   "Lovable",
    "Lovart",
    "Okou",
    "Omnisend",
+   "OpenAI",
    "OpenArt",
    "Outskill",
    "PepoChat",
@@ -2403,12 +2410,13 @@
    "Semrush",
    "Shutterstock",
    "SpaceX AI (Grok)",
+   "Superhuman",
+   "Switch AI",
    "VITURE",
    "Viktor",
    "WhisPrompt",
    "Wispr Flow",
    "Zapier",
-   "i10x",
    "iFLYTEK",
    "xTiles"
   ]
@@ -2421,15 +2429,15 @@
   "subscribers": 447000,
   "source": "tracked",
   "status": "Unproven",
-  "fit": 47,
+  "fit": 45,
   "evidence": "Promising, unproven",
   "scores": {
-   "reach": 46,
-   "engagement": 90,
+   "reach": 39,
+   "engagement": 92,
    "reception": null,
    "ad_tolerance": null,
    "availability": 8,
-   "consistency": 22
+   "consistency": 18
   },
   "long_form_videos": 9,
   "pct_sponsored": 100,
@@ -2511,21 +2519,21 @@
   "subscribers": 304000,
   "source": "tracked",
   "status": "Available",
-  "fit": 37,
+  "fit": 45,
   "evidence": "Recommended",
   "scores": {
-   "reach": 10,
-   "engagement": 56,
+   "reach": 11,
+   "engagement": 53,
    "reception": null,
-   "ad_tolerance": 36,
-   "availability": 56,
-   "consistency": 28
+   "ad_tolerance": 70,
+   "availability": 61,
+   "consistency": 37
   },
-  "long_form_videos": 12,
-  "pct_sponsored": 58,
+  "long_form_videos": 11,
+  "pct_sponsored": 45,
   "distinct_sponsors": 0,
   "viewers_positive_pct": null,
-  "ad_segment_views": "≈ usual · 7",
+  "ad_segment_views": "≈ usual · 5",
   "brand_video_views": "none",
   "last_competitor_deal": null,
   "rival_ai_sponsors_6m": 0,
@@ -2541,24 +2549,24 @@
   "subscribers": 5500000,
   "source": "tracked",
   "status": "Available",
-  "fit": 54,
+  "fit": 57,
   "evidence": "Recommended",
   "scores": {
-   "reach": 85,
-   "engagement": 44,
-   "reception": 68,
+   "reach": 82,
+   "engagement": 47,
+   "reception": 70,
    "ad_tolerance": null,
    "availability": 21,
-   "consistency": 31
+   "consistency": 51
   },
-  "long_form_videos": 25,
+  "long_form_videos": 26,
   "pct_sponsored": 96,
-  "distinct_sponsors": 15,
-  "viewers_positive_pct": 45,
-  "ad_segment_views": "≈ usual · 24",
-  "brand_video_views": "none",
+  "distinct_sponsors": 18,
+  "viewers_positive_pct": 49,
+  "ad_segment_views": "≈ usual · 23",
+  "brand_video_views": "too few · 2",
   "last_competitor_deal": null,
-  "rival_ai_sponsors_6m": 1,
+  "rival_ai_sponsors_6m": 0,
   "top_sponsors": [
    {
     "brand": "Hostinger",
@@ -2577,11 +2585,31 @@
     "videos": 2
    },
    {
-    "brand": "NordVPN",
+    "brand": "Flare",
     "videos": 2
    }
   ],
   "recent_sponsors": [
+   {
+    "date": "2026-12-05",
+    "brand": "Docker",
+    "category": "Dev tool"
+   },
+   {
+    "date": "2026-12-01",
+    "brand": "ego lite",
+    "category": "Productivity SaaS"
+   },
+   {
+    "date": "2026-12-01",
+    "brand": "Incogni",
+    "category": "VPN / security"
+   },
+   {
+    "date": "2026-12-01",
+    "brand": "TryHackMe",
+    "category": "Learning"
+   },
    {
     "date": "2026-11-28",
     "brand": "Hostinger",
@@ -2591,26 +2619,6 @@
     "date": "2026-11-25",
     "brand": "Twingate",
     "category": "VPN / security"
-   },
-   {
-    "date": "2026-11-20",
-    "brand": "ThreatLocker",
-    "category": "VPN / security"
-   },
-   {
-    "date": "2026-11-20",
-    "brand": "Coveron",
-    "category": "Unknown"
-   },
-   {
-    "date": "2026-11-20",
-    "brand": "Bitdefender",
-    "category": "VPN / security"
-   },
-   {
-    "date": "2026-11-18",
-    "brand": "CodeRabbit",
-    "category": "Dev tool"
    }
   ],
   "all_sponsors": [
@@ -2618,17 +2626,20 @@
    "Checkmk",
    "CodeRabbit",
    "Coveron",
+   "Docker",
    "Flare",
    "HPE Networking",
    "Hostinger",
+   "Incogni",
    "Micro Center",
    "NordVPN",
-   "OpenAI",
    "Pentester",
    "ThreatLocker",
+   "TryHackMe",
    "Twingate",
    "WiCi",
-   "Wiz"
+   "Wiz",
+   "ego lite"
   ]
  },
  {
@@ -2639,28 +2650,32 @@
   "subscribers": 4360000,
   "source": "tracked",
   "status": "Available",
-  "fit": 57,
+  "fit": 59,
   "evidence": "Recommended",
   "scores": {
    "reach": 92,
-   "engagement": 31,
-   "reception": 76,
+   "engagement": 39,
+   "reception": 74,
    "ad_tolerance": null,
    "availability": 8,
-   "consistency": 74
+   "consistency": 79
   },
-  "long_form_videos": 57,
+  "long_form_videos": 62,
   "pct_sponsored": 100,
   "distinct_sponsors": 30,
-  "viewers_positive_pct": 48,
-  "ad_segment_views": "≈ usual · 57",
+  "viewers_positive_pct": 49,
+  "ad_segment_views": "≈ usual · 56",
   "brand_video_views": "none",
   "last_competitor_deal": null,
   "rival_ai_sponsors_6m": 6,
   "top_sponsors": [
    {
     "brand": "CodeRabbit",
-    "videos": 7
+    "videos": 8
+   },
+   {
+    "brand": "Blacksmith",
+    "videos": 5
    },
    {
     "brand": "Railway",
@@ -2671,44 +2686,40 @@
     "videos": 4
    },
    {
-    "brand": "Blacksmith",
-    "videos": 4
-   },
-   {
-    "brand": "JetBrains",
+    "brand": "Greptile",
     "videos": 3
    }
   ],
   "recent_sponsors": [
    {
-    "date": "2026-11-27",
-    "brand": "Hostinger",
-    "category": "Hosting / cloud"
-   },
-   {
-    "date": "2026-11-25",
-    "brand": "CodeRabbit",
+    "date": "2026-12-21",
+    "brand": "Greptile",
     "category": "Dev tool"
    },
    {
-    "date": "2026-11-23",
-    "brand": "Railway",
-    "category": "Hosting / cloud"
+    "date": "2026-12-18",
+    "brand": "Freebuff",
+    "category": "AI tool"
    },
    {
-    "date": "2026-11-20",
+    "date": "2026-12-16",
+    "brand": "Switch Rooms",
+    "category": "Productivity SaaS"
+   },
+   {
+    "date": "2026-12-14",
+    "brand": "Apify",
+    "category": "Dev tool"
+   },
+   {
+    "date": "2026-12-11",
+    "brand": "Macroscope",
+    "category": "Dev tool"
+   },
+   {
+    "date": "2026-12-09",
     "brand": "Paper",
     "category": "Dev tool"
-   },
-   {
-    "date": "2026-11-19",
-    "brand": "JetBrains",
-    "category": "Dev tool"
-   },
-   {
-    "date": "2026-11-16",
-    "brand": "OpenRouter",
-    "category": "AI tool"
    }
   ],
   "all_sponsors": [
@@ -2717,9 +2728,10 @@
    "BlueDot Impact",
    "Clerk",
    "CodeRabbit",
-   "Coder",
+   "DataVendor",
    "Exa",
    "Fastino",
+   "Freebuff",
    "Greptile",
    "Hostinger",
    "Hyperagent",
@@ -2734,12 +2746,11 @@
    "Omnigent",
    "OpenRouter",
    "Paper",
-   "Pioneer",
    "Railway",
-   "Render",
    "Retool",
    "Semgrep",
    "SerpApi",
+   "Switch Rooms",
    "Traycer",
    "Warp"
   ]
@@ -2752,40 +2763,40 @@
   "subscribers": 2130000,
   "source": "tracked",
   "status": "Crowded",
-  "fit": 15,
+  "fit": 14,
   "evidence": "Recommended",
   "scores": {
    "reach": 21,
-   "engagement": 8,
-   "reception": 16,
+   "engagement": 11,
+   "reception": 15,
    "ad_tolerance": null,
    "availability": 8,
-   "consistency": 26
+   "consistency": 16
   },
-  "long_form_videos": 103,
+  "long_form_videos": 105,
   "pct_sponsored": 100,
-  "distinct_sponsors": 46,
-  "viewers_positive_pct": 19,
-  "ad_segment_views": "≈ usual · 98",
-  "brand_video_views": "-55% · 5",
+  "distinct_sponsors": 47,
+  "viewers_positive_pct": 22,
+  "ad_segment_views": "≈ usual · 95",
+  "brand_video_views": "-45% · 3",
   "last_competitor_deal": "Granola, 21 Sep",
-  "rival_ai_sponsors_6m": 20,
+  "rival_ai_sponsors_6m": 17,
   "top_sponsors": [
    {
     "brand": "DataCamp",
-    "videos": 10
+    "videos": 11
    },
    {
     "brand": "Hostinger",
-    "videos": 9
-   },
-   {
-    "brand": "HubSpot",
-    "videos": 5
+    "videos": 8
    },
    {
     "brand": "boot.dev",
-    "videos": 5
+    "videos": 6
+   },
+   {
+    "brand": "HubSpot",
+    "videos": 6
    },
    {
     "brand": "JetBrains",
@@ -2794,48 +2805,49 @@
   ],
   "recent_sponsors": [
    {
-    "date": "2026-11-29",
-    "brand": "Higgsfield",
-    "category": "AI tool"
+    "date": "2026-12-21",
+    "brand": "MSI",
+    "category": "Hardware"
    },
    {
-    "date": "2026-11-27",
-    "brand": "Decodo",
-    "category": "Dev tool"
+    "date": "2026-12-17",
+    "brand": "GoDaddy",
+    "category": "Hosting / cloud"
    },
    {
-    "date": "2026-11-26",
-    "brand": "Templafy",
-    "category": "Productivity SaaS"
+    "date": "2026-12-15",
+    "brand": "boot.dev",
+    "category": "Learning"
    },
    {
-    "date": "2026-11-24",
+    "date": "2026-12-14",
     "brand": "DataCamp",
     "category": "Learning"
    },
    {
-    "date": "2026-11-20",
-    "brand": "HubSpot",
-    "category": "Productivity SaaS"
+    "date": "2026-12-11",
+    "brand": "ASUS",
+    "category": "Hardware"
    },
    {
-    "date": "2026-11-19",
-    "brand": "Base44",
+    "date": "2026-12-08",
+    "brand": "Higgsfield",
     "category": "AI tool"
    }
   ],
   "all_sponsors": [
    "1Password",
+   "ASUS",
    "Accio",
-   "Agentspan",
-   "Analemma AI",
    "Apify",
    "AssemblyAI",
    "Base44",
    "Blitzy",
-   "Bright Data",
+   "BrightData",
    "Browser Use",
+   "Browserbase",
    "Canine",
+   "Cloudinary",
    "CodeRabbit",
    "DataCamp",
    "Databricks",
@@ -2843,6 +2855,7 @@
    "Descope",
    "EvoMap",
    "Genspark",
+   "GoDaddy",
    "Granola",
    "HeyGen",
    "Higgsfield",
@@ -2852,9 +2865,9 @@
    "ImageKit",
    "JetBrains",
    "KNIME",
+   "MSI",
    "Memoket",
    "MindsHub",
-   "MiniMax",
    "OpenRouter",
    "Perplexity",
    "Pyrefly",
@@ -2863,7 +2876,6 @@
    "Superblocks",
    "Synthesia",
    "Templafy",
-   "Temporal",
    "TigerData",
    "TripleTen",
    "Viktor",
@@ -2880,22 +2892,22 @@
   "country": null,
   "subscribers": 1440000,
   "source": "tracked",
-  "status": "Available",
-  "fit": 69,
-  "evidence": "Recommended",
+  "status": "Unproven",
+  "fit": 54,
+  "evidence": "Promising, unproven",
   "scores": {
-   "reach": 23,
-   "engagement": 82,
+   "reach": 18,
+   "engagement": 58,
    "reception": null,
-   "ad_tolerance": 95,
-   "availability": 69,
-   "consistency": 97
+   "ad_tolerance": null,
+   "availability": 76,
+   "consistency": 84
   },
-  "long_form_videos": 8,
-  "pct_sponsored": 38,
+  "long_form_videos": 7,
+  "pct_sponsored": 43,
   "distinct_sponsors": 2,
   "viewers_positive_pct": null,
-  "ad_segment_views": "+35% · 3",
+  "ad_segment_views": "too few · 2",
   "brand_video_views": "none",
   "last_competitor_deal": null,
   "rival_ai_sponsors_6m": 0,
@@ -2905,25 +2917,25 @@
     "videos": 2
    },
    {
-    "brand": "Snowflake",
+    "brand": "Google",
     "videos": 1
    }
   ],
   "recent_sponsors": [
    {
-    "date": "2026-10-08",
-    "brand": "CodeRabbit",
-    "category": "Dev tool"
+    "date": "2026-12-19",
+    "brand": "Google",
+    "category": "Hardware"
    },
    {
-    "date": "2026-06-01",
-    "brand": "Snowflake",
+    "date": "2026-10-08",
+    "brand": "CodeRabbit",
     "category": "Dev tool"
    }
   ],
   "all_sponsors": [
    "CodeRabbit",
-   "Snowflake"
+   "Google"
   ]
  },
  {
@@ -2934,82 +2946,81 @@
   "subscribers": 1170000,
   "source": "tracked",
   "status": "Available",
-  "fit": 66,
+  "fit": 64,
   "evidence": "Recommended",
   "scores": {
-   "reach": 77,
-   "engagement": 72,
-   "reception": 84,
+   "reach": 76,
+   "engagement": 68,
+   "reception": 89,
    "ad_tolerance": null,
-   "availability": 18,
-   "consistency": 64
+   "availability": 16,
+   "consistency": 55
   },
-  "long_form_videos": 76,
-  "pct_sponsored": 97,
-  "distinct_sponsors": 13,
+  "long_form_videos": 72,
+  "pct_sponsored": 99,
+  "distinct_sponsors": 12,
   "viewers_positive_pct": 68,
-  "ad_segment_views": "≈ usual · 74",
+  "ad_segment_views": "≈ usual · 68",
   "brand_video_views": "none",
   "last_competitor_deal": null,
   "rival_ai_sponsors_6m": 1,
   "top_sponsors": [
    {
-    "brand": "Sentry",
-    "videos": 11
-   },
-   {
     "brand": "Linear",
     "videos": 11
    },
    {
+    "brand": "Sentry",
+    "videos": 11
+   },
+   {
     "brand": "WorkOS",
-    "videos": 8
+    "videos": 9
    },
    {
     "brand": "Namespace",
-    "videos": 7
+    "videos": 8
    },
    {
     "brand": "PlanetScale",
-    "videos": 6
+    "videos": 5
    }
   ],
   "recent_sponsors": [
    {
-    "date": "2026-11-27",
+    "date": "2026-12-18",
     "brand": "CodeRabbit",
     "category": "Dev tool"
    },
    {
-    "date": "2026-11-22",
-    "brand": "Sentry",
+    "date": "2026-12-11",
+    "brand": "SpaceX AI (Grok)",
+    "category": "AI tool"
+   },
+   {
+    "date": "2026-12-08",
+    "brand": "Namespace",
     "category": "Dev tool"
    },
    {
-    "date": "2026-11-20",
+    "date": "2026-12-02",
     "brand": "WorkOS",
     "category": "Dev tool"
    },
    {
-    "date": "2026-11-09",
-    "brand": "G2i",
-    "category": "Productivity SaaS"
-   },
-   {
-    "date": "2026-11-08",
+    "date": "2026-11-30",
     "brand": "Linear",
     "category": "Productivity SaaS"
    },
    {
-    "date": "2026-11-03",
-    "brand": "Namespace",
+    "date": "2026-11-22",
+    "brand": "Sentry",
     "category": "Dev tool"
    }
   ],
   "all_sponsors": [
    "Blacksmith",
    "CodeRabbit",
-   "Cursor",
    "G2i",
    "Infinite Red",
    "Kernel",
@@ -3030,25 +3041,37 @@
   "subscribers": 1100000,
   "source": "tracked",
   "status": "Available",
-  "fit": 63,
+  "fit": 67,
   "evidence": "Recommended",
   "scores": {
-   "reach": 74,
-   "engagement": 79,
-   "reception": 88,
-   "ad_tolerance": 5,
-   "availability": 59,
-   "consistency": 54
+   "reach": 71,
+   "engagement": 89,
+   "reception": 96,
+   "ad_tolerance": 25,
+   "availability": 58,
+   "consistency": 34
   },
-  "long_form_videos": 19,
-  "pct_sponsored": 47,
-  "distinct_sponsors": 6,
-  "viewers_positive_pct": 74,
-  "ad_segment_views": "-26% · 8",
+  "long_form_videos": 20,
+  "pct_sponsored": 55,
+  "distinct_sponsors": 8,
+  "viewers_positive_pct": 76,
+  "ad_segment_views": "-19% · 9",
   "brand_video_views": "too few · 1",
   "last_competitor_deal": null,
   "rival_ai_sponsors_6m": 0,
   "top_sponsors": [
+   {
+    "brand": "Micro Center",
+    "videos": 2
+   },
+   {
+    "brand": "Dragon Labs",
+    "videos": 1
+   },
+   {
+    "brand": "t76",
+    "videos": 1
+   },
    {
     "brand": "TRMNL",
     "videos": 1
@@ -3056,21 +3079,24 @@
    {
     "brand": "Formlabs",
     "videos": 1
-   },
-   {
-    "brand": "Micro Center",
-    "videos": 1
-   },
-   {
-    "brand": "Makera",
-    "videos": 1
-   },
-   {
-    "brand": "45Drives",
-    "videos": 1
    }
   ],
   "recent_sponsors": [
+   {
+    "date": "2026-12-11",
+    "brand": "Dragon Labs",
+    "category": "Hardware"
+   },
+   {
+    "date": "2026-12-07",
+    "brand": "t76",
+    "category": "Hardware"
+   },
+   {
+    "date": "2026-12-04",
+    "brand": "Micro Center",
+    "category": "Lifestyle / other"
+   },
    {
     "date": "2026-11-18",
     "brand": "TRMNL",
@@ -3082,33 +3108,20 @@
     "category": "Hardware"
    },
    {
-    "date": "2026-08-28",
-    "brand": "Micro Center",
-    "category": "Lifestyle / other"
-   },
-   {
     "date": "2026-07-17",
     "brand": "Makera",
     "category": "Hardware"
-   },
-   {
-    "date": "2026-06-26",
-    "brand": "45Drives",
-    "category": "Hardware"
-   },
-   {
-    "date": "2026-06-26",
-    "brand": "ServerPartDeals",
-    "category": "Hosting / cloud"
    }
   ],
   "all_sponsors": [
    "45Drives",
+   "Dragon Labs",
    "Formlabs",
    "Makera",
    "Micro Center",
    "ServerPartDeals",
-   "TRMNL"
+   "TRMNL",
+   "t76"
   ]
  },
  {
@@ -3127,10 +3140,10 @@
    "reception": null,
    "ad_tolerance": null,
    "availability": 97,
-   "consistency": 90
+   "consistency": 87
   },
-  "long_form_videos": 26,
-  "pct_sponsored": 4,
+  "long_form_videos": 27,
+  "pct_sponsored": 7,
   "distinct_sponsors": 0,
   "viewers_positive_pct": null,
   "ad_segment_views": "too few · 1",
@@ -3148,26 +3161,30 @@
   "country": "CA",
   "subscribers": 764000,
   "source": "tracked",
-  "status": "Unproven",
-  "fit": 53,
-  "evidence": "Promising, unproven",
+  "status": "Available",
+  "fit": 43,
+  "evidence": "Recommended",
   "scores": {
-   "reach": 44,
+   "reach": 50,
    "engagement": 95,
-   "reception": null,
-   "ad_tolerance": null,
-   "availability": 44,
+   "reception": 26,
+   "ad_tolerance": 5,
+   "availability": 50,
    "consistency": 3
   },
-  "long_form_videos": 7,
-  "pct_sponsored": 71,
-  "distinct_sponsors": 5,
-  "viewers_positive_pct": null,
-  "ad_segment_views": "-73% · 5",
+  "long_form_videos": 9,
+  "pct_sponsored": 67,
+  "distinct_sponsors": 6,
+  "viewers_positive_pct": 23,
+  "ad_segment_views": "-77% · 5",
   "brand_video_views": "none",
   "last_competitor_deal": null,
-  "rival_ai_sponsors_6m": 3,
+  "rival_ai_sponsors_6m": 4,
   "top_sponsors": [
+   {
+    "brand": "SpaceX AI (Grok)",
+    "videos": 1
+   },
    {
     "brand": "Devin",
     "videos": 1
@@ -3183,13 +3200,14 @@
    {
     "brand": "Mistral",
     "videos": 1
-   },
-   {
-    "brand": "Supabase",
-    "videos": 1
    }
   ],
   "recent_sponsors": [
+   {
+    "date": "2026-12-08",
+    "brand": "SpaceX AI (Grok)",
+    "category": "AI tool"
+   },
    {
     "date": "2026-09-15",
     "brand": "Devin",
@@ -3221,6 +3239,7 @@
    "Devin",
    "Mistral",
    "Sentry",
+   "SpaceX AI (Grok)",
    "Supabase"
   ]
  },
@@ -3242,7 +3261,7 @@
    "availability": null,
    "consistency": null
   },
-  "long_form_videos": 3,
+  "long_form_videos": 4,
   "pct_sponsored": 100,
   "distinct_sponsors": 1,
   "viewers_positive_pct": null,
@@ -3253,12 +3272,12 @@
   "top_sponsors": [
    {
     "brand": "Brilliant",
-    "videos": 3
+    "videos": 4
    }
   ],
   "recent_sponsors": [
    {
-    "date": "2026-10-23",
+    "date": "2026-12-05",
     "brand": "Brilliant",
     "category": "Learning"
    }
@@ -3275,81 +3294,80 @@
   "subscribers": 596000,
   "source": "tracked",
   "status": "Available",
-  "fit": 54,
+  "fit": 55,
   "evidence": "Recommended",
   "scores": {
-   "reach": 64,
-   "engagement": 64,
-   "reception": 48,
+   "reach": 61,
+   "engagement": 74,
+   "reception": 44,
    "ad_tolerance": null,
    "availability": 8,
-   "consistency": 92
+   "consistency": 95
   },
-  "long_form_videos": 113,
+  "long_form_videos": 111,
   "pct_sponsored": 100,
-  "distinct_sponsors": 31,
-  "viewers_positive_pct": 36,
-  "ad_segment_views": "≈ usual · 113",
+  "distinct_sponsors": 28,
+  "viewers_positive_pct": 34,
+  "ad_segment_views": "≈ usual · 101",
   "brand_video_views": "none",
   "last_competitor_deal": null,
-  "rival_ai_sponsors_6m": 6,
+  "rival_ai_sponsors_6m": 5,
   "top_sponsors": [
    {
     "brand": "WorkOS",
-    "videos": 18
-   },
-   {
-    "brand": "Browserbase",
     "videos": 17
    },
    {
+    "brand": "Browserbase",
+    "videos": 16
+   },
+   {
     "brand": "CodeRabbit",
-    "videos": 13
+    "videos": 14
    },
    {
     "brand": "Blacksmith",
-    "videos": 12
+    "videos": 14
    },
    {
     "brand": "Depot",
-    "videos": 11
+    "videos": 9
    }
   ],
   "recent_sponsors": [
    {
-    "date": "2026-11-22",
-    "brand": "Blacksmith",
+    "date": "2026-12-21",
+    "brand": "Apify",
     "category": "Dev tool"
    },
    {
-    "date": "2026-11-20",
-    "brand": "WorkOS",
-    "category": "Dev tool"
-   },
-   {
-    "date": "2026-11-19",
-    "brand": "Depot",
-    "category": "Dev tool"
-   },
-   {
-    "date": "2026-11-18",
-    "brand": "CodeRabbit",
-    "category": "Dev tool"
-   },
-   {
-    "date": "2026-11-16",
+    "date": "2026-12-20",
     "brand": "Macroscope",
     "category": "Dev tool"
    },
    {
-    "date": "2026-11-13",
-    "brand": "Infinite Red",
+    "date": "2026-12-19",
+    "brand": "Depot",
     "category": "Dev tool"
+   },
+   {
+    "date": "2026-12-17",
+    "brand": "CodeRabbit",
+    "category": "Dev tool"
+   },
+   {
+    "date": "2026-12-16",
+    "brand": "Blacksmith",
+    "category": "Dev tool"
+   },
+   {
+    "date": "2026-12-15",
+    "brand": "Parallel",
+    "category": "AI tool"
    }
   ],
   "all_sponsors": [
    "Apify",
-   "Arcjet",
    "Augment Code",
    "Blacksmith",
    "Browserbase",
@@ -3372,12 +3390,10 @@
    "PostHog",
    "Qdrant",
    "Railway",
-   "Render",
    "Sent DM",
    "Sentry",
    "Traycer",
    "Vercel",
-   "Wispr Flow",
    "WorkOS"
   ]
  },
@@ -3412,6 +3428,23 @@
   "all_sponsors": []
  },
  {
+  "name": "Andru Edwards",
+  "handle": "@andru",
+  "segment": "Consumer tech reviews",
+  "country": null,
+  "subscribers": 726000,
+  "source": "found via competitors",
+  "status": "Worked with a competitor",
+  "fit": null,
+  "scores": {},
+  "viewers_positive_pct": null,
+  "ad_segment_views": "too few · 1",
+  "brand_video_views": "–",
+  "last_competitor_deal": "Granola, 5 Oct",
+  "top_sponsors": [],
+  "recent_sponsors": []
+ },
+ {
   "name": "Matt Huang",
   "handle": "@matthuang21",
   "segment": "Business & careers",
@@ -3425,6 +3458,40 @@
   "ad_segment_views": "too few · 1",
   "brand_video_views": "–",
   "last_competitor_deal": "Granola, 15 Sep",
+  "top_sponsors": [],
+  "recent_sponsors": []
+ },
+ {
+  "name": "Aishwarya Srinivasan",
+  "handle": "@aishwaryasrinivasan",
+  "segment": "AI & tech news",
+  "country": null,
+  "subscribers": 199000,
+  "source": "found via competitors",
+  "status": "Worked with a competitor",
+  "fit": null,
+  "scores": {},
+  "viewers_positive_pct": null,
+  "ad_segment_views": "too few · 1",
+  "brand_video_views": "–",
+  "last_competitor_deal": "Granola, 14 Oct",
+  "top_sponsors": [],
+  "recent_sponsors": []
+ },
+ {
+  "name": "Easy Access Tech",
+  "handle": "@easyaccesstech",
+  "segment": "Business & careers",
+  "country": null,
+  "subscribers": 80900,
+  "source": "found via competitors",
+  "status": "Worked with a competitor",
+  "fit": null,
+  "scores": {},
+  "viewers_positive_pct": null,
+  "ad_segment_views": "too few · 1",
+  "brand_video_views": "–",
+  "last_competitor_deal": "Granola, 13 Oct",
   "top_sponsors": [],
   "recent_sponsors": []
  },
@@ -3446,19 +3513,19 @@
   "recent_sponsors": []
  },
  {
-  "name": "Andru Edwards",
-  "handle": "@andru",
-  "segment": "Consumer tech reviews",
+  "name": "The Next Big Idea Podcast",
+  "handle": "@nextbigideaclub",
+  "segment": "Other",
   "country": null,
-  "subscribers": 726000,
+  "subscribers": 38200,
   "source": "found via competitors",
-  "status": "With a competitor recently",
+  "status": "Worked with a competitor",
   "fit": null,
   "scores": {},
   "viewers_positive_pct": null,
   "ad_segment_views": "too few · 1",
   "brand_video_views": "–",
-  "last_competitor_deal": "Granola, 5 Oct",
+  "last_competitor_deal": "Granola, 22 Oct",
   "top_sponsors": [],
   "recent_sponsors": []
  },
@@ -3475,48 +3542,31 @@
   "viewers_positive_pct": null,
   "ad_segment_views": "too few · 1",
   "brand_video_views": "–",
-  "last_competitor_deal": "Granola, 19 Oct",
+  "last_competitor_deal": "Granola, 14 Dec",
   "top_sponsors": [],
   "recent_sponsors": []
  },
  {
-  "name": "Aishwarya Srinivasan",
-  "handle": "@aishwaryasrinivasan",
-  "segment": "AI & tech news",
-  "country": null,
-  "subscribers": 199000,
-  "source": "found via competitors",
-  "status": "With a competitor recently",
-  "fit": null,
-  "scores": {},
-  "viewers_positive_pct": null,
-  "ad_segment_views": "too few · 1",
-  "brand_video_views": "–",
-  "last_competitor_deal": "Granola, 14 Oct",
-  "top_sponsors": [],
-  "recent_sponsors": []
- },
- {
-  "name": "Easy Access Tech",
-  "handle": "@easyaccesstech",
+  "name": "AWS Events",
+  "handle": "@awseventschannel",
   "segment": "Software development",
   "country": null,
-  "subscribers": 80900,
+  "subscribers": 188000,
   "source": "found via competitors",
   "status": "With a competitor recently",
   "fit": null,
   "scores": {},
   "viewers_positive_pct": null,
-  "ad_segment_views": "too few · 1",
+  "ad_segment_views": "none",
   "brand_video_views": "–",
-  "last_competitor_deal": "Granola, 13 Oct",
+  "last_competitor_deal": "Notion, 9 Dec",
   "top_sponsors": [],
   "recent_sponsors": []
  },
  {
   "name": "George Vlasyev",
   "handle": "@georgevlasyev",
-  "segment": "Productivity & work",
+  "segment": "AI & tech news",
   "country": null,
   "subscribers": 44100,
   "source": "found via competitors",
@@ -3527,23 +3577,6 @@
   "ad_segment_views": "too few · 1",
   "brand_video_views": "–",
   "last_competitor_deal": "Notion, 4 Nov",
-  "top_sponsors": [],
-  "recent_sponsors": []
- },
- {
-  "name": "The Next Big Idea Podcast",
-  "handle": "@nextbigideaclub",
-  "segment": "Other",
-  "country": null,
-  "subscribers": 38200,
-  "source": "found via competitors",
-  "status": "With a competitor recently",
-  "fit": null,
-  "scores": {},
-  "viewers_positive_pct": null,
-  "ad_segment_views": "too few · 1",
-  "brand_video_views": "–",
-  "last_competitor_deal": "Granola, 22 Oct",
   "top_sponsors": [],
   "recent_sponsors": []
  },
@@ -3560,7 +3593,7 @@
   "viewers_positive_pct": null,
   "ad_segment_views": "too few · 1",
   "brand_video_views": "–",
-  "last_competitor_deal": "Notion, 1 Dec",
+  "last_competitor_deal": "Notion, 20 Dec",
   "top_sponsors": [],
   "recent_sponsors": []
  },

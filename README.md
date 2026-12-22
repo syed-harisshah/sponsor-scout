@@ -39,9 +39,9 @@ An email built around **5 questions**, each answered in one plain sentence plus 
 **Demo client:** *Jotwise*, a fictional AI note-taking app. Competitors: Granola, Otter.ai, Fireflies.ai, Fathom, Notion (`config/client.yaml`; change this file to run it for any brand).
 
 ### Example result for Jotwise
-- **Contact:** 17 creators are available, led by ByteByteGo, AI Explained, ThePrimeagen and Matt Wolfe; for a productivity audience, Jeff Su and Tiago Forte. Avoid crowded creators like Tech With Tim (20 AI-tool sponsors in 6 months).
-- **Competitors:** Granola runs paid sponsorships with 12 creators (productivity, dev, tech reviews), and those videos get about the creator's usual views. Notion uses affiliate links with small productivity creators. Fireflies and Fathom aren't sponsoring on YouTube.
-- **Watch out:** Granola is the most active rival (27 sponsored videos), and recently signed Tool Finder.
+- **Contact:** 15 creators are available, led by Jeff Geerling, ThePrimeagen and Matt Wolfe; for a productivity audience, Jeff Su and Tiago Forte. Avoid crowded creators like Paul J Lipsky (21 AI-tool sponsors in 6 months).
+- **Competitors:** Granola runs paid sponsorships with 12 creators (productivity, dev, tech reviews), and those videos get about the creator's usual views. Notion uses affiliate links with small productivity creators. We found no YouTube sponsorships for Fireflies or Fathom.
+- **Watch out:** Granola is the most active rival (33 sponsored videos), with recent deals at Tool Finder and The Bossticks.
 
 ---
 
@@ -95,17 +95,17 @@ Enter a brand and up to 5 competitors at [the Try your brand tab](https://sponso
 
 ---
 
-## Key findings (6 months, 42 creators)
+## Key findings (42 creators, 23 Jun to 22 Dec 2026)
 
 | Finding | Number |
 |---|---|
-| Long-form tech videos that carry paid promotion | **66%** (1,085 of 1,655) |
-| Named a sponsor but didn't tick YouTube's paid-promotion box | **40%** (reported in aggregate only) |
-| Views: **ad segment** inside a normal video vs the creator's usual | **−5%** (range −15% to +6%), not a clear difference |
-| Views: **dedicated** sponsor video vs the creator's usual | **−46%** (range −56% to −33%) |
-| Viewer reactions to sponsors: developer vs AI-channel audiences | 51% vs 24% positive |
-| Biggest sponsor categories | Dev tools 26%, hardware 21%, AI tools 19%; VPNs only 3% |
-| Creators AI-tool brands crowd onto | Tech With Tim (20 AI-tool sponsors in 6 months), Paul J Lipsky (18) |
+| Long-form tech videos that carry paid promotion | **67%** (1,092 of 1,638) |
+| Named a sponsor but didn't tick YouTube's paid-promotion box | **39%** (reported in aggregate only) |
+| Views: **ad segment** inside a normal video vs the creator's usual | **−5%** (range −16% to +7%), not a clear difference |
+| Views: **dedicated** sponsor video vs the creator's usual | **−44%** (range −56% to −30%) |
+| Viewer reactions to sponsors: developer vs AI-channel audiences | 52% vs 25% positive |
+| Biggest sponsor categories | Dev tools 26%, hardware 21%, AI tools 20%; VPNs only 3% |
+| Creators AI-tool brands crowd onto | Paul J Lipsky (21 AI-tool sponsors in 6 months), Tech With Tim (17) |
 
 **Biggest finding:** the ad's creativity matters more than the brand. The most-liked sponsors (Railway, PlanetScale, Sentry, 80–90% positive) appear in ThePrimeagen's and Fireship's comedic ad reads.
 
@@ -196,7 +196,14 @@ cp .env.example .env      # add YouTube, Anthropic and Resend keys
 ```
 Pipeline, in order: `resolve_channels` → `collect` → `tag_creator_comments` → `detect_sponsors` → `extract_sponsors --submit/--collect` → `clean_brands` → `detect_sponsors` (again, to drop videos that only promote the creator's own product) → `find_sponsor_comments` → `label_comments --submit/--collect` → `analysis_performance` → `analysis_competitors` → `scorecard` → `discover_creators` → `competitor_intel` → `recommend` → `digest_charts` → `build_digest` → `send_report --digest` → `export_dashboard` (all in `src/`).
 
-To refresh the stored data and redo the results (free, no AI calls): `.venv/bin/python src/refresh.py`
+**To bring everything up to date with one command:**
+
+```bash
+.venv/bin/python src/update.py
+```
+It collects new videos for free, shows what the AI will cost and asks before spending. Then it reads the new sponsors and comments, recalculates every score, and rebuilds the site files and the email. It keeps a rolling 6 months, and you publish the result yourself by committing and pushing. If it stops halfway, run it again and it continues.
+
+To only refresh the stored data and redo the results, without new videos (free, no AI calls): `.venv/bin/python src/refresh.py`
 
 To use it for a different brand: edit `config/client.yaml` (brand + competitors) and `config/channels.yaml` (creators).
 

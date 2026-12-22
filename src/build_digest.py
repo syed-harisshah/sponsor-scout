@@ -85,7 +85,8 @@ def main():
     tpl = env.get_template("digest.html.j2")
     (ROOT / "outputs" / "digest_preview.html").write_text(tpl.render(**ctx, img=embed))
     (ROOT / "outputs" / "digest_email.html").write_text(tpl.render(**ctx, img=lambda n: f"cid:{n.split('.')[0]}"))
-    meta = {"cadence": cadence, "period": period, "headline": headline,
+    week = f"{end - timedelta(days=6):%-d %B} to {end:%-d %B}"
+    meta = {"week": week, "cadence": cadence, "period": period, "headline": headline,
             "subject": f"{b['client']} · Sponsor Scout {cadence} · {headline}"}
     (ROOT / "outputs" / "digest_meta.json").write_text(json.dumps(meta, indent=2))
     print(json.dumps(meta, indent=2))

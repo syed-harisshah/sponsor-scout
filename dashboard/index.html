@@ -109,11 +109,11 @@
   <h1>What's normal for YouTube sponsorships?</h1>
   <p class="lead" id="mk-answer"></p>
   <dl class="guide">
-    <div><dt>What you're looking at</dt><dd>Typical numbers from 42 tech YouTubers, June to November 2026.</dd></div>
+    <div><dt>What you're looking at</dt><dd>Typical numbers from 42 tech YouTubers, <span data-months></span>.</dd></div>
     <div><dt>Why it's useful</dt><dd>One number means little by itself. If a creator says "40% of my viewers liked the ad", this page tells you whether that is good.</dd></div>
     <div><dt>What to look at first</dt><dd>Read the bold title above each chart, which is the finding. The chart underneath is the evidence.</dd></div>
   </dl>
-  <div class="card"><h3>Videos entirely about a sponsor get about half the usual views. Short ads show no clear drop.</h3>
+  <div class="card"><h3 id="fmt-title"></h3>
     <p class="how"><b>How to read it:</b> the dashed line is the creator's usual views. The dot is our best estimate, and the line through it is the range the true answer probably sits in.
       If that range touches the dashed line, we can't be sure there is a real difference.</p>
     <div class="hchart" id="ch-format"></div>
@@ -122,7 +122,7 @@
     <div class="card"><h3 id="rec-title"></h3>
       <p class="how"><b>How to read it:</b> red is the share of comments complaining about the ad, blue is the share praising it.</p>
       <div class="hchart" id="ch-reception"></div>
-      <p class="so"><b>What to do with this:</b> on AI channels, expect more pushback and brief the creator to be open that it's an ad.</p></div>
+      <p class="so"><b>What to do with this:</b> on <span id="cold-type"></span> channels, expect more pushback and brief the creator to be open that it's an ad.</p></div>
     <div class="card"><h3 id="off-title"></h3>
       <p class="how"><b>How to read it:</b> each bar counts sponsor mentions. One mention can include more than one deal.</p>
       <div class="hchart" id="ch-offers"></div>
@@ -210,7 +210,7 @@
       <li><b>Cause.</b> Videos about a sponsor may get fewer views because of the topic, not the ad.</li>
       <li><b>Everyone.</b> We track 42 tech creators. A real brand would want 100 to 300 in its own field.</li>
       <li><b>Quiet viewers.</b> Only about 3% of comments mention sponsors, so reactions come from the loudest people.</li>
-      <li><b>Today.</b> The videos are from June to November 2026, and "this week" means 23 to 29 November. <span id="refreshed"></span></li>
+      <li><b>Today.</b> The videos are from <span data-months></span>, and "this week" means <span data-week></span>. <span id="refreshed"></span></li>
     </ul></div>
   </div>
   <div class="card"><h3>Words we use</h3><dl class="words">
@@ -249,7 +249,7 @@
 </section>
 
 </main>
-<footer class="wrap foot-bar">Sponsor Scout · portfolio project · demo client "Jotwise" is fictional · data: public YouTube, Jun–Nov 2026</footer>
+<footer class="wrap foot-bar">Sponsor Scout · portfolio project · demo client "Jotwise" is fictional · data: public YouTube, <span data-months></span></footer>
 
 <!-- creator profile drawer -->
 <aside id="drawer" class="drawer" aria-hidden="true"><button class="close" aria-label="Close">×</button><div id="drawer-body"></div></aside>

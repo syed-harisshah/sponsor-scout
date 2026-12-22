@@ -124,7 +124,8 @@ def save(conn, video_id: str, data: dict, usage):
     conn.execute("DELETE FROM sponsorships WHERE video_id = ?", (video_id,))
     for i, s in enumerate(data["sponsors"]):
         conn.execute(
-            "INSERT INTO sponsorships VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+            "INSERT INTO sponsorships (video_id, sponsor_index, brand_raw, role, product, category, offer_types, "
+            "discount_text, promo_code, evidence, model, extracted_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
             (video_id, i, s["brand"].strip(), s["role"], s["product"], s["category"], json.dumps(s["offer_types"]),
              s["discount_text"], s["promo_code"], s["evidence"], MODEL, datetime.now(timezone.utc).isoformat()),
         )

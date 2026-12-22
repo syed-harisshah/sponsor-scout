@@ -57,7 +57,7 @@
   <!-- Q3 -->
   <tr><td style="padding:24px 28px 0 28px;">
     <div style="{{ q }}">3. Is it working for them?</div>
-    <div style="{{ a }}"><b>Mostly yes, on views:</b> {{ worked }} of {{ results | length }} competitor-sponsored creators got about their usual views or more. Weakest: {{ weakest }}.
+    <div style="{{ a }}"><b>{{ "Mostly yes" if worked * 2 > results | length else "Mostly no" }}, on views:</b> {{ worked }} of {{ results | length }} competitor-sponsored creators got about their usual views or more. Weakest: {{ weakest }}.
       <span style="color:#52514e;">Views don't tell you about sales. YouTube search shows popular videos first, so this may look better than a typical sponsorship.</span></div>
     <img src="{{ img('d2_competitor_results.png') }}" width="584" alt="Competitor sponsored videos vs creators' usual views" style="width:100%;max-width:584px;height:auto;display:block;border:0;">
   </td></tr>

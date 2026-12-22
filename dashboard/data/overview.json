@@ -2,126 +2,128 @@
  "facts": {
   "dataset": {
    "creators": 42,
-   "long_form_videos": 1655,
-   "comments_collected": 128125,
-   "window": "1 Jun - 29 Nov 2026"
+   "long_form_videos": 1638,
+   "comments_collected": 130505,
+   "window": "23 Jun - 22 Dec 2026",
+   "from": "2026-06-23",
+   "to": "2026-12-22"
   },
   "sponsorship_rate": {
-   "sponsored_videos": 1085,
-   "pct_sponsored": 66,
-   "named_sponsor_but_paid_box_not_ticked_pct": 40
+   "sponsored_videos": 1092,
+   "pct_sponsored": 67,
+   "named_sponsor_but_paid_box_not_ticked_pct": 39
   },
   "view_effect_vs_unsponsored": {
    "ad_segment_pct": -5,
    "ad_segment_clear_difference": false,
-   "dedicated_video_pct": -46,
+   "dedicated_video_pct": -44,
    "dedicated_range_pct": [
     -56,
-    -33
+    -30
    ],
    "dedicated_clear_difference": true
   },
   "sponsors": {
-   "sponsorships": 1018,
-   "brands": 307,
-   "ai_tool_sponsorships": 191,
-   "ai_tool_pct": 19,
+   "sponsorships": 1023,
+   "brands": 309,
+   "ai_tool_sponsorships": 203,
+   "ai_tool_pct": 20,
    "vpn_security_pct": 3,
    "top_brands": [
     {
      "brand": "CodeRabbit",
      "creators": 10,
-     "videos": 38
+     "videos": 41
     },
     {
      "brand": "Wispr Flow",
-     "creators": 10,
-     "videos": 21
+     "creators": 9,
+     "videos": 20
     },
     {
      "brand": "Hostinger",
      "creators": 7,
-     "videos": 31
+     "videos": 29
+    },
+    {
+     "brand": "ASUS",
+     "creators": 7,
+     "videos": 10
     },
     {
      "brand": "dbrand",
      "creators": 6,
-     "videos": 14
-    },
-    {
-     "brand": "Anker",
-     "creators": 6,
-     "videos": 10
+     "videos": 15
     }
    ],
-   "hostinger_negative_comment_pct": 80
+   "hostinger_negative_comment_pct": 77
   },
   "viewer_reception_pct": {
    "ai": {
-    "positive": 24,
-    "negative": 56
+    "positive": 25,
+    "negative": 55
    },
    "consumer_tech": {
-    "positive": 39,
-    "negative": 40
+    "positive": 38,
+    "negative": 41
    },
    "developer": {
-    "positive": 51,
+    "positive": 52,
     "negative": 29
    },
    "productivity": {
-    "positive": 40,
-    "negative": 35
+    "positive": 39,
+    "negative": 37
    }
   },
   "client": "fictional AI productivity app",
   "shortlist_recommended": [
    {
     "recommended_rank": 1,
-    "creator": "@aiexplained-official",
-    "segment": "ai",
-    "shortlist_score_0_100": 69,
-    "ai_tool_competitors": 1
-   },
-   {
-    "recommended_rank": 2,
-    "creator": "@ByteByteGo",
+    "creator": "@JeffGeerling",
     "segment": "developer",
-    "shortlist_score_0_100": 69,
+    "shortlist_score_0_100": 67,
     "ai_tool_competitors": 0
    },
    {
-    "recommended_rank": 3,
+    "recommended_rank": 2,
     "creator": "@ThePrimeTimeagen",
     "segment": "developer",
-    "shortlist_score_0_100": 66,
+    "shortlist_score_0_100": 64,
     "ai_tool_competitors": 1
    },
    {
-    "recommended_rank": 4,
+    "recommended_rank": 3,
     "creator": "@mreflow",
     "segment": "ai",
-    "shortlist_score_0_100": 64,
+    "shortlist_score_0_100": 62,
+    "ai_tool_competitors": 5
+   },
+   {
+    "recommended_rank": 4,
+    "creator": "@Fireship",
+    "segment": "developer",
+    "shortlist_score_0_100": 59,
     "ai_tool_competitors": 6
    }
   ],
   "most_crowded_creators": [
    {
+    "creator": "@pauljlipsky",
+    "ai_tool_sponsors_6m": 21,
+    "overall_shortlist_rank": 19,
+    "out_of": 25
+   },
+   {
     "creator": "@TechWithTim",
-    "ai_tool_sponsors_6m": 20,
+    "ai_tool_sponsors_6m": 17,
     "overall_shortlist_rank": 25,
     "out_of": 25
    },
    {
-    "creator": "@pauljlipsky",
-    "ai_tool_sponsors_6m": 18,
-    "overall_shortlist_rank": 18,
-    "out_of": 25
-   },
-   {
     "creator": "@matthew_berman",
-    "ai_tool_sponsors_6m": 10,
-    "overall_shortlist_rank": 14,
+    "ai_tool_sponsors_6m": 11,
+    "overall_shortlist_rank": 13,
     "out_of": 25
    },
    {
@@ -148,9 +150,10 @@
   "Notion"
  ],
  "digest": {
-  "cadence": "weekly",
-  "period": "23 Nov – 29 Nov 2026",
-  "headline": "17 creators are open to you; Granola is your busiest competitor on YouTube",
-  "subject": "Jotwise · Sponsor Scout weekly · 17 creators are open to you; Granola is your busiest competitor on YouTube"
+  "week": "16 December to 22 December",
+  "cadence": "monthly",
+  "period": "23 Nov – 22 Dec 2026",
+  "headline": "15 creators are open to you; Granola is your busiest competitor on YouTube",
+  "subject": "Jotwise · Sponsor Scout monthly · 15 creators are open to you; Granola is your busiest competitor on YouTube"
  }
 }

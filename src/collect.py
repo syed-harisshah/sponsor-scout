@@ -67,6 +67,7 @@ def main():
     ap.add_argument("--handles", nargs="*", help="only collect these creators")
     ap.add_argument("--window-days", type=int, default=182)
     ap.add_argument("--comments", type=int, default=100, help="top comments per video")
+    ap.add_argument("--no-comments", action="store_true", help="tag_creator_comments.py fetches them instead")
     args = ap.parse_args()
 
     yt, conn = YouTubeClient(), connect()
@@ -113,13 +114,14 @@ def main():
             """SELECT v.video_id FROM videos v LEFT JOIN comment_fetch_status c USING (video_id)
                WHERE v.channel_id = ? AND v.included = 1 AND c.video_id IS NULL""", (ch.channel_id,))]
         n_comments = 0
-        for vid in todo:
+        for vid in [] if args.no_comments else todo:
             try:
                 items = yt.top_comments(vid, args.comments)
                 for it in items:
                     c = it["snippet"]["topLevelComment"]
                     conn.execute(
-                        "INSERT OR IGNORE INTO comments VALUES (?,?,?,?,?,?,?)",
+                        "INSERT OR IGNORE INTO comments (comment_id, video_id, text, like_count, reply_count, "
+                        "published_at, collected_at) VALUES (?,?,?,?,?,?,?)",
                         (c["id"], vid, c["snippet"].get("textDisplay", ""), c["snippet"].get("likeCount", 0),
                          it["snippet"].get("totalReplyCount", 0), c["snippet"]["publishedAt"], now_iso()),
                     )
