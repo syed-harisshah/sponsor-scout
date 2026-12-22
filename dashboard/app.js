@@ -78,6 +78,26 @@ function ciH(el, rows, { min = -65, max = 15, labelWidth = 210 } = {}) {
   }).join("") + `<div class="hc-note" style="margin-left:${labelWidth + 10}px">Dashed line = the creator's usual views (0%). Hover for the range.</div>`;
 }
 
+/* ---------- compact tables: first n rows, then a Show all button ---------- */
+function compact(table, n, noun) {
+  const wrap = table.closest(".table-wrap"), rows = $$("tbody tr", table);
+  if (wrap.nextElementSibling?.classList.contains("show-all")) wrap.nextElementSibling.remove();
+  if (rows.length <= n) return;
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = "show-all";
+  const draw = () => {
+    const open = wrap.dataset.open === "1";
+    rows.forEach((r, i) => { r.hidden = !open && i >= n; });
+    btn.textContent = open ? "Show fewer ▴" : `Show all ${rows.length} ${noun} ▾`;
+    btn.setAttribute("aria-expanded", open);
+  };
+  btn.addEventListener("click", () => {
+    wrap.dataset.open = wrap.dataset.open === "1" ? "0" : "1"; draw();
+    if (wrap.dataset.open === "0") wrap.scrollIntoView({ block: "center" });
+  });
+  wrap.after(btn); draw();
+}
+
 /* ---------- overview ---------- */
 function formatText(f) {
   const v = f.view_effect_vs_unsponsored;
@@ -119,6 +139,7 @@ function creators() {
   $("#c-segment").innerHTML += segs.map(s => `<option>${esc(s)}</option>`).join("");
   $("#c-status").innerHTML += STATUS_ORDER.map(s => `<option>${esc(s)}</option>`).join("");
   $("#status-legend").innerHTML = STATUS_ORDER.map(s => `<span><span class="badge ${statusClass(s)}">${esc(s)}</span> ${esc(STATUS_HELP[s])}</span>`).join("");
+  $("#c-more").addEventListener("change", e => $("#c-table").classList.toggle("compact", !e.target.checked));
   ["#c-search", "#c-segment", "#c-status"].forEach(id => $(id).addEventListener("input", renderCreators));
   $$("#c-table th[data-sort]").forEach(th => th.addEventListener("click", () => {
     sortDir = sortKey === th.dataset.sort ? -sortDir : (th.classList.contains("num") ? -1 : 1); sortKey = th.dataset.sort; renderCreators();
@@ -138,10 +159,11 @@ function renderCreators() {
     <td><b>${esc(c.name)}</b><span class="sub">${esc(c.handle)}${c.source !== "tracked" ? " · found via competitors" : ""}</span></td>
     <td class="num">${fmtSubs(c.subscribers)}</td><td>${esc(c.segment)}</td>
     <td><span class="badge ${statusClass(c.status)}">${esc(c.status)}</span></td>
-    <td class="num">${dash(c.fit)}</td><td class="num">${c.pct_sponsored != null ? c.pct_sponsored + "%" : "–"}</td>
+    <td class="num">${dash(c.fit)}</td><td class="num more">${c.pct_sponsored != null ? c.pct_sponsored + "%" : "–"}</td>
     <td class="num">${c.viewers_positive_pct != null ? c.viewers_positive_pct + "%" : "–"}</td>
-    <td>${esc(dash(c.ad_segment_views))}</td><td>${esc(dash(c.brand_video_views))}</td><td>${esc(dash(c.last_competitor_deal))}</td></tr>`).join("");
+    <td class="more">${esc(dash(c.ad_segment_views))}</td><td class="more">${esc(dash(c.brand_video_views))}</td><td class="more">${esc(dash(c.last_competitor_deal))}</td></tr>`).join("");
   $$("#c-table tbody tr").forEach(tr => tr.addEventListener("click", () => profile(tr.dataset.h)));
+  compact($("#c-table"), 10, "creators");
 }
 function profile(handle) {
   const c = D.creators.find(x => x.handle === handle);
@@ -202,6 +224,7 @@ function competitors() {
     <td>${esc(a.channel)}<span class="sub">${fmtSubs(a.subscribers)}${a.source === "discovered" ? " · found via search" : ""}</span></td><td>${esc(a.niche)}</td>
     <td>${esc(a.deal_type.replace("_", " / "))}</td><td class="num">${a.perf_index != null ? a.perf_index + "×" : "too new"}</td>
     <td><a href="https://www.youtube.com/watch?v=${esc(a.video_id)}" target="_blank" rel="noopener">${esc((a.title || "").slice(0, 60))}</a></td></tr>`).join("");
+  compact($("#act-table"), 8, "sponsorships");
   $("#watch").innerHTML = `<b>⚠️ Watch out:</b> ${esc(K.watch_out)}`;
 }
 
@@ -281,6 +304,7 @@ function renderRun(r) {
       ${r.still_free.map(c => `<tr><td><a href="https://www.youtube.com/${esc(c.handle)}" target="_blank" rel="noopener"><b>${esc(c.creator)}</b></a></td><td>${esc(c.segment)}</td>
         <td class="num">${fmtSubs(c.subscribers)}</td><td class="num">${c.fit}</td><td class="num">${c.pct_sponsored != null ? c.pct_sponsored + "%" : "–"}</td></tr>`).join("")}
       </tbody></table></div></div>` : ""}`;
+  const spTable = $("#live-result table"); if (sp.length && spTable) compact(spTable, 8, "sponsorships");
   const withCreators = sum.filter(s => s.creators);
   if (withCreators.length) stackH($("#live-chart"), sum.map(s => ({ label: s.competitor,
     text: s.creators ? `${s.creators} creator${s.creators > 1 ? "s" : ""}` : "none found",

@@ -117,3 +117,12 @@ table.data.small td { padding: 7px 4px; }
 @media (max-width: 860px) { .client { display: none; } }
 @media (max-width: 860px) { .grid2 > .card { min-width: 0; } .hchart { overflow-x: auto; overflow-y: hidden; } }
 #rate-table { overflow-x: auto; }
+/* compact tables */
+table.compact .more { display: none; }
+.show-all { display: block; width: 100%; margin: 8px 0 4px; padding: 9px; font: inherit; font-size: 14px; font-weight: 600; color: var(--info);
+  background: var(--info-bg); border: 0; border-radius: 8px; cursor: pointer; }
+.show-all:hover { filter: brightness(.97); }
+.show-all:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+.chk { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--ink2); }
+.filters .chk input { min-width: 0; }
+.help { margin-bottom: 10px; font-size: 14px; } .help summary { cursor: pointer; color: var(--info); } .help .legend-row { margin-top: 8px; }

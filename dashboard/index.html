@@ -61,20 +61,21 @@
 <!-- CREATORS -->
 <section id="creators" class="panel">
   <h2>Creators</h2>
-  <p class="muted">Every tracked creator, plus creators found by searching for the client's competitors. Click a row for the full profile.</p>
+  <p class="muted">The best available matches come first. <b>Click any creator</b> for their full profile, or show the whole list below the table.</p>
   <div class="filters">
     <input type="search" id="c-search" placeholder="Search creators…" aria-label="Search creators">
     <select id="c-segment" aria-label="Segment"><option value="">All segments</option></select>
     <select id="c-status" aria-label="Status"><option value="">All statuses</option></select>
+    <label class="chk"><input type="checkbox" id="c-more"> Show more columns</label>
   </div>
-  <div class="legend-row" id="status-legend"></div>
-  <div class="table-wrap"><table class="data" id="c-table"><thead><tr>
+  <details class="help"><summary>What do the statuses mean?</summary><div class="legend-row" id="status-legend"></div></details>
+  <div class="table-wrap"><table class="data compact" id="c-table"><thead><tr>
     <th data-sort="name">Creator</th><th data-sort="subscribers" class="num">Subscribers</th><th data-sort="segment">Segment</th>
     <th data-sort="status">Status for client</th><th data-sort="fit" class="num">Fit</th>
-    <th data-sort="pct_sponsored" class="num">Videos sponsored</th><th data-sort="viewers_positive_pct" class="num">Viewers like ads</th>
-    <th>Ad segment views</th><th>Brand video views</th><th>Last competitor deal</th></tr></thead><tbody></tbody></table></div>
-  <p class="foot">Fit 0–100 = reach, engagement, viewer reaction to sponsors, ad tolerance, availability, consistency (only measurable parts count).
-    Views are vs that creator's usual (≈ usual within ±10%); the number after · is how many videos (3+ needed). "–" = not enough data.</p>
+    <th data-sort="pct_sponsored" class="num more">Videos sponsored</th><th data-sort="viewers_positive_pct" class="num">Viewers like ads</th>
+    <th class="more">Ad segment views</th><th class="more">Brand video views</th><th class="more">Last competitor deal</th></tr></thead><tbody></tbody></table></div>
+  <p class="foot"><b>Fit</b> (0–100) combines reach, engagement, viewer reaction to sponsors, how sponsored videos do, availability and consistency. <b>Viewers like ads</b> = share of comments about sponsors that are positive.
+    In the extra columns, views are vs that creator's usual (≈ usual within ±10%); the number after · is how many videos (3+ needed). "–" = not enough data.</p>
 </section>
 
 <!-- COMPETITORS -->
