@@ -417,3 +417,17 @@ Reviewed every section by asking "does this help a brand decide?". Four changes:
 **Still to do:** deploy to Vercel (needs a GitHub repo and a Vercel account), then the locked live-run button.
 
 **Deployed (1 Dec 2026):** pushed to GitHub (`syed-harisshah/sponsor-scout`) after a secret scan of all 86 files (no API keys, no email addresses, raw data excluded by `.gitignore`), and deployed on Vercel from the `dashboard/` folder (preset "Other", no build step). The live site was checked: all 7 tabs, 8 charts, 52 creators and 34 competitor sponsorships render, with no console errors. **Live: https://sponsor-scout-sepia.vercel.app**
+
+
+---
+
+## Step 9: Locked live run *(tested on the live site 21 Dec 2026)*
+
+**What it does:** a visitor with the access code enters a brand and competitors; the website starts a GitHub Actions job and shows the result when it's done.
+
+**What happened**
+1. The first local test made competitors look like they got 2-4x their creators' usual views. That was search bias: relevance search favours popular videos. Typical views now use newest-first results only, with a 3-video minimum.
+2. **The first run on the live site failed** after 8 seconds. The same code worked in a clean copy, which pointed to how the keys were stored in GitHub. The run now strips stray spaces, tests both keys first and reports a clear error (never the key).
+3. **The second run succeeded** in 93 seconds: Squarespace, Wix and Hostinger, 32 sponsorships from 15 creators. The original error text wasn't visible, so stray spaces are the likely cause, not a proven one.
+
+**Limit seen in that run:** no competitor had the 3 newest-first videos needed, so typical views were correctly shown as "not enough unbiased data".

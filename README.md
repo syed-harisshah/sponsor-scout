@@ -5,7 +5,7 @@
 ### 🌐 [Live dashboard → sponsor-scout-sepia.vercel.app](https://sponsor-scout-sepia.vercel.app) · 📧 [Sample digest](https://sponsor-scout-sepia.vercel.app/#digest)
 
 > Portfolio project · Python, SQL, YouTube Data API, Claude API · one-time demo run on public data (Jun–Nov 2026)
-> Status: analysis, email and live dashboard ✅ · locked live-run button 🚧
+> Status: analysis, email and live dashboard and locked live run ✅
 
 ---
 
@@ -47,7 +47,7 @@ An email built around **5 questions**, each answered in one plain sentence plus 
 
 ## The dashboard
 
-A one-page website (`dashboard/`, plain HTML/CSS/JS, no frameworks or chart libraries) with 7 tabs:
+A one-page website (`dashboard/`, plain HTML/CSS/JS, no frameworks or chart libraries) with 8 tabs:
 
 | Tab | What it shows |
 |---|---|
@@ -58,8 +58,17 @@ A one-page website (`dashboard/`, plain HTML/CSS/JS, no frameworks or chart libr
 | **Category guide** | What "AI tool", "Dev tool", "Hardware"… mean, with example brands |
 | **Sample digest** | The email the client receives |
 | **How it works** | Pipeline, accuracy checks, limits |
+| **▶ Live run** | Run a small, fresh analysis for any brand and its competitors (access code needed), or open the example run |
 
 Data comes from `src/export_dashboard.py`, which exports **aggregated results only** (no comment text, no keys) into `dashboard/data.js`.
+
+### Live run: try it for any brand
+
+Enter a brand and up to 5 competitors at [the Live run tab](https://sponsor-scout-sepia.vercel.app/#live). A Vercel function checks the access code and starts a GitHub Actions job (`src/live_run.py`), which searches YouTube for those competitors' sponsorships, has Claude check each one, compares views with each creator's usual, and shows the result on the page in a few minutes.
+
+- **Limits:** 90 days of videos, the 15 largest confirmed creators, one run at a time, 6 runs a day. API keys stay in GitHub and Vercel secrets.
+- **A sample, not a full list:** it only sees what YouTube search returns. Relevance search favours popular videos, so a competitor's typical views are shown only when there are 3+ videos from newest-first search; otherwise it says there isn't enough data.
+- **"Still free" creators** come from the 42 tracked tech creators, so they fit tech brands best.
 
 ## How it works (plain English)
 
