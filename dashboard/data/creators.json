@@ -73,6 +73,13 @@
     "brand": "Chef iQ",
     "category": "Lifestyle / other"
    }
+  ],
+  "all_sponsors": [
+   "Antigravity",
+   "Best Buy",
+   "Chef iQ",
+   "Ridge",
+   "dbrand"
   ]
  },
  {
@@ -131,6 +138,11 @@
     "brand": "Wispr Flow",
     "category": "AI tool"
    }
+  ],
+  "all_sponsors": [
+   "Bandgap",
+   "LG",
+   "Wispr Flow"
   ]
  },
  {
@@ -212,6 +224,22 @@
     "brand": "Surfshark",
     "category": "VPN / security"
    }
+  ],
+  "all_sponsors": [
+   "Anker",
+   "DrinkBison",
+   "MOVA",
+   "MacroFactor",
+   "NordVPN",
+   "OPPO",
+   "Pollock Elevators",
+   "REDMAGIC",
+   "Ridge",
+   "Saily",
+   "Surfshark",
+   "Tello",
+   "Western Stairlifts",
+   "dbrand"
   ]
  },
  {
@@ -293,6 +321,21 @@
     "brand": "Ridge",
     "category": "Lifestyle / other"
    }
+  ],
+  "all_sponsors": [
+   "Anker",
+   "Aura Frames",
+   "Desktronic",
+   "HP",
+   "Helix Sleep",
+   "Lenovo",
+   "Micro Center",
+   "Ridge",
+   "Saily",
+   "Speediance",
+   "Whatnot",
+   "Zapier",
+   "dbrand"
   ]
  },
  {
@@ -322,7 +365,8 @@
   "last_competitor_deal": null,
   "rival_ai_sponsors_6m": null,
   "top_sponsors": [],
-  "recent_sponsors": []
+  "recent_sponsors": [],
+  "all_sponsors": []
  },
  {
   "name": "Jonathan Morrison ",
@@ -371,6 +415,10 @@
     "brand": "Hisense",
     "category": "Hardware"
    }
+  ],
+  "all_sponsors": [
+   "Hisense",
+   "Speediance"
   ]
  },
  {
@@ -452,6 +500,50 @@
     "brand": "Formlabs",
     "category": "Hardware"
    }
+  ],
+  "all_sponsors": [
+   "45Drives",
+   "ASUS",
+   "Alienware",
+   "Bitdefender",
+   "Board",
+   "Cape",
+   "Corsair",
+   "Edifier",
+   "Formlabs",
+   "HBADA",
+   "INMO",
+   "Jawa",
+   "L'Atitude 52°N",
+   "LiberNovo",
+   "MNML",
+   "MSI",
+   "MetaPCs",
+   "Millerain",
+   "MotionGrey",
+   "NZXT",
+   "Omada",
+   "Plaud",
+   "Private Internet Access",
+   "Proton",
+   "REDMAGIC",
+   "RayNeo",
+   "Razer",
+   "Redtiger",
+   "Saily",
+   "Shokz",
+   "Sihoo",
+   "Sony",
+   "Stream",
+   "TP-Link",
+   "The Forever Sock",
+   "UGREEN",
+   "VIVERSE",
+   "War Thunder",
+   "Wolfbox",
+   "XSQUARE",
+   "boot.dev",
+   "dbrand"
   ]
  },
  {
@@ -533,6 +625,18 @@
     "brand": "Microsoft",
     "category": "Unknown"
    }
+  ],
+  "all_sponsors": [
+   "Anker",
+   "Corsair",
+   "LG",
+   "Lenovo",
+   "Microsoft",
+   "Montech",
+   "NZXT",
+   "Phanteks",
+   "Razer",
+   "Thermaltake"
   ]
  },
  {
@@ -614,6 +718,22 @@
     "brand": "ASUS",
     "category": "Hardware"
    }
+  ],
+  "all_sponsors": [
+   "ASUS",
+   "CASETiFY",
+   "Huawei",
+   "HyperShell",
+   "Insta360",
+   "LG",
+   "Lenovo",
+   "NVIDIA",
+   "OPPO",
+   "POCO",
+   "Paperlike",
+   "Ring",
+   "Samsung",
+   "XREAL"
   ]
  },
  {
@@ -695,6 +815,18 @@
     "brand": "Make",
     "category": "Productivity SaaS"
    }
+  ],
+  "all_sponsors": [
+   "Anker",
+   "Fitnexa",
+   "Granola",
+   "HubSpot",
+   "Make",
+   "Mammouth",
+   "Monarch",
+   "Omada",
+   "RingConn",
+   "Wispr Flow"
   ]
  },
  {
@@ -776,6 +908,20 @@
     "brand": "Lenovo",
     "category": "Hardware"
    }
+  ],
+  "all_sponsors": [
+   "ASUS",
+   "Acer",
+   "Bose",
+   "Gigabyte",
+   "Huawei",
+   "Intel",
+   "LG",
+   "Lenovo",
+   "NVIDIA",
+   "Proton",
+   "Roborock",
+   "Tecno"
   ]
  },
  {
@@ -825,6 +971,10 @@
     "brand": "Anthropic",
     "category": "AI tool"
    }
+  ],
+  "all_sponsors": [
+   "Anthropic",
+   "Google"
   ]
  },
  {
@@ -906,6 +1056,24 @@
     "brand": "Anker",
     "category": "Hardware"
    }
+  ],
+  "all_sponsors": [
+   "ASUS",
+   "Anker",
+   "Aqara",
+   "Dreame",
+   "Govee",
+   "MOFT",
+   "Nanoleaf",
+   "RingConn",
+   "Roborock",
+   "SUPCASE",
+   "Sony",
+   "TCL",
+   "Torras",
+   "UGREEN",
+   "XREAL",
+   "dbrand"
   ]
  },
  {
@@ -987,6 +1155,29 @@
     "brand": "Paperlike",
     "category": "Hardware"
    }
+  ],
+  "all_sponsors": [
+   "Anker",
+   "BERFY",
+   "ClickClack",
+   "ELEGOO",
+   "Hisense",
+   "INIU",
+   "Incogni",
+   "LG",
+   "MOFT",
+   "MagBak",
+   "Nori",
+   "OPPO",
+   "PITAKA",
+   "Paperlike",
+   "Secretlab",
+   "SpeakOn",
+   "TCL",
+   "Torras",
+   "UGREEN",
+   "dbrand",
+   "iFLYTEK"
   ]
  },
  {
@@ -1068,6 +1259,15 @@
     "brand": "XGIMI",
     "category": "Hardware"
    }
+  ],
+  "all_sponsors": [
+   "Best Buy",
+   "Cybopal",
+   "Epidemic Sound",
+   "Google",
+   "Lexar",
+   "Torras",
+   "XGIMI"
   ]
  },
  {
@@ -1149,6 +1349,15 @@
     "brand": "boot.dev",
     "category": "Learning"
    }
+  ],
+  "all_sponsors": [
+   "Brilliant",
+   "Mammouth",
+   "Plaud",
+   "Raycon",
+   "Revolut",
+   "Wispr Flow",
+   "boot.dev"
   ]
  },
  {
@@ -1198,6 +1407,10 @@
     "brand": "Weights & Biases",
     "category": "Dev tool"
    }
+  ],
+  "all_sponsors": [
+   "Lambda",
+   "Weights & Biases"
   ]
  },
  {
@@ -1279,6 +1492,19 @@
     "brand": "Genspark",
     "category": "AI tool"
    }
+  ],
+  "all_sponsors": [
+   "Artlist",
+   "Box",
+   "Genspark",
+   "Hyperagent",
+   "Nexos",
+   "OpenAI",
+   "Optimizely",
+   "Recraft",
+   "Retool",
+   "Warp",
+   "vidIQ"
   ]
  },
  {
@@ -1360,6 +1586,32 @@
     "brand": "Kylon",
     "category": "Unknown"
    }
+  ],
+  "all_sponsors": [
+   "Accio",
+   "Box",
+   "CodeRabbit",
+   "CoreWeave",
+   "DigitalOcean",
+   "Eight Sleep",
+   "ElevenLabs",
+   "Factory",
+   "Genspark",
+   "Greptile",
+   "Higgsfield",
+   "Hostinger",
+   "Hyperagent",
+   "JetBrains",
+   "Kylon",
+   "Merlin AI",
+   "Morph",
+   "NVIDIA",
+   "Recall",
+   "SpaceX AI (Grok)",
+   "Spacesheep",
+   "Viktor",
+   "Zapier",
+   "here.now"
   ]
  },
  {
@@ -1400,6 +1652,9 @@
     "brand": "Dots",
     "category": "AI tool"
    }
+  ],
+  "all_sponsors": [
+   "Dots"
   ]
  },
  {
@@ -1440,6 +1695,9 @@
     "brand": "AssemblyAI",
     "category": "AI tool"
    }
+  ],
+  "all_sponsors": [
+   "AssemblyAI"
   ]
  },
  {
@@ -1521,6 +1779,22 @@
     "brand": "Topview",
     "category": "AI tool"
    }
+  ],
+  "all_sponsors": [
+   "Accio",
+   "Apify",
+   "CodeRabbit",
+   "DeepAPI",
+   "Fireworks AI",
+   "Higgsfield",
+   "Hostinger",
+   "Kimi",
+   "MiniMax",
+   "Oxylabs",
+   "PostHog",
+   "SerpApi",
+   "Supabase",
+   "Topview"
   ]
  },
  {
@@ -1602,6 +1876,23 @@
     "brand": "CodeRabbit",
     "category": "Dev tool"
    }
+  ],
+  "all_sponsors": [
+   "Abacus AI",
+   "CodeRabbit",
+   "Crusoe",
+   "ElevenLabs",
+   "Genspark",
+   "Granola",
+   "HeyGen",
+   "Higgsfield",
+   "Hostinger",
+   "Jarsy",
+   "Lovable",
+   "Make",
+   "Runway",
+   "SpaceX AI (Grok)",
+   "Superblocks"
   ]
  },
  {
@@ -1683,6 +1974,14 @@
     "brand": "BetterDB",
     "category": "Dev tool"
    }
+  ],
+  "all_sponsors": [
+   "BetterDB",
+   "Hostinger",
+   "Kimi",
+   "Mistral",
+   "Public",
+   "SerpApi"
   ]
  },
  {
@@ -1764,6 +2063,21 @@
     "brand": "Baron Fig",
     "category": "Lifestyle / other"
    }
+  ],
+  "all_sponsors": [
+   "Baron Fig",
+   "Brilliant",
+   "CreatorGrid",
+   "Epidemic Sound",
+   "Lovable",
+   "Manychat",
+   "Perplexity",
+   "Stan",
+   "Stanley",
+   "Trading 212",
+   "Waking Up",
+   "WeWork",
+   "Wispr Flow"
   ]
  },
  {
@@ -1831,6 +2145,12 @@
     "brand": "Granola",
     "category": "AI tool"
    }
+  ],
+  "all_sponsors": [
+   "Dropbox",
+   "Granola",
+   "HubSpot",
+   "Wispr Flow"
   ]
  },
  {
@@ -1912,6 +2232,22 @@
     "brand": "Vaiz",
     "category": "Productivity SaaS"
    }
+  ],
+  "all_sponsors": [
+   "Akiflow",
+   "Fibery",
+   "Fyxer",
+   "Gamma",
+   "Granola",
+   "PandaDoc",
+   "Pipedrive",
+   "Setapp",
+   "Softr",
+   "Superhuman",
+   "TextExpander",
+   "Todoist",
+   "Vaiz",
+   "Wispr Flow"
   ]
  },
  {
@@ -1952,6 +2288,9 @@
     "brand": "Recall",
     "category": "Productivity SaaS"
    }
+  ],
+  "all_sponsors": [
+   "Recall"
   ]
  },
  {
@@ -2033,6 +2372,45 @@
     "brand": "Semrush",
     "category": "Productivity SaaS"
    }
+  ],
+  "all_sponsors": [
+   "AMD",
+   "ASUS",
+   "Abacus AI",
+   "Anthropic",
+   "Bitwarden",
+   "Borumi",
+   "CodeRabbit",
+   "DataImpulse",
+   "Design.com",
+   "Emergent",
+   "Fish Audio",
+   "Fitnexa",
+   "Genspark",
+   "Higgsfield",
+   "HubSpot",
+   "Hyperagent",
+   "Kortex",
+   "Lovart",
+   "Okou",
+   "Omnisend",
+   "OpenArt",
+   "Outskill",
+   "PepoChat",
+   "Plaud",
+   "Reception.ai",
+   "Scrimba",
+   "Semrush",
+   "Shutterstock",
+   "SpaceX AI (Grok)",
+   "VITURE",
+   "Viktor",
+   "WhisPrompt",
+   "Wispr Flow",
+   "Zapier",
+   "i10x",
+   "iFLYTEK",
+   "xTiles"
   ]
  },
  {
@@ -2114,6 +2492,15 @@
     "brand": "Skillshare",
     "category": "Learning"
    }
+  ],
+  "all_sponsors": [
+   "ByDesign",
+   "Even Realities",
+   "FlexiSpot",
+   "LiberNovo",
+   "Skillshare",
+   "The Rite Books",
+   "Wispr Flow"
   ]
  },
  {
@@ -2143,7 +2530,8 @@
   "last_competitor_deal": null,
   "rival_ai_sponsors_6m": 0,
   "top_sponsors": [],
-  "recent_sponsors": []
+  "recent_sponsors": [],
+  "all_sponsors": []
  },
  {
   "name": "NetworkChuck",
@@ -2224,6 +2612,23 @@
     "brand": "CodeRabbit",
     "category": "Dev tool"
    }
+  ],
+  "all_sponsors": [
+   "Bitdefender",
+   "Checkmk",
+   "CodeRabbit",
+   "Coveron",
+   "Flare",
+   "HPE Networking",
+   "Hostinger",
+   "Micro Center",
+   "NordVPN",
+   "OpenAI",
+   "Pentester",
+   "ThreatLocker",
+   "Twingate",
+   "WiCi",
+   "Wiz"
   ]
  },
  {
@@ -2305,6 +2710,38 @@
     "brand": "OpenRouter",
     "category": "AI tool"
    }
+  ],
+  "all_sponsors": [
+   "Apify",
+   "Blacksmith",
+   "BlueDot Impact",
+   "Clerk",
+   "CodeRabbit",
+   "Coder",
+   "Exa",
+   "Fastino",
+   "Greptile",
+   "Hostinger",
+   "Hyperagent",
+   "JetBrains",
+   "Kernel",
+   "Lovable",
+   "Macroscope",
+   "Manufact",
+   "Mobbin",
+   "Mux",
+   "Namespace",
+   "Omnigent",
+   "OpenRouter",
+   "Paper",
+   "Pioneer",
+   "Railway",
+   "Render",
+   "Retool",
+   "Semgrep",
+   "SerpApi",
+   "Traycer",
+   "Warp"
   ]
  },
  {
@@ -2386,6 +2823,54 @@
     "brand": "Base44",
     "category": "AI tool"
    }
+  ],
+  "all_sponsors": [
+   "1Password",
+   "Accio",
+   "Agentspan",
+   "Analemma AI",
+   "Apify",
+   "AssemblyAI",
+   "Base44",
+   "Blitzy",
+   "Bright Data",
+   "Browser Use",
+   "Canine",
+   "CodeRabbit",
+   "DataCamp",
+   "Databricks",
+   "Decodo",
+   "Descope",
+   "EvoMap",
+   "Genspark",
+   "Granola",
+   "HeyGen",
+   "Higgsfield",
+   "Hostinger",
+   "HubSpot",
+   "Hyperagent",
+   "ImageKit",
+   "JetBrains",
+   "KNIME",
+   "Memoket",
+   "MindsHub",
+   "MiniMax",
+   "OpenRouter",
+   "Perplexity",
+   "Pyrefly",
+   "Runable",
+   "Supabase",
+   "Superblocks",
+   "Synthesia",
+   "Templafy",
+   "Temporal",
+   "TigerData",
+   "TripleTen",
+   "Viktor",
+   "Wispr Flow",
+   "Zapier",
+   "boot.dev",
+   "here.now"
   ]
  },
  {
@@ -2435,6 +2920,10 @@
     "brand": "ByteByteGo",
     "category": "Learning"
    }
+  ],
+  "all_sponsors": [
+   "ByteByteGo",
+   "CodeRabbit"
   ]
  },
  {
@@ -2516,6 +3005,22 @@
     "brand": "Namespace",
     "category": "Dev tool"
    }
+  ],
+  "all_sponsors": [
+   "Blacksmith",
+   "CodeRabbit",
+   "Cursor",
+   "G2i",
+   "Infinite Red",
+   "Kernel",
+   "Linear",
+   "Namespace",
+   "PlanetScale",
+   "Sentry",
+   "SpaceX AI (Grok)",
+   "The Prime",
+   "Tuple",
+   "WorkOS"
   ]
  },
  {
@@ -2597,6 +3102,14 @@
     "brand": "ServerPartDeals",
     "category": "Hosting / cloud"
    }
+  ],
+  "all_sponsors": [
+   "45Drives",
+   "Formlabs",
+   "Makera",
+   "Micro Center",
+   "ServerPartDeals",
+   "TRMNL"
   ]
  },
  {
@@ -2637,6 +3150,9 @@
     "brand": "CSS Demystified",
     "category": "Learning"
    }
+  ],
+  "all_sponsors": [
+   "CSS Demystified"
   ]
  },
  {
@@ -2713,6 +3229,13 @@
     "brand": "Supabase",
     "category": "Dev tool"
    }
+  ],
+  "all_sponsors": [
+   "Anthropic",
+   "Devin",
+   "Mistral",
+   "Sentry",
+   "Supabase"
   ]
  },
  {
@@ -2753,6 +3276,9 @@
     "brand": "Brilliant",
     "category": "Learning"
    }
+  ],
+  "all_sponsors": [
+   "Brilliant"
   ]
  },
  {
@@ -2834,6 +3360,39 @@
     "brand": "Infinite Red",
     "category": "Dev tool"
    }
+  ],
+  "all_sponsors": [
+   "Apify",
+   "Arcjet",
+   "Augment Code",
+   "Blacksmith",
+   "Browserbase",
+   "Clerk",
+   "ClickHouse",
+   "CodeRabbit",
+   "Convex",
+   "DNSimple",
+   "Depot",
+   "Devin",
+   "Firecrawl",
+   "G2i",
+   "General Translation",
+   "Greptile",
+   "Infinite Red",
+   "Macroscope",
+   "Magic Patterns",
+   "Mux",
+   "Parallel",
+   "PostHog",
+   "Qdrant",
+   "Railway",
+   "Render",
+   "Sent DM",
+   "Sentry",
+   "Traycer",
+   "Vercel",
+   "Wispr Flow",
+   "WorkOS"
   ]
  },
  {
@@ -2863,7 +3422,8 @@
   "last_competitor_deal": null,
   "rival_ai_sponsors_6m": null,
   "top_sponsors": [],
-  "recent_sponsors": []
+  "recent_sponsors": [],
+  "all_sponsors": []
  },
  {
   "name": "Matt Huang",

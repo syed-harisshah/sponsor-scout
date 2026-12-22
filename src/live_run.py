@@ -295,7 +295,7 @@ def main():
     for c in published:
         if c["source"] != "tracked" or c["handle"].lower() in taken or c["name"].lower() in taken:
             continue
-        if any(s["brand"].lower() in low for s in c.get("recent_sponsors", []) + c.get("top_sponsors", [])):
+        if any(b.lower() in low for b in c.get("all_sponsors", [])):
             continue
         if c.get("fit") is not None:
             result["still_free"].append({"creator": c["name"], "handle": c["handle"], "segment": c["segment"],

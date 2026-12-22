@@ -474,3 +474,20 @@ Reviewed every section by asking "does this help a brand decide?". Four changes:
 - **Dashboard:** long tables show the first 10 creators or 8 sponsorships, with a "Show all" button. The Creators table went from 10 columns to 6, with the rest optional or in each creator's profile. Status meanings are behind a link.
 - **Email:** the 35-row list became the top 10 available creators with a dashboard link. The ranking chart was removed because it repeated the list.
 - **Phones:** fixed an oversized header and a page that was too wide.
+
+
+---
+
+## Step 13: Answer first, in plain words *(21 Dec 2026)*
+
+**Why:** the live-run results made readers work out the answer themselves, and the two tables didn't match. A VPN brand saw competitors paying car and travel channels, then a list of tech creators that had nothing to do with it.
+
+**What changed**
+- **Live run:** opens with who to contact, the most active competitor and where competitors spend. Contacts are creators who took a competitor's deal, with none found in the 60 days before the search. Tracked tech creators appear only if competitors pay at least two creators of that same type. For the meal kit example there are none, and the page says so.
+- **One row per creator** instead of one per video, and views in words ("26% more") instead of "1.26x".
+- **Every tab** starts with the answer, then what you're looking at, why it's useful and what to look at first. Charts have a "how to read it" line, and most have a "what to do with this" line.
+- **Sample email** uses the same words as the site.
+
+**Bug fixed:** the "never sponsored by these competitors" check only saw up to 11 sponsors per creator, and 24 of the 42 have more than it could see. It now uses the full list. No creator in the saved runs had been listed wrongly.
+
+**Found, not fixed:** ByteByteGo's own product is counted as one of its 3 sponsored videos (out of 8), so its real rate is 25%, not 38%.

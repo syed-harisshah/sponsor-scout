@@ -47,29 +47,29 @@ An email built around **5 questions**, each answered in one plain sentence plus 
 
 ## The dashboard
 
-A one-page website (`dashboard/`, plain HTML/CSS/JS, no frameworks or chart libraries) with 8 tabs:
+A one-page website (`dashboard/`, plain HTML/CSS/JS, no frameworks or chart libraries) with 8 tabs. Each one opens with the answer in a sentence, then says what you're looking at, why it's useful and what to look at first:
 
 | Tab | What it shows |
 |---|---|
-| **Overview** | The problem, key numbers, key findings, honest limits |
+| **Overview** | The short answer for the client (who to contact, which competitor to watch, what kind of ad to ask for), four findings, limits |
 | **Creators** | Searchable, sortable table of every creator, with status for the client; click a row for a profile (fit-score breakdown, recent sponsors, competitor deals) |
 | **Competitors** | New deals, creators per competitor, "is it working for them" chart, every competitor sponsorship found |
-| **Market benchmarks** | Ad segment vs whole sponsored video, reactions by creator type, who sponsors whom, top sponsors, reactions per brand, typical deals |
-| **Category guide** | What "AI tool", "Dev tool", "Hardware"… mean, with example brands |
-| **Sample digest** | The email the client receives |
+| **What's normal** | Ad segment vs whole sponsored video, reactions by creator type, who sponsors whom, top sponsors, reactions per brand, typical deals |
+| **Sponsor types** | What "AI tool", "Dev tool", "Hardware"… mean, with example brands |
+| **Sample email** | The email the client receives |
 | **How it works** | Pipeline, accuracy checks, limits |
-| **▶ Live run** | Run a small, fresh analysis for any brand and its competitors (access code needed), or open the example run |
+| **Try your brand** | Run a small, fresh analysis for any brand and its competitors (access code needed), or open the example run |
 
 Data comes from `src/export_dashboard.py`, which exports **aggregated results only** (no comment text, no keys) into `dashboard/data.js`.
 
 ### Live run: try it for any brand
 
-Enter a brand and up to 5 competitors at [the Live run tab](https://sponsor-scout-sepia.vercel.app/#live). **Don't know your competitors? Leave that box empty** and say what the product does: Claude suggests up to 5 direct competitors, and the results show who it picked and why. A Vercel function checks the access code and starts a GitHub Actions job (`src/live_run.py`), which searches YouTube for those competitors' sponsorships, has Claude check each one, compares views with each creator's usual, and shows the result on the page in a few minutes.
+Enter a brand and up to 5 competitors at [the Try your brand tab](https://sponsor-scout-sepia.vercel.app/#live). **Don't know your competitors? Leave that box empty** and say what the product does: Claude suggests up to 5 direct competitors, and the results show who it picked and why. A Vercel function checks the access code and starts a GitHub Actions job (`src/live_run.py`), which searches YouTube for those competitors' sponsorships, has Claude check each one, compares views with each creator's usual, and shows the result on the page in a few minutes.
 
 - **Limits:** 90 days of videos, the 15 largest confirmed creators, one run at a time, 6 runs a day. API keys stay in GitHub and Vercel secrets.
 - **A sample, not a full list:** it only sees what YouTube search returns. Relevance search favours popular videos, so a competitor's typical views are shown only when there are 3+ videos from newest-first search; otherwise it says there isn't enough data.
 - **Suggested competitors are AI suggestions:** not verified, and small or very new rivals can be missed, so check them. If the description is too vague, it asks for more detail instead of guessing.
-- **"Still free" creators** come from the 42 tracked tech creators, so they fit tech brands best.
+- **Who to contact** comes from the run itself: creators who took a competitor's deal, with none found in the 60 days before the search. Creators from the 42 tracked tech channels are added only when competitors pay at least two creators of that same type; otherwise the page says it has none to suggest.
 
 ## How it works (plain English)
 

@@ -4,7 +4,7 @@
 <body style="margin:0;padding:0;background:#f0efec;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#0b0b0b;">
 {% set q = "font-size:17px;font-weight:700;margin:0 0 4px 0;" %}
 {% set a = "font-size:14px;line-height:1.5;margin:0 0 10px 0;color:#2b2a28;" %}
-{% set th = "padding:6px 5px;border-bottom:1px solid #e4e3df;color:#52514e;font-size:10.5px;text-transform:uppercase;letter-spacing:.3px;text-align:left;" %}
+{% set th = "padding:6px 5px;border-bottom:1px solid #e4e3df;color:#52514e;font-size:12px;text-align:left;" %}
 {% set td = "padding:7px 5px;border-bottom:1px solid #f0efec;font-size:12.5px;vertical-align:top;" %}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f0efec;"><tr><td align="center" style="padding:20px 10px;">
 <table role="presentation" width="640" cellpadding="0" cellspacing="0" style="max-width:640px;width:100%;background:#fcfcfb;border-radius:8px;">
@@ -22,21 +22,21 @@
     <div style="{{ a }}"><b>{{ available | length }} creators are a good fit and free of competitors right now.</b> Start with {{ available[:3] | map(attribute="creator") | join(", ") }}.</div>
     {% set top = available[:10] %}
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
-      <tr><td style="{{ th }}">Creator</td><td style="{{ th }}text-align:right;">Fit</td>
-          <td style="{{ th }}text-align:right;">Viewers like ads</td><td style="{{ th }}text-align:right;">Ad segment views</td></tr>
+      <tr><td style="{{ th }}">Creator</td><td style="{{ th }}text-align:right;">Score</td>
+          <td style="{{ th }}text-align:right;">Happy viewers</td><td style="{{ th }}text-align:right;">Views with a short ad</td></tr>
       {% for c in top %}
       <tr>
         <td style="{{ td }}"><a href="https://www.youtube.com/{{ c.handle }}" target="_blank" style="color:#0b0b0b;font-weight:600;text-decoration:none;">{{ c.creator }}</a><br>
           <span style="font-size:11px;color:#52514e;">{{ c.subscribers }} · {{ c.niche }}</span></td>
         <td style="{{ td }}text-align:right;font-weight:700;">{{ c.fit_score }}</td>
         <td style="{{ td }}text-align:right;">{{ (c.viewers_positive_pct ~ "%") if c.viewers_positive_pct is not none else "–" }}</td>
-        <td style="{{ td }}text-align:right;white-space:nowrap;">{{ c.ad_segment_views.split(" · ")[0] }}</td>
+        <td style="{{ td }}text-align:right;white-space:nowrap;">{{ plain_views(c.ad_segment_views) }}</td>
       </tr>{% endfor %}
     </table>
-    <div style="margin:12px 0 0 0;"><a href="https://sponsor-scout-sepia.vercel.app/#creators" target="_blank" style="display:inline-block;background:#2a78d6;color:#ffffff;font-size:13px;font-weight:600;padding:9px 14px;border-radius:6px;text-decoration:none;">See all creators in the dashboard →</a></div>
+    <div style="margin:12px 0 0 0;"><a href="https://sponsor-scout-sepia.vercel.app/#creators" target="_blank" style="display:inline-block;background:#2a78d6;color:#ffffff;font-size:13px;font-weight:600;padding:9px 14px;border-radius:6px;text-decoration:none;">See all creators</a></div>
     <div style="font-size:11px;color:#52514e;margin-top:8px;line-height:1.45;">
-      Top {{ top | length }} of {{ available | length }} available. <b>Fit</b>: overall match, 0–100. <b>Viewers like ads</b>: share of comments about sponsors that are positive.
-      <b>Ad segment views</b>: how videos with a short ad do vs that creator's usual. "–" or "too few" = not enough data.
+      Top {{ top | length }} of {{ available | length }} available. <b>Score</b>: overall match out of 100, higher is better. <b>Happy viewers</b>: share of comments about their ads that are positive.
+      <b>Views with a short ad</b>: compared with what that creator usually gets. A dash means not enough data.
     </div>
   </td></tr>
 
@@ -45,27 +45,27 @@
     <div style="{{ q }}">2. Which YouTubers are our competitors using?</div>
     {% set new = b.new_competitor_deals_7d if cadence == "weekly" else b.new_competitor_deals_30d %}
     <div style="background:#eef4fc;border-radius:4px;padding:8px 12px;margin:0 0 10px 0;font-size:13.5px;line-height:1.5;">
-      <b>🆕 New this {{ "week" if cadence == "weekly" else "month" }}:</b>
-      {% if new %}{% for d in new %}{{ d.competitor }} → <b>{{ d.creator }}</b> ({{ d.subscribers }}, {{ d.deal }}, {{ d.date }}){% if not loop.last %} · {% endif %}{% endfor %}
+      <b>New this {{ "week" if cadence == "weekly" else "month" }}:</b>
+      {% if new %}{% for d in new %}{{ d.competitor }} sponsored <b>{{ d.creator }}</b> ({{ d.subscribers }} subscribers) on {{ d.date }}{% if not loop.last %} · {% endif %}{% endfor %}
       {% else %}no new competitor deals.{% endif %}
     </div>
-    <div style="{{ a }}">{% for c in b.competitor_summary if c.creators %}<b>{{ c.competitor }}</b>: {{ c.creators }} creator{{ "s" if c.creators != 1 }} ({{ c.size_range }}), mostly {{ c.niches }}, {{ c.deal }}. Typical deal: {{ c.offers }}.<br>{% endfor %}
-      {% set quiet = b.competitor_summary | selectattr("creators", "equalto", 0) | map(attribute="competitor") | list %}{% if quiet %}<span style="color:#52514e;">{{ quiet | join(" and ") }}: not sponsoring on YouTube.</span>{% endif %}</div>
+    <div style="{{ a }}">{% for c in b.competitor_summary if c.creators %}<b>{{ c.competitor }}</b>: {{ c.creators }} creator{{ "s" if c.creators != 1 }} ({{ c.size_range }}). Mostly {{ c.niches }}. Viewers are offered: {{ plain_offers(c.offers) }}.<br>{% endfor %}
+      {% set quiet = b.competitor_summary | selectattr("creators", "equalto", 0) | map(attribute="competitor") | list %}{% if quiet %}<span style="color:#52514e;">{{ quiet | join(" and ") }}: no YouTube sponsorships found.</span>{% endif %}</div>
     <img src="{{ img('d1_competitor_reach.png') }}" width="584" alt="Creators per competitor" style="width:100%;max-width:584px;height:auto;display:block;border:0;">
   </td></tr>
 
   <!-- Q3 -->
   <tr><td style="padding:24px 28px 0 28px;">
     <div style="{{ q }}">3. Is it working for them?</div>
-    <div style="{{ a }}"><b>Mostly yes, on views:</b> {{ worked }} of {{ results | length }} competitor-sponsored creators got at least their usual views. Weakest: {{ weakest }}.
-      <span style="color:#52514e;">Views show reach, not sales or sign-ups. Search finds popular videos more easily, so this may look better than typical.</span></div>
+    <div style="{{ a }}"><b>Mostly yes, on views:</b> {{ worked }} of {{ results | length }} competitor-sponsored creators got about their usual views or more. Weakest: {{ weakest }}.
+      <span style="color:#52514e;">Views don't tell you about sales. YouTube search shows popular videos first, so this may look better than a typical sponsorship.</span></div>
     <img src="{{ img('d2_competitor_results.png') }}" width="584" alt="Competitor sponsored videos vs creators' usual views" style="width:100%;max-width:584px;height:auto;display:block;border:0;">
   </td></tr>
 
   <!-- Q4 -->
   <tr><td style="padding:24px 28px 0 28px;">
     <div style="{{ q }}">4. How do viewers react to ads like ours?</div>
-    <div style="{{ a }}"><b>Mixed, and it depends on the brand.</b> Across AI-tool sponsor reads, {{ best }} drew the warmest reactions and {{ worst }} the most pushback.
+    <div style="{{ a }}"><b>Mixed, and it depends on the brand.</b> Among AI tools, viewers were kindest about ads for {{ best }} and complained most about {{ worst }}.
       {% for c in b.competitor_summary if c.creators %}{{ c.competitor }}: {{ c.reaction }}. {% endfor %}</div>
     <img src="{{ img('d3_category_reactions.png') }}" width="584" alt="Viewer reactions to AI-tool sponsor reads" style="width:100%;max-width:584px;height:auto;display:block;border:0;">
   </td></tr>
@@ -74,8 +74,8 @@
   <tr><td style="padding:24px 28px 0 28px;">
     <div style="{{ q }}">5. What should we watch out for?</div>
     <div style="background:#fdf3ec;border-left:4px solid #eb6834;border-radius:4px;padding:10px 14px;font-size:14px;line-height:1.5;">
-      ⚠️ {{ b.watch_out }}<br>⚠️ Avoid crowded creators ({{ crowded | join(", ") }}): their viewers already see many AI-tool ads.<br>
-      💡 Prefer a short ad segment over a whole sponsored video: in our data, dedicated videos got about {{ effect.dedicated_video_pct | abs }}% fewer views than the creator's usual. Ad segments got about {{ effect.ad_segment_pct | abs }}% fewer, {{ 'a clear but smaller drop' if effect.ad_segment_clear_difference else 'which is too small to be sure of' }}.
+      {{ b.watch_out }}<br><br><b>Avoid crowded creators ({{ crowded | join(", ") }}).</b> Their viewers already see many AI-tool ads.<br>
+      <br><b>Ask for a short ad, not a whole video.</b> Whole videos about a sponsor got about {{ effect.dedicated_video_pct | abs }}% fewer views than the creator's usual. Short ads got about {{ effect.ad_segment_pct | abs }}% fewer, {{ 'a clear but smaller drop' if effect.ad_segment_clear_difference else 'which is too small to be sure of' }}.
     </div>
   </td></tr>
 

@@ -15,15 +15,15 @@
     <div class="brand"><span class="logo">◎</span> Sponsor Scout <span class="tag">portfolio demo</span></div>
     <div class="client" id="client-chip"></div>
   </div>
-  <nav class="wrap tabs" role="tablist">
+  <nav class="wrap tabs" role="tablist" aria-label="Sections">
     <button role="tab" data-tab="overview" class="active">Overview</button>
     <button role="tab" data-tab="creators">Creators</button>
     <button role="tab" data-tab="competitors">Competitors</button>
-    <button role="tab" data-tab="market">Market benchmarks</button>
-    <button role="tab" data-tab="categories">Category guide</button>
-    <button role="tab" data-tab="digest">Sample digest</button>
+    <button role="tab" data-tab="market">What's normal</button>
+    <button role="tab" data-tab="categories">Sponsor types</button>
+    <button role="tab" data-tab="digest">Sample email</button>
     <button role="tab" data-tab="how">How it works</button>
-    <button role="tab" data-tab="live">▶ Live run</button>
+    <button role="tab" data-tab="live" class="tab-live">Try your brand</button>
   </nav>
 </header>
 
@@ -31,173 +31,220 @@
 
 <!-- OVERVIEW -->
 <section id="overview" class="panel active">
-  <div class="hero">
-    <h1>Which YouTube creators should a brand sponsor next?</h1>
-    <p class="lead">Sponsor Scout watches public YouTube data to show a brand <b>who its competitors are paying</b>,
-      <b>whether those videos performed</b>, <b>how viewers react</b>, and <b>which good-fit creators are still available</b>.
-      It turns that into a short weekly or monthly email.</p>
-    <p class="muted" id="client-line"></p>
-  </div>
-  <div class="kpis" id="kpis"></div>
-  <div class="grid2">
-    <div class="card"><h3>What a brand gets from it</h3>
-      <ol class="qs">
-        <li><b>Who should we contact?</b> A ranked list of available, good-fit creators</li>
-        <li><b>Which YouTubers are competitors using?</b> New deals, creator types and typical offers</li>
-        <li><b>Is it working for them?</b> Views on competitor-sponsored videos vs each creator's usual</li>
-        <li><b>How do viewers react?</b> Positive and negative comments about sponsor reads</li>
-        <li><b>What to watch out for?</b> Crowded creators, the most active rival, ad format</li>
-      </ol>
-      <button class="btn" data-goto="digest">See the sample digest →</button>
-    </div>
-    <div class="card"><h3>Key findings (6 months, 42 tech creators)</h3>
-      <ul class="findings" id="findings"></ul>
-    </div>
-  </div>
-  <div class="card note"><b>Honest limits:</b> public data only, so no prices, clicks, ad-skip rates or sales. Results show patterns, not proof.
-    42 tracked creators plus a YouTube search for competitors' sponsorships. <a href="#" data-goto="how">Read the method and accuracy checks →</a></div>
+  <h1>Which YouTubers should a brand sponsor next?</h1>
+  <p class="lead">Brands pay YouTubers to talk about their product. Sponsor Scout looks at who your competitors pay, how those videos did,
+    and who is still free, then tells you who to contact.</p>
+  <p class="muted" id="client-line"></p>
+  <div class="answer" id="ov-answer"></div>
+
+  <h2>Four things we learned from 6 months of videos</h2>
+  <p class="muted" id="ov-sample"></p>
+  <div class="facts" id="kpis"></div>
+
+  <h2>Where to find what you need</h2>
+  <ul class="routes">
+    <li><button data-goto="creators"><b>Who should we contact?</b><span>Creators: everyone we checked, best matches first</span></button></li>
+    <li><button data-goto="competitors"><b>What are competitors doing?</b><span>Competitors: who they pay and how those videos did</span></button></li>
+    <li><button data-goto="market"><b>Is this result good or bad?</b><span>What's normal: typical numbers to compare against</span></button></li>
+    <li><button data-goto="digest"><b>What would land in my inbox?</b><span>Sample email: the short update a brand gets</span></button></li>
+    <li><button data-goto="live"><b>Does it work for my brand?</b><span>Try your brand: see two real examples or start a run</span></button></li>
+  </ul>
+  <p class="limits-line"><b>What this can't tell you:</b> prices, clicks or sales, because YouTube doesn't make them public. The results show patterns, not proof.
+    <a href="#" data-goto="how">See how we checked it</a></p>
 </section>
 
 <!-- CREATORS -->
 <section id="creators" class="panel">
-  <h2>Creators</h2>
-  <p class="muted">The best available matches come first. <b>Click any creator</b> for their full profile, or show the whole list below the table.</p>
+  <h1 id="cr-title">Who should we contact?</h1>
+  <p class="lead" id="cr-answer"></p>
+  <dl class="guide">
+    <div><dt>What you're looking at</dt><dd><span id="cr-what"></span></dd></div>
+    <div><dt>Why it's useful</dt><dd>It saves you from emailing someone who just signed with a competitor, or whose videos are already full of similar ads.</dd></div>
+    <div><dt>What to look at first</dt><dd>Start with the green <b>Available</b> rows at the top. Then compare the <b>score</b>: higher is a better match. Click a name to see why.</dd></div>
+  </dl>
+  <details class="help" open><summary>What each status means</summary><div class="legend-row" id="status-legend"></div></details>
   <div class="filters">
-    <input type="search" id="c-search" placeholder="Search creators…" aria-label="Search creators">
-    <select id="c-segment" aria-label="Segment"><option value="">All segments</option></select>
+    <input type="search" id="c-search" placeholder="Search creators" aria-label="Search creators">
+    <select id="c-segment" aria-label="Type of channel"><option value="">All channel types</option></select>
     <select id="c-status" aria-label="Status"><option value="">All statuses</option></select>
     <label class="chk"><input type="checkbox" id="c-more"> Show more columns</label>
   </div>
-  <details class="help"><summary>What do the statuses mean?</summary><div class="legend-row" id="status-legend"></div></details>
   <div class="table-wrap"><table class="data compact" id="c-table"><thead><tr>
-    <th data-sort="name">Creator</th><th data-sort="subscribers" class="num">Subscribers</th><th data-sort="segment">Segment</th>
-    <th data-sort="status">Status for client</th><th data-sort="fit" class="num">Fit</th>
-    <th data-sort="pct_sponsored" class="num more">Videos sponsored</th><th data-sort="viewers_positive_pct" class="num">Viewers like ads</th>
-    <th class="more">Ad segment views</th><th class="more">Brand video views</th><th class="more">Last competitor deal</th></tr></thead><tbody></tbody></table></div>
-  <p class="foot"><b>Fit</b> (0–100) combines reach, engagement, viewer reaction to sponsors, how sponsored videos do, availability and consistency. <b>Viewers like ads</b> = share of comments about sponsors that are positive.
-    In the extra columns, views are vs that creator's usual (≈ usual within ±10%); the number after · is how many videos (3+ needed). "–" = not enough data.</p>
+    <th data-sort="name">Creator</th><th data-sort="segment">Type of channel</th><th data-sort="subscribers" class="num">Subscribers</th>
+    <th data-sort="status">Status</th><th data-sort="fit" class="num">Score<small>out of 100</small></th>
+    <th data-sort="viewers_positive_pct" class="num">Happy viewers<small>positive ad comments</small></th>
+    <th data-sort="pct_sponsored" class="num more">Videos with a sponsor</th>
+    <th class="more">Views with a short ad<small>vs their usual</small></th><th class="more">Views when the whole video is an ad<small>vs their usual</small></th>
+    <th class="more">Last competitor deal</th></tr></thead><tbody></tbody></table></div>
+  <p class="foot"><b>Score</b> mixes six things: how many views they get, how much viewers interact, how viewers feel about their ads, whether ads hurt their views,
+    how many videos are still ad-free, and how steady their views are. It compares creators with each other, so 70 is strong, not a "C grade".
+    <b>–</b> means we don't have enough data to say.</p>
 </section>
 
 <!-- COMPETITORS -->
 <section id="competitors" class="panel">
-  <h2 id="comp-title">Competitors</h2>
-  <div class="newbox" id="newbox"></div>
-  <div class="grid2">
-    <div class="card"><h3>Creators each competitor sponsors</h3><div class="hchart" id="ch-reach"></div></div>
-    <div class="card"><h3>What each competitor does</h3><div id="comp-summary"></div></div>
-  </div>
-  <div class="card"><h3>Is it working for them?</h3>
-    <p class="muted">Views on each competitor-sponsored video ÷ that creator's usual views. 1.0× = normal for that creator. Views show reach, not sales.
-      <b>Caution:</b> videos found by YouTube search lean towards popular ones, so these may look better than a typical sponsorship.</p>
-    <div class="hchart" id="ch-results"></div></div>
+  <h1 id="comp-title">What are competitors doing?</h1>
+  <p class="lead" id="comp-answer"></p>
+  <dl class="guide">
+    <div><dt>What you're looking at</dt><dd>Every YouTube sponsorship we found for five competing apps.</dd></div>
+    <div><dt>Why it's useful</dt><dd>Competitors have already spent money testing creators. You can see who they chose, what they offered viewers, and whether people watched.</dd></div>
+    <div><dt>What to look at first</dt><dd>Find the competitor with the most creators. Then check the views chart to see which of their videos beat the line.</dd></div>
+  </dl>
+  <div class="card"><h3>What each competitor does</h3><div class="table-wrap" id="comp-summary"></div>
+    <p class="foot"><b>Paid</b> means the brand paid for a mention. <b>Affiliate</b> means the creator earns a cut when viewers use their link.</p></div>
+  <p class="notice" id="newbox"></p>
+  <div class="card"><h3 id="res-title">Did people watch the sponsored videos?</h3>
+    <p class="how"><b>How to read it:</b> the dashed line is the creator's usual number of views. A bar past the line means the sponsored video did better than usual. A bar short of it did worse.</p>
+    <div class="hchart" id="ch-results"></div>
+    <p class="so"><b>Be careful:</b> YouTube search shows popular videos first, so these may look better than a typical sponsorship. Views also don't tell you about sales.</p></div>
   <div class="card"><h3>Every competitor sponsorship we found</h3>
-    <div class="table-wrap"><table class="data" id="act-table"><thead><tr><th>Date</th><th>Competitor</th><th>Creator</th><th>Niche</th>
-      <th>Deal</th><th class="num">Views vs usual</th><th>Video</th></tr></thead><tbody></tbody></table></div></div>
-  <div class="card warn" id="watch"></div>
+    <p class="muted">Newest first. Click a video to watch the ad yourself.</p>
+    <div class="table-wrap"><table class="data" id="act-table"><thead><tr><th>Creator</th><th>Type of channel</th><th>Competitor</th><th>Deal</th>
+      <th>Date</th><th>Views<small>vs their usual</small></th><th>Video</th></tr></thead><tbody></tbody></table></div></div>
+  <p class="notice warn" id="watch"></p>
 </section>
 
 <!-- MARKET -->
 <section id="market" class="panel">
-  <h2>Market benchmarks</h2>
-  <p class="muted">What's normal across 42 tech YouTubers, Jun–Nov 2026. Use these to judge any single creator or deal.</p>
+  <h1>What's normal for YouTube sponsorships?</h1>
+  <p class="lead" id="mk-answer"></p>
+  <dl class="guide">
+    <div><dt>What you're looking at</dt><dd>Typical numbers from 42 tech YouTubers, June to November 2026.</dd></div>
+    <div><dt>Why it's useful</dt><dd>One number means little by itself. If a creator says "40% of my viewers liked the ad", this page tells you whether that is good.</dd></div>
+    <div><dt>What to look at first</dt><dd>Read the bold title above each chart, which is the finding. The chart underneath is the evidence.</dd></div>
+  </dl>
+  <div class="card"><h3>Videos entirely about a sponsor get about half the usual views. Short ads show no clear drop.</h3>
+    <p class="how"><b>How to read it:</b> the dashed line is the creator's usual views. The dot is our best estimate, and the line through it is the range the true answer probably sits in.
+      If that range touches the dashed line, we can't be sure there is a real difference.</p>
+    <div class="hchart" id="ch-format"></div>
+    <p class="so"><b>What to do with this:</b> <span id="format-takeaway"></span></p></div>
   <div class="grid2">
-    <div class="card"><h3>Ad segment vs whole sponsored video</h3>
-      <p class="muted">Views vs the same creator's unsponsored videos (same creator, video age and length held equal). Line = 95% range.</p>
-      <div class="hchart" id="ch-format"></div>
-      <p class="takeaway" id="format-takeaway"></p></div>
-    <div class="card"><h3>How viewers react to sponsors, by creator type</h3>
+    <div class="card"><h3 id="rec-title"></h3>
+      <p class="how"><b>How to read it:</b> red is the share of comments complaining about the ad, blue is the share praising it.</p>
       <div class="hchart" id="ch-reception"></div>
-      <p class="takeaway">Developer audiences are the warmest; AI-channel audiences push back most (ad fatigue, "is this a paid opinion?").</p></div>
+      <p class="so"><b>What to do with this:</b> on AI channels, expect more pushback and brief the creator to be open that it's an ad.</p></div>
+    <div class="card"><h3 id="off-title"></h3>
+      <p class="how"><b>How to read it:</b> each bar counts sponsor mentions. One mention can include more than one deal.</p>
+      <div class="hchart" id="ch-offers"></div>
+      <p class="so"><b>What to do with this:</b> any clear offer, even a free trial, already makes your ad different from most.</p></div>
   </div>
   <div class="grid2">
-    <div class="card"><h3>Who sponsors each type of creator</h3><div class="hchart" id="ch-catseg"></div></div>
-    <div class="card"><h3>Most active sponsors</h3><div class="hchart" id="ch-brands"></div></div>
+    <div class="card"><h3>Each type of channel attracts its own sponsors</h3>
+      <p class="how"><b>How to read it:</b> each full bar is all the sponsors on that type of channel. The widest colour is the most common kind.</p>
+      <div class="hchart" id="ch-catseg"></div>
+      <p class="so"><b>What to do with this:</b> <span id="cat-takeaway"></span></p></div>
+    <div class="card"><h3 id="rate-title"></h3>
+      <p class="how"><b>How to read it:</b> the first number is how often these channels run a sponsor. The second is how often a creator named a sponsor but didn't tick YouTube's "paid promotion" box.</p>
+      <div id="rate-table"></div>
+      <p class="so"><b>What to do with this:</b> on channels with many ads, yours competes for attention. Ask the creator to tick the box too.</p></div>
   </div>
   <div class="grid2">
-    <div class="card"><h3>Reactions to individual sponsors</h3>
-      <div class="filters"><select id="rx-cat" aria-label="Category"></select></div>
+    <div class="card"><h3>The brands working with the most creators</h3>
+      <p class="how"><b>How to read it:</b> a longer bar means more different creators, not more money.</p>
+      <div class="hchart" id="ch-brands"></div></div>
+    <div class="card"><h3>How viewers react to each brand's ads</h3>
+      <p class="how"><b>How to read it:</b> pick a type of sponsor. Brands at the top got the warmest comments.</p>
+      <div class="filters"><select id="rx-cat" aria-label="Type of sponsor"></select></div>
       <div class="hchart" id="ch-brandrx"></div>
-      <p class="foot">Brands with 10+ viewer comments about their ads.</p></div>
-    <div class="card"><h3>What deals sponsors offer</h3><div class="hchart" id="ch-offers"></div>
-      <p class="takeaway">Over half of sponsor reads state no deal. When there is one, it's usually % off, a promo code or a free trial.</p>
-      <h3 class="mt">Sponsorship rate by creator type</h3><div id="rate-table"></div></div>
+      <p class="foot">Only brands with 10 or more comments about their ads. "n" is the number of comments.</p></div>
   </div>
 </section>
 
 <!-- CATEGORIES -->
 <section id="categories" class="panel">
-  <h2>Category guide</h2>
-  <p class="muted">Every sponsor is placed in one of 11 fixed categories by Claude Haiku, reading the video description (98% correct in an AI-reviewed sample of 50).
-    Each brand gets one category: its most common one.</p>
-  <div class="cat-grid" id="cat-grid"></div>
+  <h1>What kinds of companies sponsor these creators?</h1>
+  <p class="lead" id="cat-answer"></p>
+  <dl class="guide">
+    <div><dt>What you're looking at</dt><dd>The groups we sort every sponsor into, biggest first.</dd></div>
+    <div><dt>Why it's useful</dt><dd>It explains labels like "AI tool" or "Dev tool" used on other pages, and shows how crowded your kind of product already is.</dd></div>
+    <div><dt>What to look at first</dt><dd>Find the group your product belongs to. A long bar means viewers already see many ads like yours.</dd></div>
+  </dl>
+  <div class="card cat-list" id="cat-grid"></div>
+  <p class="foot">The number counts pairs of one brand and one creator, so a brand working with 5 creators counts 5 times. AI sorted the brands, and 98% were right in an AI-reviewed sample of 50.</p>
 </section>
 
 <!-- DIGEST -->
 <section id="digest" class="panel">
-  <h2>Sample digest</h2>
-  <p class="muted" id="digest-meta"></p>
-  <iframe src="digest.html" title="Sample digest email" class="digest-frame" loading="lazy"></iframe>
+  <h1>What would land in my inbox?</h1>
+  <p class="lead" id="digest-meta"></p>
+  <dl class="guide">
+    <div><dt>What you're looking at</dt><dd>A real example of the email, built from the same data as this site.</dd></div>
+    <div><dt>Why it's useful</dt><dd>Nobody checks a dashboard every day. The email tells you what changed and what to do about it.</dd></div>
+    <div><dt>What to look at first</dt><dd>Section 1, who to contact, and section 2, new competitor deals. The rest is background.</dd></div>
+  </dl>
+  <iframe src="digest.html" title="Sample email" class="digest-frame" loading="lazy"></iframe>
 </section>
 
 <!-- HOW -->
 <section id="how" class="panel">
-  <h2>How it works</h2>
-  <div class="steps">
-    <div class="step"><span>1</span><b>Collect</b>6 months of videos, views and top comments from 42 tech YouTubers (YouTube Data API, free).</div>
-    <div class="step"><span>2</span><b>Discover</b>Search YouTube for the client's competitors' sponsorships; Claude double-checks each one.</div>
-    <div class="step"><span>3</span><b>Spot sponsors</b>Readable rules on descriptions, titles and creators' own comments, plus YouTube's paid-promotion box.</div>
-    <div class="step"><span>4</span><b>Who and what deal</b>Claude Haiku extracts brand, category and offer, in a fixed answer format.</div>
-    <div class="step"><span>5</span><b>Viewer reactions</b>Comments about the sponsor are labelled positive / neutral / negative and by reaction type.</div>
-    <div class="step"><span>6</span><b>Performance</b>Each video vs its own creator's usual views; regression holding creator, age and length equal.</div>
-    <div class="step"><span>7</span><b>Recommend and report</b>A transparent fit score and status per creator, sent as a short email.</div>
-  </div>
+  <h1>How it works, and how far to trust it</h1>
+  <p class="lead">We read public YouTube pages, work out which videos are sponsored, and compare each one with what that creator normally gets.</p>
+  <dl class="guide">
+    <div><dt>What you're looking at</dt><dd>The steps from a YouTube video to a recommendation, and how often we get it right.</dd></div>
+    <div><dt>Why it's useful</dt><dd>Before you spend money on a recommendation, you should know where it could be wrong.</dd></div>
+    <div><dt>What to look at first</dt><dd>The accuracy table, then the list of things we can't see.</dd></div>
+  </dl>
+  <h2>The steps</h2>
+  <ol class="steps">
+    <li><b>Collect.</b> Save 6 months of videos, views and top comments from 42 tech YouTubers.</li>
+    <li><b>Look for competitors.</b> Search YouTube for videos they sponsored. AI double-checks each one.</li>
+    <li><b>Spot the sponsors.</b> Look for phrases like "sponsored by" or a discount code, plus YouTube's own paid-promotion box.</li>
+    <li><b>Note the deal.</b> AI reads the description and records the brand, the type of product and the offer.</li>
+    <li><b>Read the reactions.</b> AI sorts comments about the sponsor into positive, neutral and negative.</li>
+    <li><b>Compare the views.</b> Each video is compared with the same creator's usual views, so big and small channels are judged fairly.</li>
+    <li><b>Recommend.</b> Each creator gets a score and a status, then the best go into a short email.</li>
+  </ol>
   <div class="grid2">
-    <div class="card"><h3>Accuracy (AI-reviewed samples)</h3>
+    <div class="card"><h3>How often is it right?</h3>
       <table class="data small"><tbody>
-        <tr><td>Sponsor detection (50 new videos)</td><td class="num">89% precision · 89% recall</td></tr>
-        <tr><td>Spoken-only sponsors missed (30 videos watched by a person)</td><td class="num">0 found (≤ ~10%)</td></tr>
-        <tr><td>Brand extraction (50 checked)</td><td class="num">94%</td></tr>
-        <tr><td>Category (50 checked)</td><td class="num">98%</td></tr>
-        <tr><td>Comment reactions (60 checked)</td><td class="num">93% fully correct</td></tr>
-        <tr><td>AI-written summary text</td><td class="num">every number checked vs data</td></tr>
+        <tr><td>When we say a video is sponsored, it is<span class="sub">precision, 50 videos</span></td><td class="num"><b>89%</b></td></tr>
+        <tr><td>Sponsored videos we manage to find<span class="sub">recall, 50 videos</span></td><td class="num"><b>89%</b></td></tr>
+        <tr><td>We name the right brand<span class="sub">50 checked</span></td><td class="num"><b>94%</b></td></tr>
+        <tr><td>We pick the right type of sponsor<span class="sub">50 checked</span></td><td class="num"><b>98%</b></td></tr>
+        <tr><td>We read a comment's reaction correctly<span class="sub">60 checked</span></td><td class="num"><b>93%</b></td></tr>
+        <tr><td>Sponsors only spoken aloud that we missed<span class="sub">30 videos watched by a person; the true rate could be up to about 10%</span></td><td class="num"><b>0 found</b></td></tr>
       </tbody></table>
-      <p class="foot">Samples were labelled and reviewed by Claude, the AI assistant used to build this, except the watch check. They are estimates, not independent human validation.</p></div>
-    <div class="card"><h3>Limits</h3><ul class="limits">
-      <li><b>Public data only:</b> no prices, impressions, clicks, ad-skip rates or sales. Views show reach, not attention.</li>
-      <li><b>Patterns, not proof:</b> e.g. dedicated videos may be on less popular topics.</li>
-      <li><b>Coverage:</b> 42 tech creators plus a search sample of competitors' creators. A real brand would track 100–300 in its niche.</li>
-      <li><b>Vocal minority:</b> about 3% of comments mention sponsors; small groups are marked "too few".</li>
-      <li><b>Snapshot:</b> one 6-month collection; "this week" = 23–29 Nov 2026, the last 7 days of videos. <span id="refreshed"></span></li>
+      <p class="foot">Apart from the watched videos, these samples were labelled and reviewed by Claude, the AI used to build this. Treat them as estimates, not independent checks.</p></div>
+    <div class="card"><h3>What it can't tell you</h3><ul class="limits">
+      <li><b>Money.</b> Prices, clicks and sales aren't public. Views show how many people started the video, not who bought.</li>
+      <li><b>Cause.</b> Videos about a sponsor may get fewer views because of the topic, not the ad.</li>
+      <li><b>Everyone.</b> We track 42 tech creators. A real brand would want 100 to 300 in its own field.</li>
+      <li><b>Quiet viewers.</b> Only about 3% of comments mention sponsors, so reactions come from the loudest people.</li>
+      <li><b>Today.</b> The videos are from June to November 2026, and "this week" means 23 to 29 November. <span id="refreshed"></span></li>
     </ul></div>
   </div>
-  <p class="muted">Built with Python, SQLite, pandas, statsmodels, the YouTube Data API and Claude Haiku (about US$0.50 of AI in total).
-    Figures are this project's own analysis of public data, not YouTube metrics. Disclosure findings are reported in aggregate only.</p>
+  <div class="card"><h3>Words we use</h3><dl class="words">
+    <div><dt>Short ad</dt><dd>A sponsor mention inside a normal video.</dd></div>
+    <div><dt>Whole-video ad</dt><dd>A video entirely about the sponsor's product.</dd></div>
+    <div><dt>Usual views</dt><dd>The middle value of that creator's recent videos: half got more, half got less.</dd></div>
+    <div><dt>Affiliate</dt><dd>The creator earns a cut when viewers use their link, instead of a fixed fee.</dd></div>
+  </dl></div>
+  <p class="foot">Built with Python, SQLite, pandas, statsmodels, the YouTube Data API and Claude Haiku (about US$0.50 of AI in total). The figures are this project's own analysis of public data, not YouTube metrics.</p>
 </section>
 
 <!-- LIVE RUN -->
 <section id="live" class="panel">
-  <h2>Live run: try it for any brand</h2>
-  <p class="muted">Enter a brand and up to 5 competitors, or leave competitors empty and we'll find them. Sponsor Scout searches YouTube for the competitors' sponsorships,
-    has Claude double-check each one, measures how those videos did and how viewers reacted, then shows which tracked creators are still free.
-    Takes about 3–5 minutes. Runs are locked with an access code to keep costs down.</p>
-  <div class="grid2">
-    <form class="card" id="live-form" autocomplete="off">
-      <h3>Start a run</h3>
-      <label class="fld">Brand name<input name="brand" maxlength="40" required placeholder="e.g. Shieldly"></label>
-      <label class="fld">What it does<input name="description" maxlength="120" placeholder="e.g. VPN app for privacy"></label>
-      <label class="fld">Competitors (optional, comma-separated, max 5)<input name="competitors" placeholder="Leave empty and we'll find them for you"></label>
-      <label class="fld">Access code<input name="code" type="password" required placeholder="Ask the author for a code"></label>
-      <button class="btn" type="submit" id="live-go">Run analysis</button>
-      <p class="foot">Limits: 5 competitors, about 15 creators, one run at a time, 6 runs a day. About US$0.02–0.10 of AI per run.</p>
-    </form>
-    <div class="card"><h3>No code? See a real run</h3>
-      <p class="muted"><b>You name the competitors:</b> a fictional VPN app, "Shieldly", against NordVPN, Surfshark and ExpressVPN.</p>
-      <button class="btn" type="button" data-example="example-vpn">Show VPN example</button>
-      <p class="muted"><b>We find the competitors:</b> a fictional meal kit brand, "Planto", with that box left empty.</p>
-      <button class="btn" type="button" data-example="example-auto">Show automatic example</button>
-      <div id="live-status" class="live-status"></div>
+  <h1>Try it for your own brand</h1>
+  <p class="lead">Tell us what you sell. You get back who your competitors pay on YouTube and which creators to contact first.</p>
+  <div class="grid2 live-start">
+    <div class="card"><h3>See a finished example</h3>
+      <p class="muted">Real YouTube results for two made-up brands. No code needed.</p>
+      <div class="examples">
+        <button type="button" data-example="example-vpn"><b>Shieldly, a VPN app</b><span>We gave it three competitors: NordVPN, Surfshark, ExpressVPN</span></button>
+        <button type="button" data-example="example-auto"><b>Planto, a meal kit service</b><span>It found the competitors by itself</span></button>
+      </div>
     </div>
+    <form class="card" id="live-form" autocomplete="off">
+      <h3>Run your own</h3>
+      <div class="fld2"><label class="fld">Brand name<input name="brand" maxlength="40" required placeholder="Shieldly"></label>
+      <label class="fld">Access code<input name="code" type="password" required placeholder="Ask the author"></label></div>
+      <label class="fld">What it does<input name="description" maxlength="120" placeholder="VPN app for privacy"></label>
+      <label class="fld">Competitors, up to 5, separated by commas<input name="competitors" placeholder="Leave empty and we'll find them"></label>
+      <button class="btn" type="submit" id="live-go">Find creators</button>
+      <p class="foot">Usually takes 3 to 5 minutes. The code keeps costs down: 6 runs a day, one at a time.</p>
+    </form>
   </div>
+  <div id="live-status" class="live-status" role="status"></div>
   <div id="live-result"></div>
 </section>
 

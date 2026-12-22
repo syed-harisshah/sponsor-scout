@@ -13,6 +13,7 @@ Send: .venv/bin/python src/send_report.py --digest
 
 import base64
 import json
+import re
 from datetime import date, timedelta
 
 import pandas as pd
@@ -21,6 +22,19 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from db import ROOT, connect
 
 WEEKLY_MIN_MOVES = 3
+
+
+def plain_views(s):
+    """"-27% · 3" → "27% fewer", for the email table."""
+    v = (s or "").split(" · ")[0]
+    if v.startswith("≈"):
+        return "About usual"
+    return f"{v[1:]} fewer" if v[:1] == "-" else f"{v[1:]} more" if v[:1] == "+" else "–"
+
+
+def plain_offers(s):
+    """"free trial (11), % off (7)" → "free trial, percent off"."""
+    return re.sub(r" \(\d+\)", "", s).replace("% off", "percent off")
 
 
 def main():
@@ -42,13 +56,13 @@ def main():
 
     available = [c for c in b["creator_list"] if c["status"] == "Available"]
     rival = max(b["competitor_summary"], key=lambda c: c.get("videos", 0))
-    headline = (f"{len(available)} creators are open to you; {rival['competitor']} is your only rival buying "
-                f"YouTube at scale")
+    headline = (f"{len(available)} creators are open to you; {rival['competitor']} is your "
+                f"busiest competitor on YouTube")
     results = pd.read_sql_query("""SELECT channel, competitor, AVG(perf_index) p FROM competitor_activity
                                    WHERE perf_index IS NOT NULL GROUP BY 1, 2""", conn)
     worked = int((results.p >= 0.95).sum())
     w = results.sort_values("p").iloc[0]
-    weakest = f"{w.channel} ({w.competitor}, {w.p:.1f}× usual)"
+    weakest = f"{w.channel} ({w.competitor}, {round(100 * (1 - w.p))}% fewer views than usual)"
     reac = pd.read_sql_query("""SELECT s.brand, COUNT(*) n, AVG(l.tone='positive') - AVG(l.tone='negative') net
         FROM comment_labels l JOIN sponsor_comments sc USING(comment_id)
         JOIN sponsorships s ON s.video_id = sc.video_id AND s.role = 'video_sponsor'
@@ -64,7 +78,8 @@ def main():
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(["html", "j2"]))
     ctx = dict(b=b, cadence=cadence, period=period, headline=headline, cadence_note=note, tracked=tracked,
                available=available, results=results, worked=worked, weakest=weakest, best=best, worst=worst,
-               crowded=crowded, effect=effect, refreshed=refreshed)
+               crowded=crowded, effect=effect, refreshed=refreshed,
+               plain_views=plain_views, plain_offers=plain_offers)
     charts = ROOT / "outputs" / "charts"
     embed = lambda n: "data:image/png;base64," + base64.b64encode((charts / n).read_bytes()).decode()  # noqa: E731
     tpl = env.get_template("digest.html.j2")

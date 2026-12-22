@@ -80,6 +80,7 @@ def main():
             "top_sponsors": [{"brand": b, "videos": int(n)} for b, n in top_brands.items()],
             "recent_sponsors": [{"date": x.d, "brand": x.brand, "category": CAT[x.category]}
                                 for x in mine.drop_duplicates("brand").head(6).itertuples()],
+            "all_sponsors": sorted(mine.brand.unique().tolist()),   # full list, used to check who a competitor has sponsored
         })
     for c in brief["creator_list"]:
         if c["source"] != "tracked":

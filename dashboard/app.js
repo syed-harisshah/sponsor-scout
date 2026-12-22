@@ -7,12 +7,38 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmtSubs = n => n >= 1e6 ? (n / 1e6).toFixed(1) + "M" : Math.round(n / 1e3) + "k";
 const dash = v => (v === null || v === undefined || v === "" ? "–" : v);
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const fmtDate = d => { const [y, m, dd] = String(d).slice(0, 10).split("-").map(Number); return `${dd} ${MONTHS[m - 1]} ${y}`; };
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+const median = a => { const v = [...a].sort((x, y) => x - y), m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
+const listOf = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a.at(-1);
+/* views in words: 1.0 = the creator's usual */
+function viewsWords(x) {
+  if (x === null || x === undefined) return "–";
+  if (Math.abs(x - 1) <= 0.1) return "About usual";
+  if (x >= 2) return `${x.toFixed(1).replace(".0", "")} times usual`;
+  return `${Math.abs(Math.round((x - 1) * 100))}% ${x > 1 ? "more" : "fewer"}`;
+}
+const viewsCell = x => x === null || x === undefined ? `<span class="none">–</span>` : `<span class="v ${x >= 0.9 ? "ok" : "low"}">${viewsWords(x)}</span>`;
+/* the exporter's short form ("-27% · 3") in words */
+function viewsPlain(s) {
+  if (!s || s === "none" || s === "–") return { text: "–", n: null };
+  const [v, n] = s.split("·").map(t => t.trim());
+  const text = v.startsWith("≈") ? "About usual" : v === "too few" ? "Not enough videos" : v.startsWith("-") ? `${v.slice(1)} fewer` : v.startsWith("+") ? `${v.slice(1)} more` : v;
+  return { text, n: n ? +n : null };
+}
+const viewsPlainCell = s => { const v = viewsPlain(s); return esc(v.text) + (v.n ? `<span class="sub">${plural(v.n, "video")}</span>` : ""); };
+const dealWords = d => d === "sponsored" ? "Paid" : "Affiliate";
+const NICHE_WORDS = { AI: "AI", Developer: "Software development", Productivity: "Productivity & work", "Consumer tech": "Consumer tech" };
+const lower = t => /^AI\b/.test(t) ? t : t.toLowerCase();
+const channelType = t => NICHE_WORDS[t] || (t === "Consumer tech reviews" ? "Consumer tech" : t);
 const statusClass = s => "b-" + String(s).split(" ")[0];
 
 /* ---------- tabs ---------- */
 function show(tab) {
   $$(".tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
   $$(".panel").forEach(p => p.classList.toggle("active", p.id === tab));
+  $("#client-chip").hidden = tab === "live";   // live results are about another brand, so don't show Jotwise there
   history.replaceState(null, "", "#" + tab);
   window.scrollTo({ top: 0 });
 }
@@ -75,7 +101,7 @@ function ciH(el, rows, { min = -65, max = 15, labelWidth = 210 } = {}) {
       <div class="hc-dot" style="left:${x(r.est)}%" data-tip="${t}"></div>
       <div class="hc-val" style="left:${x(r.est)}%;top:-18px;font-weight:700;transform:translateX(-50%)">${r.est > 0 ? "+" : ""}${r.est}%</div>
     </div></div>`;
-  }).join("") + `<div class="hc-note" style="margin-left:${labelWidth + 10}px">Dashed line = the creator's usual views (0%). Hover for the range.</div>`;
+  }).join("") + `<div class="hc-note" style="margin-left:${labelWidth + 10}px">Dashed line: the creator's usual views</div>`;
 }
 
 /* ---------- compact tables: first n rows, then a Show all button ---------- */
@@ -99,46 +125,59 @@ function compact(table, n, noun) {
 }
 
 /* ---------- overview ---------- */
-function formatText(f) {
-  const v = f.view_effect_vs_unsponsored;
-  return `videos entirely about a sponsor get about ${Math.abs(v.dedicated_video_pct)}% fewer views than the creator's usual. A short ad read gets about ${Math.abs(v.ad_segment_pct)}% fewer, ${
-    v.ad_segment_clear_difference ? "a clear but smaller drop" : "too small a gap to be sure of"}.`;
+const available = () => D.creators.filter(c => c.status === "Available").sort((a, b) => (b.fit ?? -1) - (a.fit ?? -1));
+const topRival = () => D.competitors.summary.filter(c => c.creators).sort((a, b) => b.creators - a.creators)[0];
+/* one plain reason to contact a creator, and one thing to check first, straight from their numbers */
+function reasons(c) {
+  const good = [], check = [], ad = viewsPlain(c.ad_segment_views);
+  if (c.pct_sponsored != null) (c.pct_sponsored <= 50 ? good : c.pct_sponsored >= 80 ? check : []).push(`${c.pct_sponsored}% of videos have a sponsor`);
+  if (c.viewers_positive_pct != null) (c.viewers_positive_pct >= 50 ? good : c.viewers_positive_pct < 40 ? check : []).push(`${c.viewers_positive_pct}% of comments about ads are positive`);
+  if (ad.n) (/fewer/.test(ad.text) ? check : /more|usual/.test(ad.text) ? good : []).push(`short ads get ${ad.text.toLowerCase()}${/usual/.test(ad.text) ? "" : " than usual"}`.replace("about usual", "about their usual views").replace(/(more|fewer) than/, "$1 views than") + (ad.n < 5 ? ` (only ${ad.n} videos)` : ""));
+  if (c.long_form_videos && c.long_form_videos < 10) check.unshift(`based on only ${c.long_form_videos} videos`);
+  return { good, check };
 }
+const cap = t => t ? t[0].toUpperCase() + t.slice(1) : t;
 function overview() {
-  const f = D.overview.facts;
-  $("#client-chip").innerHTML = `Demo client: <b>${esc(D.overview.client)}</b> (fictional) · ${esc(D.overview.client_description)}`;
-  $("#client-line").innerHTML = `Demo client: <b>${esc(D.overview.client)}</b>, a fictional ${esc(D.overview.client_description)}. Competitors: ${D.overview.competitors.map(esc).join(", ")}.`;
-  const k = [
-    [f.sponsorship_rate.pct_sponsored + "%", `of ${f.dataset.long_form_videos.toLocaleString()} long-form tech videos carry paid promotion`],
-    [f.sponsors.brands, `brands bought ${f.sponsors.sponsorships.toLocaleString()} sponsor slots in 6 months`],
-    [f.view_effect_vs_unsponsored.dedicated_video_pct + "%", "views on whole sponsored videos vs the creator's usual (ad segments: no clear drop)"],
-    [f.sponsorship_rate.named_sponsor_but_paid_box_not_ticked_pct + "%", "named a sponsor but didn't tick YouTube's paid-promotion box"],
-  ];
-  $("#kpis").innerHTML = k.map(([v, l]) => `<div class="kpi"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div></div>`).join("");
-  const crowd = f.most_crowded_creators[0];
-  const ft = formatText(f); $("#format-takeaway").textContent = ft[0].toUpperCase() + ft.slice(1);
-  $("#refreshed").textContent = `View counts last updated ${D.overview.refreshed}.`;
-  const comp = D.competitors.summary.filter(c => c.creators).sort((a, b) => b.videos - a.videos)[0];
-  $("#findings").innerHTML = [
-    `<b>Format matters:</b> ${formatText(f)}`,
-    `<b>AI tools are the new big sponsor</b> (${f.sponsors.ai_tool_pct}% of sponsor reads); VPNs, the "classic" YouTube sponsor, are only ${f.sponsors.vpn_security_pct}%.`,
-    `<b>Audiences differ:</b> developer viewers are the warmest to sponsors (${f.viewer_reception_pct.developer.positive}% positive); AI-channel viewers push back most (${f.viewer_reception_pct.ai.negative}% negative).`,
-    `<b>Competitors crowd onto the same creators:</b> ${esc(crowd.creator)} had ${crowd.ai_tool_sponsors_6m} AI-tool sponsors in 6 months, and ranks ${crowd.overall_shortlist_rank} of ${crowd.out_of} on fit.`,
-    `<b>For ${esc(D.overview.client)}:</b> ${esc(comp.competitor)} is the only rival buying YouTube at scale (${comp.creators} creators); ${D.creators.filter(c => c.status === "Available").length} good-fit creators are still available.`,
-  ].map(x => `<li>${x}</li>`).join("");
+  const f = D.overview.facts, v = f.view_effect_vs_unsponsored, rival = topRival(), free = available();
+  const nm = esc(D.overview.client);
+  $("#client-chip").innerHTML = `Example brand: <b>${nm}</b>, an AI note-taking app (fictional)`;
+  $("#client-line").innerHTML = `The example brand on this site is <b>${nm}</b>, a made-up ${esc(D.overview.client_description)}. Its competitors are ${esc(listOf(D.overview.competitors))}.`;
+  $("#ov-answer").innerHTML = `<h2>The short answer for ${nm}</h2><div class="answer-grid">
+    <div><h3>Contact these creators first</h3><ol class="picks">${free.slice(0, 3).map(c => { const r = reasons(c);
+      return `<li><button data-profile="${esc(c.handle)}">${esc(c.name)}</button> <span class="muted">${fmtSubs(c.subscribers)} subscribers, score ${c.fit}</span>
+        ${r.good[0] ? `<span class="why">${esc(cap(r.good[0]))}</span>` : ""}${r.check[0] ? `<span class="why check">Check: ${esc(r.check[0])}</span>` : ""}</li>`; }).join("")}</ol>
+      <a href="#" data-goto="creators">See all ${free.length} available creators</a></div>
+    <div><h3>Watch this competitor</h3><p><b class="big">${esc(rival.competitor)}</b>It sponsored ${rival.videos} videos with ${rival.creators} creators. No other competitor we checked comes close.</p>
+      <a href="#" data-goto="competitors">See who they pay</a></div>
+    <div><h3>Ask for this kind of ad</h3><p><b class="big">A short ad</b>Mention the product inside a normal video. Whole videos about a sponsor got ${Math.abs(v.dedicated_video_pct)}% fewer views than usual.</p>
+      <a href="#" data-goto="market">See the evidence</a></div></div>`;
+  $("#ov-sample").textContent = `Based on ${f.dataset.long_form_videos.toLocaleString()} full-length videos from ${f.dataset.creators} tech YouTubers, June to November 2026.`;
+  const r = f.viewer_reception_pct;
+  $("#kpis").innerHTML = [
+    [f.sponsorship_rate.pct_sponsored + "%", "of videos have a sponsor", "Sponsors are normal here, so viewers won't be surprised by yours. Standing out is the hard part."],
+    [Math.abs(v.dedicated_video_pct) + "%", "fewer views when the whole video is an ad", `A short ad got ${Math.abs(v.ad_segment_pct)}% fewer, which is ${v.ad_segment_clear_difference ? "a smaller but clear drop" : "too small to be sure of"}. Prefer short ads.`],
+    [r.developer.positive + "%", "of ad comments on developer channels are positive", `On AI channels it's only ${r.ai.positive}%. The audience matters as much as the creator.`],
+    [f.sponsorship_rate.named_sponsor_but_paid_box_not_ticked_pct + "%", "of named sponsors had no paid-promotion tick", "Creators often skip YouTube's disclosure box. Ask yours to tick it, so your brand isn't the one caught out."],
+  ].map(([n, l, so]) => `<div><b class="n">${esc(n)}</b><p class="l">${esc(l)}</p><p class="s">${esc(so)}</p></div>`).join("");
+  $("#format-takeaway").textContent = `ask for a short ad inside a normal video. Whole-video ads got about ${Math.abs(v.dedicated_video_pct)}% fewer views. Short ads got about ${Math.abs(v.ad_segment_pct)}% fewer, ${v.ad_segment_clear_difference ? "a smaller but clear drop" : "too small a gap to be sure of"}.`;
+  $("#refreshed").textContent = `View counts were last updated on ${fmtDate(D.overview.refreshed)}.`;
 }
+document.addEventListener("click", e => { const b = e.target.closest("[data-profile]"); if (b) profile(b.dataset.profile); });
 
 /* ---------- creators ---------- */
 const STATUS_ORDER = ["Available", "Worked with a competitor", "Unproven", "Crowded", "With a competitor recently", "Not a fit for this client"];
-const STATUS_HELP = { "Available": "good fit, no competitor deal in 60 days", "Worked with a competitor": "open to this kind of product",
-  "Unproven": "promising, not enough data", "Crowded": "8+ AI-tool sponsors in 6 months", "With a competitor recently": "competitor deal in the last 60 days",
-  "Not a fit for this client": "outside the client's audience" };
+const STATUS_HELP = { "Available": "Right audience, and no competitor deal in the last 60 days. Contact these.", "Worked with a competitor": "Took a competitor's deal over 60 days ago, so they may be open to yours.",
+  "Unproven": "Could be good, but we don't have enough data.", "Crowded": "8 or more AI tools sponsored them in 6 months. Your ad would get lost.", "With a competitor recently": "Took a competitor's deal in the last 60 days. Wait.",
+  "Not a fit for this client": "Their viewers aren't the people this brand sells to." };
 let sortKey = "status", sortDir = 1;
 function creators() {
-  const segs = [...new Set(D.creators.map(c => c.segment))];
-  $("#c-segment").innerHTML += segs.map(s => `<option>${esc(s)}</option>`).join("");
+  const segs = [...new Set(D.creators.map(c => c.segment))], free = available(), tracked = D.creators.filter(c => c.source === "tracked").length;
+  $("#cr-title").textContent = `Who should ${D.overview.client} contact?`;
+  $("#cr-answer").innerHTML = `Start with <b>${esc(listOf(free.slice(0, 3).map(c => c.name)))}</b>. They score highest among the ${free.length} creators who are available right now.`;
+  $("#cr-what").textContent = `${D.creators.length} YouTubers: ${tracked} we follow, plus ${D.creators.length - tracked} we found because a competitor sponsored them.`;
+  $("#c-segment").innerHTML += segs.map(s => `<option value="${esc(s)}">${esc(channelType(s))}</option>`).join("");
   $("#c-status").innerHTML += STATUS_ORDER.map(s => `<option>${esc(s)}</option>`).join("");
-  $("#status-legend").innerHTML = STATUS_ORDER.map(s => `<span><span class="badge ${statusClass(s)}">${esc(s)}</span> ${esc(STATUS_HELP[s])}</span>`).join("");
+  $("#status-legend").innerHTML = STATUS_ORDER.map(s => `<div><span class="badge ${statusClass(s)}">${esc(s)}</span><span>${esc(STATUS_HELP[s])}</span></div>`).join("");
   $("#c-more").addEventListener("change", e => $("#c-table").classList.toggle("compact", !e.target.checked));
   ["#c-search", "#c-segment", "#c-status"].forEach(id => $(id).addEventListener("input", renderCreators));
   $$("#c-table th[data-sort]").forEach(th => th.addEventListener("click", () => {
@@ -156,18 +195,19 @@ function renderCreators() {
     return (x > y ? 1 : x < y ? -1 : 0) * sortDir;
   });
   $("#c-table tbody").innerHTML = rows.map(c => `<tr data-h="${esc(c.handle)}">
-    <td><b>${esc(c.name)}</b><span class="sub">${esc(c.handle)}${c.source !== "tracked" ? " · found via competitors" : ""}</span></td>
-    <td class="num">${fmtSubs(c.subscribers)}</td><td>${esc(c.segment)}</td>
+    <td><button class="link" data-profile="${esc(c.handle)}">${esc(c.name)}</button>${c.source !== "tracked" ? `<span class="sub">Found through a competitor</span>` : ""}</td>
+    <td>${esc(channelType(c.segment))}</td><td class="num">${fmtSubs(c.subscribers)}</td>
     <td><span class="badge ${statusClass(c.status)}">${esc(c.status)}</span></td>
-    <td class="num">${dash(c.fit)}</td><td class="num more">${c.pct_sponsored != null ? c.pct_sponsored + "%" : "–"}</td>
-    <td class="num">${c.viewers_positive_pct != null ? c.viewers_positive_pct + "%" : "–"}</td>
-    <td class="more">${esc(dash(c.ad_segment_views))}</td><td class="more">${esc(dash(c.brand_video_views))}</td><td class="more">${esc(dash(c.last_competitor_deal))}</td></tr>`).join("");
-  $$("#c-table tbody tr").forEach(tr => tr.addEventListener("click", () => profile(tr.dataset.h)));
+    <td class="num">${c.fit != null ? `<span class="score"><i style="width:${c.fit}%"></i></span><b>${c.fit}</b>` : `<span class="none">–</span>`}</td>
+    <td class="num">${c.viewers_positive_pct != null ? c.viewers_positive_pct + "%" : `<span class="none">–</span>`}</td>
+    <td class="num more">${c.pct_sponsored != null ? c.pct_sponsored + "%" : "–"}</td>
+    <td class="more">${viewsPlainCell(c.ad_segment_views)}</td><td class="more">${viewsPlainCell(c.brand_video_views)}</td><td class="more">${esc(dash(c.last_competitor_deal))}</td></tr>`).join("");
+  $$("#c-table tbody tr").forEach(tr => tr.addEventListener("click", e => { if (!e.target.closest("[data-profile]")) profile(tr.dataset.h); }));
   compact($("#c-table"), 10, "creators");
 }
 function profile(handle) {
   const c = D.creators.find(x => x.handle === handle);
-  const labels = { reach: "Reach", engagement: "Engagement", reception: "Viewers like ads", ad_tolerance: "Ad tolerance", availability: "Availability", consistency: "Consistency" };
+  const labels = { reach: "Views", engagement: "Likes and comments", reception: "Feelings about ads", ad_tolerance: "Views hold with ads", availability: "Ad-free videos", consistency: "Steady views" };
   const bars = Object.entries(labels).map(([k, l]) => {
     const v = c.scores?.[k];
     return `<div class="row"><span>${l}</span><div class="track">${v != null ? `<div class="fill" style="width:${v}%"></div>` : ""}</div><span>${v ?? "–"}</span></div>`;
@@ -175,22 +215,22 @@ function profile(handle) {
   const comp = D.competitors.activity.filter(a => a.handle === c.handle || a.channel === c.name);
   $("#drawer-body").innerHTML = `
     <h2>${esc(c.name)}</h2>
-    <p class="muted">${esc(c.handle)} · ${fmtSubs(c.subscribers)} subscribers · ${esc(c.segment)}${c.country ? " · " + esc(c.country) : ""}</p>
-    <p><span class="badge ${statusClass(c.status)}">${esc(c.status)}</span> <span class="muted">${esc(STATUS_HELP[c.status] || "")}</span></p>
-    <a class="btn" href="https://www.youtube.com/${esc(c.handle)}" target="_blank" rel="noopener">Open channel ↗</a>
-    <div class="kv">
-      <div><b>${dash(c.fit)}</b>Fit score (0–100)</div>
-      <div><b>${c.pct_sponsored != null ? c.pct_sponsored + "%" : "–"}</b>of videos sponsored</div>
-      <div><b>${esc(dash(c.ad_segment_views))}</b>Ad segment views vs usual</div>
-      <div><b>${esc(dash(c.brand_video_views))}</b>Brand video views vs usual</div>
-      <div><b>${c.viewers_positive_pct != null ? c.viewers_positive_pct + "%" : "–"}</b>viewer comments about ads that are positive</div>
-      <div><b>${dash(c.distinct_sponsors)}</b>different sponsors in 6 months</div>
-    </div>
-    ${c.source === "tracked" ? `<h3>Fit score breakdown</h3><div class="bars">${bars}</div>` : `<p class="muted">Found by searching for the client's competitors, so only their competitor deal is measured.</p>`}
+    <p class="muted">${fmtSubs(c.subscribers)} subscribers, ${esc(channelType(c.segment))}${c.country ? ", " + esc(c.country) : ""}</p>
+    <p><span class="badge ${statusClass(c.status)}">${esc(c.status)}</span></p><p class="muted">${esc(STATUS_HELP[c.status] || "")}</p>
+    ${(r => (r.good.length ? `<h3>Good signs</h3><ul class="signs">${r.good.map(x => `<li>${esc(cap(x))}</li>`).join("")}</ul>` : "") +
+      (r.check.length ? `<h3>Check before you contact them</h3><ul class="signs">${r.check.map(x => `<li>${esc(cap(x))}</li>`).join("")}</ul>` : ""))(reasons(c))}
+    <a class="btn" href="https://www.youtube.com/${esc(c.handle)}" target="_blank" rel="noopener">Open their channel</a>
+    ${c.source === "tracked" ? `<h3 class="mt">Why they score ${c.fit ?? "–"} out of 100</h3><p class="muted">Each bar compares them with the other creators we follow. A full bar is the best of the group.</p><div class="bars">${bars}</div>`
+      : `<p class="muted mt">We found this creator through a competitor's deal, so we only have numbers for that deal.</p>`}
+    <dl class="kv">
+      <div><dt>Views with a short ad</dt><dd>${viewsPlainCell(c.ad_segment_views)}</dd></div>
+      <div><dt>Views when the whole video is an ad</dt><dd>${viewsPlainCell(c.brand_video_views)}</dd></div>
+      <div><dt>Different sponsors in 6 months</dt><dd>${dash(c.distinct_sponsors)}</dd></div>
+    </dl>
     ${c.recent_sponsors?.length ? `<h3 class="mt">Recent sponsors</h3><table class="data small"><tbody>${c.recent_sponsors.map(s =>
-      `<tr><td>${esc(s.date)}</td><td><b>${esc(s.brand)}</b></td><td class="muted">${esc(s.category)}</td></tr>`).join("")}</tbody></table>` : ""}
+      `<tr><td>${fmtDate(s.date)}</td><td><b>${esc(s.brand)}</b></td><td class="muted">${esc(s.category)}</td></tr>`).join("")}</tbody></table>` : ""}
     ${comp.length ? `<h3 class="mt">Deals with ${esc(D.competitors.client)}'s competitors</h3><table class="data small"><tbody>${comp.map(a =>
-      `<tr><td>${esc(a.published)}</td><td><b>${esc(a.competitor)}</b></td><td>${esc(a.deal_type.replace("_", " / "))}</td><td class="num">${a.perf_index != null ? a.perf_index + "×" : "too new"}</td></tr>`).join("")}</tbody></table>` : ""}`;
+      `<tr><td>${fmtDate(a.published)}</td><td><b>${esc(a.competitor)}</b></td><td>${dealWords(a.deal_type)}</td><td>${viewsCell(a.perf_index)}</td></tr>`).join("")}</tbody></table>` : ""}`;
   $("#drawer").classList.add("open"); $("#drawer").setAttribute("aria-hidden", "false");
 }
 $("#drawer .close").addEventListener("click", () => { $("#drawer").classList.remove("open"); $("#drawer").setAttribute("aria-hidden", "true"); });
@@ -199,72 +239,88 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") $("#drawer .
 /* ---------- competitors ---------- */
 function competitors() {
   const K = D.competitors, compColor = {}; K.competitors.forEach((c, i) => compColor[c] = [C.s1, C.s2, C.s3, C.s4, C.s5][i % 5]);
-  $("#comp-title").textContent = `Competitors of ${K.client}`;
+  const sum = [...K.summary].sort((a, b) => (b.creators || 0) - (a.creators || 0)), top = topRival();
+  $("#comp-title").textContent = `What are ${K.client}'s competitors doing?`;
+  const none = sum.filter(s => !s.creators).map(s => s.competitor);
+  $("#comp-answer").innerHTML = `<b>${esc(top.competitor)}</b> is the one to watch, with ${top.videos} sponsored videos across ${top.creators} creators.${none.length ? ` We found no YouTube sponsorships for ${esc(listOf(none))}.` : ""}`;
   const nw = K.new_7d.length ? K.new_7d : K.new_30d;
-  $("#newbox").innerHTML = `<b>🆕 New ${K.new_7d.length ? "this week" : "this month"}:</b> ` + (nw.length ? nw.map(d =>
-    `${esc(d.competitor)} → <b>${esc(d.creator)}</b> (${esc(d.subscribers)}, ${esc(d.deal)}, ${esc(d.date)})`).join(" · ") : "no new competitor deals.");
-  const sum = [...K.summary].sort((a, b) => (b.creators || 0) - (a.creators || 0));
-  const counts = c => { const a = K.activity.filter(x => x.competitor === c), seen = {};
-    a.forEach(x => seen[x.channel] = x.deal_type); const v = Object.values(seen);
-    return { sp: v.filter(x => x === "sponsored").length, af: v.filter(x => x !== "sponsored").length }; };
-  stackH($("#ch-reach"), sum.map(s => { const n = counts(s.competitor); return { label: s.competitor,
-    text: n.sp + n.af ? `${n.sp + n.af} creator${n.sp + n.af === 1 ? "" : "s"}` : "none found on YouTube",
-    segs: [{ v: n.sp, c: C.s1, tip: `${s.competitor}: ${n.sp} paid sponsorships` }, { v: n.af, c: C.s3, tip: `${s.competitor}: ${n.af} affiliate / partner links` }] }; }),
-    { legendItems: [[C.s1, "Paid sponsorship"], [C.s3, "Affiliate / partner link"]], labelWidth: 100 });
-  $("#comp-summary").innerHTML = sum.map(s => s.creators ? `<div class="comp"><b class="name">${esc(s.competitor)}</b>: ${s.creators} creator${s.creators > 1 ? "s" : ""} (${esc(s.size_range)}), mostly ${esc(s.niches)}, ${esc(s.deal)}.<br>
-      <span class="muted">Typical deal: ${esc(s.offers)} · views vs usual: ${s.views_vs_usual ?? "–"}× · ${esc(s.reaction)}</span><br><span class="muted">e.g. ${esc(s.creator_list)}</span></div>`
-    : `<div class="comp"><b class="name">${esc(s.competitor)}</b>: <span class="muted">not sponsoring on YouTube right now.</span></div>`).join("");
+  $("#newbox").innerHTML = `<b>New ${K.new_7d.length ? "this week" : "this month"}:</b> ` + (nw.length ? nw.map(d =>
+    `${esc(d.competitor)} sponsored <b>${esc(d.creator)}</b> (${esc(d.subscribers)} subscribers) on ${esc(d.date)}`).join("; ") + "." : "no new competitor deals.");
+  const maxC = top.creators, cell = (v) => v ? esc(v) : `<span class="none">–</span>`;
+  $("#comp-summary").innerHTML = `<table class="data"><thead><tr><th>Competitor</th><th>Creators they work with</th><th class="num">Videos</th><th>Mostly on</th><th>What viewers are offered</th><th>Views<small>vs creators' usual</small></th></tr></thead><tbody>${
+    sum.map(s => s.creators ? `<tr><td><b>${esc(s.competitor)}</b><span class="sub">${esc(cap(s.deal.replace("affiliate/partner", "affiliate")))}</span></td>
+      <td><span class="barcell"><i style="width:${Math.round(90 * s.creators / maxC)}px"></i>${s.creators}</span><span class="sub">${esc(s.creator_list)}${s.creators > s.creator_list.split(", ").length ? " and others" : ""}</span></td>
+      <td class="num">${s.videos}</td><td>${esc(s.niches.split(", ").slice(0, 2).map(channelType).join(", "))}</td><td>${esc(cap(s.offers.replace(/ \(\d+\)/g, "").replace("no deal stated", "No offer")))}</td>
+      <td>${viewsCell(s.views_vs_usual)}</td></tr>`
+    : `<tr><td><b>${esc(s.competitor)}</b></td><td colspan="5" class="none">No YouTube sponsorships found</td></tr>`).join("")}</tbody></table>`;
   const res = {}; K.activity.filter(a => a.perf_index != null).forEach(a => { const k = a.channel + "|" + a.competitor; (res[k] = res[k] || []).push(a.perf_index); });
   const rows = Object.entries(res).map(([k, v]) => { const [ch, comp] = k.split("|"); const m = v.sort((a, b) => a - b)[Math.floor(v.length / 2)];
     return { label: `${ch} (${comp})`, m, comp, n: v.length }; }).sort((a, b) => b.m - a.m);
-  stackH($("#ch-results"), rows.map(r => ({ label: r.label, text: r.m.toFixed(1) + "×",
-    segs: [{ v: Math.min(r.m, 3), c: compColor[r.comp], tip: `${r.label}: ${r.m.toFixed(2)}× the creator's usual views (${r.n} video${r.n > 1 ? "s" : ""})` }] })),
-    { max: 3.4, axisAt: 1, labelWidth: 230, legendItems: K.competitors.filter(c => rows.some(r => r.comp === c)).map(c => [compColor[c], c]) });
-  $("#act-table tbody").innerHTML = K.activity.map(a => `<tr><td>${esc(a.published)}</td><td><b>${esc(a.competitor)}</b></td>
-    <td>${esc(a.channel)}<span class="sub">${fmtSubs(a.subscribers)}${a.source === "discovered" ? " · found via search" : ""}</span></td><td>${esc(a.niche)}</td>
-    <td>${esc(a.deal_type.replace("_", " / "))}</td><td class="num">${a.perf_index != null ? a.perf_index + "×" : "too new"}</td>
-    <td><a href="https://www.youtube.com/watch?v=${esc(a.video_id)}" target="_blank" rel="noopener">${esc((a.title || "").slice(0, 60))}</a></td></tr>`).join("");
+  const held = rows.filter(r => r.m >= 0.9).length;
+  $("#res-title").textContent = `${held} of ${rows.length} sponsored creators got about their usual views or more`;
+  stackH($("#ch-results"), rows.map(r => ({ label: r.label, text: viewsWords(r.m),
+    segs: [{ v: Math.min(r.m, 3), c: compColor[r.comp], tip: `${r.label}: ${viewsWords(r.m)} (${plural(r.n, "video")})` }] })),
+    { max: 3.8, axisAt: 1, labelWidth: 230, legendItems: K.competitors.filter(c => rows.some(r => r.comp === c)).map(c => [compColor[c], c]) });
+  $("#act-table tbody").innerHTML = K.activity.map(a => `<tr><td><b>${esc(a.channel)}</b><span class="sub">${fmtSubs(a.subscribers)} subscribers</span></td>
+    <td>${esc(channelType(a.niche))}</td><td>${esc(a.competitor)}</td><td>${dealWords(a.deal_type)}</td><td class="nowrap">${fmtDate(a.published)}</td>
+    <td>${a.perf_index != null ? viewsCell(a.perf_index) : `<span class="none">Too new to say</span>`}</td>
+    <td><a class="clamp" href="https://www.youtube.com/watch?v=${esc(a.video_id)}" target="_blank" rel="noopener">${esc(a.title)}</a></td></tr>`).join("");
+  $("#ch-results").insertAdjacentHTML("beforeend", `<div class="hc-note">Dashed line: the creator's usual views. Bars stop at 3 times usual so the rest stay readable.</div>`);
   compact($("#act-table"), 8, "sponsorships");
-  $("#watch").innerHTML = `<b>⚠️ Watch out:</b> ${esc(K.watch_out)}`;
+  $("#watch").innerHTML = `<b>Watch out:</b> ${esc(K.watch_out)}`;
 }
 
 /* ---------- market ---------- */
+const CAT_PLURAL = { "AI tool": "AI tools", "Dev tool": "dev tools", Hardware: "hardware", "Hosting / cloud": "hosting companies", "Productivity SaaS": "productivity software" };
 function market() {
   const M = D.market;
-  ciH($("#ch-format"), M.format_effect.map(r => ({ label: r.label, est: Math.round(r.effect_pct), lo: Math.round(r.ci_low_pct), hi: Math.round(r.ci_high_pct) })));
+  ciH($("#ch-format"), M.format_effect.map(r => ({ label: /Dedicated/.test(r.label) ? "Whole video is an ad" : "Short ad in a normal video", est: Math.round(r.effect_pct), lo: Math.round(r.ci_low_pct), hi: Math.round(r.ci_high_pct) })));
   const tone = (rows, key) => { const g = {}; rows.forEach(r => { (g[r[key]] = g[r[key]] || { negative: 0, neutral: 0, positive: 0 })[r.tone] += r.n; });
     return Object.entries(g).map(([label, t]) => { const n = t.negative + t.neutral + t.positive;
       return { label, n, neg: Math.round(100 * t.negative / n), neu: Math.round(100 * t.neutral / n), pos: Math.round(100 * t.positive / n) }; }); };
-  divergeH($("#ch-reception"), tone(M.reception_by_segment, "segment").sort((a, b) => (b.pos - b.neg) - (a.pos - a.neg)), { labelWidth: 150 });
+  const rec = tone(M.reception_by_segment, "segment").sort((a, b) => (b.pos - b.neg) - (a.pos - a.neg)), warm = rec[0], cold = rec.at(-1);
+  $("#rec-title").textContent = `${warm.label} viewers are the kindest to ads. ${cold.label} viewers complain most.`;
+  divergeH($("#ch-reception"), rec, { labelWidth: 150 });
+  const F = D.overview.facts;
+  $("#mk-answer").innerHTML = `Two in three tech videos have a sponsor (${F.sponsorship_rate.pct_sponsored}%). Short ads show no clear drop in views, whole-video ads get about ${Math.abs(F.view_effect_vs_unsponsored.dedicated_video_pct)}% fewer, and viewers on ${esc(warm.label.toLowerCase())} channels react best.`;
   const cats = ["AI tool", "Dev tool", "Hardware", "Hosting / cloud", "Productivity SaaS"], cc = [C.s1, C.s2, C.s3, C.s4, C.s5, C.other];
   stackH($("#ch-catseg"), M.segments.map(seg => { const r = M.category_by_segment.filter(x => x.segment === seg), tot = r.reduce((a, x) => a + x.n, 0);
     const val = c => r.filter(x => c === "Other" ? !cats.includes(x.category) : x.category === c).reduce((a, x) => a + x.n, 0);
     return { label: seg, segs: [...cats, "Other"].map((c, i) => ({ v: 100 * val(c) / tot, c: cc[i], tip: `${seg}: ${c} ${Math.round(100 * val(c) / tot)}% of sponsor reads` })) }; }),
     { max: 100, labelWidth: 110, legendItems: [...cats, "Other"].map((c, i) => [cc[i], c]) });
-  stackH($("#ch-brands"), M.top_brands.slice(0, 12).map(b => ({ label: b.brand, text: `${b.creators} creators · ${b.videos} videos`,
+  const topCat = seg => M.category_by_segment.filter(x => x.segment === seg).sort((a, b) => b.n - a.n)[0].category;
+  $("#cat-takeaway").textContent = `if your product isn't the usual kind for a channel, yours may be the only ad like it. The most common sponsors are ${listOf(M.segments.map(x => `${CAT_PLURAL[topCat(x)] || topCat(x)} on ${x === "AI" ? "AI" : x.toLowerCase()} channels`))}.`;
+  stackH($("#ch-brands"), M.top_brands.slice(0, 12).map(b => ({ label: b.brand, text: `${b.creators} creators, ${b.videos} videos`,
     segs: [{ v: b.creators, c: C.s1, tip: `${b.brand} (${b.category}): ${b.creator_list}` }] })), { labelWidth: 120 });
   const rxCats = [...new Set(M.brand_reactions.map(r => r.category))];
   $("#rx-cat").innerHTML = rxCats.map(c => `<option ${c === "AI tool" ? "selected" : ""}>${esc(c)}</option>`).join("");
   const drawRx = () => divergeH($("#ch-brandrx"), tone(M.brand_reactions.filter(r => r.category === $("#rx-cat").value), "brand")
     .filter(r => r.n >= 10).sort((a, b) => (b.pos - b.neg) - (a.pos - a.neg)), { labelWidth: 170 });
   $("#rx-cat").addEventListener("input", drawRx); drawRx();
-  const names = { none_stated: "No deal stated", percent_off: "% off", promo_code: "Promo code", free_trial: "Free trial", limited_time: "Limited time",
-    free_download_or_plan: "Free plan / download", free_credits: "Free credits", money_off: "$ off", giveaway: "Giveaway" };
-  const tot = M.offers.find(o => o.offer === "none_stated") ? M.top_brands && M.offers.reduce((a, o) => Math.max(a, o.n), 0) : 1;
+  const names = { none_stated: "No deal", percent_off: "Percent off", promo_code: "Discount code", free_trial: "Free trial", limited_time: "Limited time",
+    free_download_or_plan: "Free plan / download", free_credits: "Free credits", money_off: "Money off", giveaway: "Giveaway" };
+  $("#off-title").textContent = `${Math.round(100 * M.offers.find(o => o.offer === "none_stated").n / F.sponsors.sponsorships)}% of sponsor mentions give viewers no deal`;
   stackH($("#ch-offers"), M.offers.map(o => ({ label: names[o.offer] || o.offer, text: o.n.toLocaleString(),
     segs: [{ v: o.n, c: o.offer === "none_stated" ? C.other : C.s1, tip: `${names[o.offer]}: ${o.n} sponsor reads` }] })), { labelWidth: 130 });
-  $("#rate-table").innerHTML = `<table class="data small"><thead><tr><th>Creator type</th><th class="num">Videos sponsored</th><th class="num">Sponsor named, box not ticked</th></tr></thead><tbody>${
-    M.sponsor_rate_by_segment.map(r => `<tr><td>${esc(r.segment)}</td><td class="num">${Math.round(100 * r.sponsored / r.videos)}% of ${r.videos}</td><td class="num">${r.gap_pct}%</td></tr>`).join("")}</tbody></table>`;
+  const rates = M.sponsor_rate_by_segment.map(r => ({ ...r, pct: Math.round(100 * r.sponsored / r.videos) })).sort((a, b) => b.pct - a.pct);
+  $("#rate-title").textContent = `${rates[0].segment} channels run the most ads: ${rates[0].pct}% of videos`;
+  $("#rate-table").innerHTML = `<table class="data small"><thead><tr><th>Type of channel</th><th>Videos with a sponsor</th><th class="num">Box not ticked</th></tr></thead><tbody>${
+    rates.map(r => `<tr><td>${esc(r.segment)}</td><td><span class="barcell"><i style="width:${Math.round(r.pct * 0.9)}px"></i>${r.pct}%</span></td><td class="num">${r.gap_pct}%</td></tr>`).join("")}</tbody></table>`;
 }
 
-/* ---------- categories + digest ---------- */
+/* ---------- sponsor types + sample email ---------- */
+const CAT_WORDS = { "AI tool": "Apps built on AI, such as chatbots, voice typing and note takers", "Dev tool": "Software for programmers, such as code checkers and databases",
+  Hardware: "Things you can hold: phones, laptops, chargers, cases, monitors", "Hosting / cloud": "Companies that keep websites and apps running online, plus website builders",
+  "VPN / security": "Apps that protect your privacy, passwords or devices", "Productivity SaaS": "Work software that isn't mainly AI: tasks, documents, automation",
+  Learning: "Online courses and learning apps", Finance: "Banking, payments and investing apps", Gaming: "Games and entertainment", "Lifestyle / other": "Everything else: furniture, wallets, clothing, shops" };
 function categories() {
-  $("#cat-grid").innerHTML = [...D.categories].sort((a, b) => b.sponsorships - a.sponsorships).map(c => `<div class="cat"><h3>${esc(c.name)}</h3>
-    <div class="n">${c.sponsorships} creator–brand pairs</div><p class="muted">${esc(c.definition)}</p>
-    <div class="chips">${c.examples.map(e => `<span class="chip">${esc(e)}</span>`).join("")}</div></div>`).join("");
+  const cats = [...D.categories].sort((a, b) => b.sponsorships - a.sponsorships), max = cats[0].sponsorships;
+  $("#cat-answer").innerHTML = `Mostly three kinds: <b>${esc(listOf(cats.slice(0, 3).map(c => (CAT_PLURAL[c.name] || c.name))))}</b>. VPNs, the ad people remember from YouTube, are only ${D.overview.facts.sponsors.vpn_security_pct}% of sponsor mentions here.`;
+  $("#cat-grid").innerHTML = cats.map(c => `<div class="cat"><div><h3>${esc(c.name)}</h3><p>${esc(CAT_WORDS[c.name] || c.definition)}</p></div>
+    <div class="cat-bar"><i style="width:${Math.max(2, 78 * c.sponsorships / max)}%"></i><b>${c.sponsorships}</b></div>
+    <p class="muted">For example ${esc(listOf(c.examples.slice(0, 4)))}</p></div>`).join("");
   const d = D.overview.digest;
-  $("#digest-meta").innerHTML = `What ${esc(D.overview.client)} would receive: a <b>${esc(d.cadence)}</b> update for ${esc(d.period)}.
-    Weekly when competitors make 3+ moves in a week, otherwise monthly. Subject line: “${esc(d.subject)}”`;
+  $("#digest-meta").innerHTML = `A short update like this one, sent to ${esc(D.overview.client)} for ${esc(d.period)}. It goes out every week when competitors are busy (3 or more new deals), and once a month when they're quiet.`;
 }
 
 overview(); creators(); competitors(); market(); categories();
@@ -272,47 +328,90 @@ const start = location.hash.slice(1); if (start && $("#" + start)?.classList.con
 
 /* ---------- live run ---------- */
 const liveStatus = (html, err = false) => { const el = $("#live-status"); el.innerHTML = html; el.classList.toggle("err", err); };
+const DAY = 864e5, QUIET_DAYS = 60;
+/* which of our tracked channel types match the kind of channel competitors pay for */
+const NICHE_TO_SEGMENT = { "AI & tech news": "AI", "Productivity & work": "Productivity", "Business & careers": "Productivity", "Software development": "Developer", "Consumer tech reviews": "Consumer tech" };
+/* one row per creator a competitor paid */
+function paidCreators(r) {
+  const by = {}, now = new Date(r.created);
+  (r.sponsorships || []).forEach(s => { (by[s.handle || s.creator] = by[s.handle || s.creator] || []).push(s); });
+  return Object.values(by).map(list => {
+    list.sort((a, b) => b.published.localeCompare(a.published));
+    const vids = [...new Map(list.map(s => [s.video_id, s])).values()];   // one video can name several competitors
+    const views = vids.map(s => s.views_vs_usual).filter(x => x != null), sum = k => vids.reduce((a, s) => a + (s[k] || 0), 0);
+    return { ...list[0], competitors: [...new Set(list.map(s => s.competitor))], videos: vids, views: views.length ? median(views) : null,
+      paid: list.some(s => s.deal_type === "sponsored"), pos: sum("positive"), neg: sum("negative"),
+      days: Math.floor((now - new Date(list[0].published)) / DAY) };
+  });
+}
 function renderRun(r) {
-  const sum = r.summary || [], sp = r.sponsorships || [];
-  const card = s => s.creators ? `<div class="comp-card"><b>${esc(s.competitor)}</b><div class="big">${s.creators} creator${s.creators > 1 ? "s" : ""}</div>
-      ${s.paid} paid · ${s.affiliate} affiliate · ${esc(s.size_range)} subscribers<br><span class="muted">Mostly ${esc(s.niches || "")}</span><br>
-      Views vs creator's usual: <b>${s.views_vs_usual != null ? s.views_vs_usual + "×" : "not enough unbiased data"}</b>
-      <span class="muted">(${s.views_sample} newest-first video${s.views_sample === 1 ? "" : "s"})</span><br>
-      <span class="muted">Viewers: ${esc(s.reaction)}</span></div>`
-    : `<div class="comp-card"><b>${esc(s.competitor)}</b><div class="big">0</div><span class="muted">No YouTube sponsorships found in the last 90 days.</span></div>`;
+  const sum = [...(r.summary || [])].sort((a, b) => (b.creators || 0) - (a.creators || 0)), all = paidCreators(r), name = esc(r.brand);
+  const active = sum.filter(s => s.creators), top = active[0], missing = sum.filter(s => !s.creators).map(s => s.competitor);
+  // where competitors spend: channel types by number of creators
+  const types = {}; all.forEach(c => { types[c.niche] = (types[c.niche] || 0) + 1; });
+  const niches = Object.entries(types).filter(([n]) => n !== "Other").sort((a, b) => b[1] - a[1]);
+  const lead = niches.filter(n => n[1] === niches[0][1]).slice(0, 3), rest = niches.slice(lead.length, lead.length + 2);
+  // 1) said yes to a competitor, none found for 60+ days. Paid first, then videos that held their usual views, then size
+  const held = c => c.views == null ? 1 : c.views >= 0.9 ? 2 : 0;
+  const open = all.filter(c => c.days >= QUIET_DAYS).sort((a, b) => b.paid - a.paid || held(b) - held(a) || b.subscribers - a.subscribers);
+  // 2) our tracked creators, only from channel types at least two sponsored creators share
+  const segs = {}; all.forEach(c => { const s = NICHE_TO_SEGMENT[c.niche]; if (s) segs[s] = (segs[s] || 0) + 1; });
+  const match = Object.keys(segs).filter(s => segs[s] >= 2), comps = r.competitors.map(c => c.toLowerCase()), own = String(r.brand).toLowerCase();
+  const taken = new Set(all.flatMap(c => [c.handle, c.creator]).filter(Boolean).map(x => x.toLowerCase()));
+  const fresh = D.creators.filter(c => c.source === "tracked" && c.fit != null && match.includes(c.segment) && !taken.has(c.handle.toLowerCase()) && !taken.has(c.name.toLowerCase())
+    && !(c.all_sponsors || []).some(b => comps.includes(b.toLowerCase()) || b.toLowerCase() === own)).sort((a, b) => b.fit - a.fit).slice(0, 5);
+  const yt = (h, t) => h ? `<a href="https://www.youtube.com/${esc(h)}" target="_blank" rel="noopener"><b>${esc(t)}</b></a>` : `<b>${esc(t)}</b>`;
+  const who = (h, t, subs) => `<td>${yt(h, t)}<span class="sub">${fmtSubs(subs)} subscribers</span></td>`;
+  const openWhy = c => `${c.paid ? "Took a paid deal from" : "Shares affiliate links for"} ${listOf(c.competitors)}, last on ${fmtDate(c.published)}`;
+  const first = open.length ? open.slice(0, 3) : [];
+  const answer = first.length ? first.map(c => `<li>${yt(c.handle, c.creator)} <span class="muted">${fmtSubs(c.subscribers)} subscribers, ${esc(channelType(c.niche))}</span><span class="why">${esc(openWhy(c))}</span></li>`)
+    : fresh.slice(0, 3).map(c => `<li>${yt(c.handle, c.name)} <span class="muted">${fmtSubs(c.subscribers)} subscribers, ${esc(channelType(c.segment))}</span><span class="why">No deal with these competitors in our records</span></li>`);
+  const suggested = (r.suggested || []).length ? `<details class="help"><summary>We chose the competitors for you: ${esc(listOf(r.competitors))}</summary>
+      <ul class="limits">${r.suggested.map(c => `<li><b>${esc(c.name)}:</b> ${esc(c.why)}</li>`).join("")}</ul><p class="muted">AI suggested these from the product description. If one is wrong, run it again with your own list.</p></details>` : "";
+
   $("#live-result").innerHTML = `
-    <div class="card"><h3>Results for ${esc(r.brand)}${r.description ? ` <span class="muted">(${esc(r.description)})</span>` : ""}</h3>
-      <p class="muted">${r.competitors.length ? `Competitors: ${r.competitors.map(esc).join(", ")} · ` : ""}run ${esc(r.run_id)} · ${r.cost ? `${r.cost.seconds}s, ${r.cost.youtube_units} YouTube units, ${r.cost.claude_calls} small AI checks` : ""}</p>
-      ${(r.suggested || []).length ? `<div class="newbox"><b>We picked these competitors for you.</b> Not quite right? Run it again with your own.
-        <ul class="findings" style="margin:6px 0 0">${r.suggested.map(c => `<li><b>${esc(c.name)}</b>: ${esc(c.why)}${c.tracked_creators_sponsored ? ` <span class="muted">(already sponsors ${c.tracked_creators_sponsored} of our 42 tracked creators)</span>` : ""}</li>`).join("")}</ul>
-        <span class="muted">Suggested by AI from the product description, so check them.</span></div>` : ""}
-      ${r.note ? `<p><b>${esc(r.note)}</b></p>` : ""}
-      <div class="comp-cards">${sum.map(card).join("")}</div>
-      <div class="hchart" id="live-chart"></div></div>
-    ${sp.length ? `<div class="card"><h3>Every sponsorship found (${sp.length})</h3><div class="table-wrap"><table class="data"><thead><tr>
-      <th>Date</th><th>Competitor</th><th>Creator</th><th>Niche</th><th>Deal</th><th class="num">Views vs usual</th><th class="num">Viewer comments</th><th>Video</th></tr></thead><tbody>
-      ${sp.map(s => `<tr><td>${esc(s.published)}</td><td><b>${esc(s.competitor)}</b></td><td>${esc(s.creator)}<span class="sub">${fmtSubs(s.subscribers)}</span></td>
-        <td>${esc(s.niche)}</td><td>${esc((s.deal_type || "").replace("_", " / "))}</td>
-        <td class="num">${s.views_vs_usual != null ? s.views_vs_usual + "×" + (s.unbiased_sample ? "" : " *") : "too new / few"}</td>
-        <td class="num">${s.comments ? `${s.positive}+ / ${s.negative}−` : "–"}</td>
-        <td><a href="https://www.youtube.com/watch?v=${esc(s.video_id)}" target="_blank" rel="noopener">${esc((s.title || "").slice(0, 55))}</a></td></tr>`).join("")}
-      </tbody></table></div>
-      <p class="foot">* Found by "most relevant" search, which favours popular videos, so it's shown but not used for the competitor's typical result. Views vs usual needs the video to be 14+ days old and the creator to have 6+ recent videos.</p></div>` : ""}
-    ${(r.still_free || []).length ? `<div class="card"><h3>Tracked creators none of these competitors have sponsored</h3>
-      <p class="muted">From the 42 tech creators Sponsor Scout tracks, ranked by fit score.</p>
-      <div class="table-wrap"><table class="data"><thead><tr><th>Creator</th><th>Segment</th><th class="num">Subscribers</th><th class="num">Fit</th><th class="num">Videos sponsored</th></tr></thead><tbody>
-      ${r.still_free.map(c => `<tr><td><a href="https://www.youtube.com/${esc(c.handle)}" target="_blank" rel="noopener"><b>${esc(c.creator)}</b></a></td><td>${esc(c.segment)}</td>
-        <td class="num">${fmtSubs(c.subscribers)}</td><td class="num">${c.fit}</td><td class="num">${c.pct_sponsored != null ? c.pct_sponsored + "%" : "–"}</td></tr>`).join("")}
-      </tbody></table></div></div>` : ""}`;
-  const spTable = $("#live-result table"); if (sp.length && spTable) compact(spTable, 8, "sponsorships");
-  const withCreators = sum.filter(s => s.creators);
-  if (withCreators.length) stackH($("#live-chart"), sum.map(s => ({ label: s.competitor,
-    text: s.creators ? `${s.creators} creator${s.creators > 1 ? "s" : ""}` : "none found",
-    segs: [{ v: s.paid || 0, c: C.s1, tip: `${s.competitor}: ${s.paid || 0} paid sponsorships` }, { v: s.affiliate || 0, c: C.s3, tip: `${s.competitor}: ${s.affiliate || 0} affiliate / partner links` }] })),
-    { legendItems: [[C.s1, "Paid sponsorship"], [C.s3, "Affiliate / partner link"]], labelWidth: 110 });
-  $("#live-result").scrollIntoView({ behavior: "smooth" });
+    <div class="result-head"><h2>Results for ${name}</h2><p class="muted">${r.description ? esc(cap(r.description)) + ". " : ""}${r.competitors.length ? `Compared with ${esc(listOf(r.competitors))}. ` : ""}YouTube searched on ${fmtDate(r.created)}, going back 90 days.</p>${suggested}</div>
+    ${r.note ? `<p class="notice"><b>${esc(r.note)}</b></p>` : ""}
+    ${all.length ? `<div class="answer"><h2>The short answer</h2><div class="answer-grid">
+      <div><h3>Contact these creators first</h3>${answer.length ? `<ol class="picks">${answer.join("")}</ol>` : `<p>Nobody yet. Every creator we found worked with a competitor in the last ${QUIET_DAYS} days.</p>`}</div>
+      <div><h3>Your most active competitor</h3><p><b class="big">${esc(top.competitor)}</b>${plural(top.videos, "sponsored video")} with ${plural(top.creators, "creator")}.${missing.length ? ` We found none for ${esc(listOf(missing))}.` : ""}</p></div>
+      <div><h3>Where competitors spend</h3>${niches.length ? `<p><b class="big">${esc(cap(listOf(lead.map(([n], i) => i ? lower(channelType(n)) : channelType(n)))))}</b>${lead.length > 1 ? `${niches[0][1]} creators each, out of ${all.length} they pay.` : `${niches[0][1]} of the ${all.length} creators they pay.`}${rest.length ? ` Next: ${esc(listOf(rest.map(([n, k]) => `${lower(channelType(n))} (${k})`)))}.` : ""}</p>` : `<p>No clear pattern.</p>`}</div>
+    </div></div>
+
+    ${open.length ? `<div class="card"><h3>Creators who may be open to you</h3>
+      <p class="muted">They already said yes to a competitor, and we found no competitor deal in the ${QUIET_DAYS} days before this search. That makes them the easiest to approach.</p>
+      <div class="table-wrap"><table class="data live-t" id="t-open"><thead><tr><th>Creator</th><th>Type of channel</th><th>Worked with</th><th>Last deal found</th><th>Views on those videos<small>vs their usual</small></th></tr></thead><tbody>
+      ${open.map(c => `<tr>${who(c.handle, c.creator, c.subscribers)}<td>${esc(channelType(c.niche))}</td><td>${esc(c.competitors.join(", "))}<span class="sub">${c.paid ? "Paid" : "Affiliate"}, ${plural(c.videos.length, "video")}</span></td>
+        <td class="nowrap">${fmtDate(c.published)}</td><td>${viewsCell(c.views)}</td></tr>`).join("")}</tbody></table></div></div>` : ""}
+
+    <div class="card"><h3>Similar creators your competitors haven't used</h3>
+      ${fresh.length ? `<p class="muted">Competitors pay ${esc(listOf(match.map(m => lower(channelType(m)))))} channels, so these are the same type, taken from the 42 creators we follow. We found no deals with your competitors on their channels.</p>
+      <div class="table-wrap"><table class="data live-t"><thead><tr><th>Creator</th><th>Type of channel</th><th>Worked with</th><th>Videos with a sponsor</th><th>Score<small>out of 100</small></th></tr></thead><tbody>
+      ${fresh.map(c => `<tr>${who(c.handle, c.name, c.subscribers)}<td>${esc(channelType(c.segment))}</td><td>None of these competitors</td><td>${c.pct_sponsored != null ? c.pct_sponsored + "%" : "–"}</td>
+        <td><span class="score"><i style="width:${c.fit}%"></i></span><b>${c.fit}</b></td></tr>`).join("")}</tbody></table></div>
+      <p class="foot">The score rates views, viewer interaction and how well ads go down. It doesn't measure fit with ${name}, so check that their viewers would want your product.</p>`
+      : `<p>We have none to suggest. The 42 creators we follow make tech videos, and your competitors mostly pay ${esc(listOf(niches.slice(0, 2).map(([n]) => lower(channelType(n)))) || "other kinds of")} channels. Use the list above, or look for similar channels on YouTube.</p>`}</div>
+
+    <div class="card"><h3>What each competitor does</h3>
+      <div class="table-wrap"><table class="data"><thead><tr><th>Competitor</th><th>Creators they work with</th><th class="num">Videos</th><th>Mostly on</th><th>Creator size</th><th>Viewer comments about the ads</th></tr></thead><tbody>
+      ${sum.map(s => s.creators ? `<tr><td><b>${esc(s.competitor)}</b></td><td><span class="barcell"><i style="width:${Math.round(90 * s.creators / top.creators)}px"></i>${s.creators}</span></td><td class="num">${s.videos}</td>
+        <td>${esc((s.niches || "").split(", ").filter(n => n !== "Other").slice(0, 2).map(channelType).join(", ") || "Mixed")}</td><td class="nowrap">${esc(s.creators === 1 ? s.size_range.split("–")[0] : s.size_range)}</td><td>${esc(/\(0\)$/.test(s.reaction) ? "No comments found" : cap(s.reaction.replace(/ \((\d+)\)$/, ", only $1 found")))}</td></tr>`
+        : `<tr><td><b>${esc(s.competitor)}</b></td><td colspan="5" class="none">No YouTube sponsorships found</td></tr>`).join("")}</tbody></table></div></div>
+
+    <div class="card"><h3>The evidence: all ${all.length} creators we found working with competitors</h3>
+      <p class="muted">Newest deal first. Anyone marked <b>Wait</b> worked with a competitor in the ${QUIET_DAYS} days before this search.</p>
+      <div class="table-wrap"><table class="data live-t" id="t-all"><thead><tr><th>Creator</th><th>Type of channel</th><th>Worked with</th><th>Last deal found</th><th>Views on those videos<small>vs their usual</small></th><th>Newest video</th></tr></thead><tbody>
+      ${[...all].sort((a, b) => b.published.localeCompare(a.published)).map(c => `<tr>${who(c.handle, c.creator, c.subscribers)}<td>${esc(channelType(c.niche))}</td>
+        <td>${esc(c.competitors.join(", "))}<span class="sub">${c.paid ? "Paid" : "Affiliate"}, ${plural(c.videos.length, "video")}</span></td>
+        <td class="nowrap">${fmtDate(c.published)}<span class="sub"><span class="badge ${c.days >= QUIET_DAYS ? "b-Available" : "b-Unproven"}">${c.days >= QUIET_DAYS ? "Could contact" : "Wait"}</span></span></td>
+        <td>${viewsCell(c.views)}</td><td><a class="clamp" href="https://www.youtube.com/watch?v=${esc(c.video_id)}" target="_blank" rel="noopener">${esc(c.title)}</a></td></tr>`).join("")}</tbody></table></div>
+      <p class="foot"><b>Read the views with care.</b> YouTube search shows popular videos first, so these can look better than a typical sponsorship. <b>–</b> means the video is under 14 days old or the creator has too few recent videos to compare. Each search keeps the 15 biggest creators, so smaller ones may be missing.</p></div>` : ""}`;
+  if ($("#t-open")) compact($("#t-open"), 6, "creators");
+  if ($("#t-all")) compact($("#t-all"), 6, "creators");
+  $("#live-result").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 $$("[data-example]").forEach(b => b.addEventListener("click", async () => {
+  $$("[data-example]").forEach(x => x.classList.toggle("on", x === b));
   try { renderRun(await (await fetch(`runs/${b.dataset.example}.json`)).json()); liveStatus(""); }
   catch { liveStatus("The example can only load on the live website.", true); }
 }));
@@ -329,7 +428,7 @@ $("#live-form").addEventListener("submit", async e => {
     const t0 = Date.now(), labels = { starting: "Starting", queued: "Waiting in line", in_progress: "Analysing YouTube", saving: "Saving results" };
     const poll = async () => {
       const s = await (await fetch(`api/status?id=${encodeURIComponent(j.runId)}`)).json();
-      if (s.state === "done") { liveStatus(`✅ Done in ${Math.round((Date.now() - t0) / 1000)}s.`); renderRun(s.result); $("#live-go").disabled = false; return; }
+      if (s.state === "done") { liveStatus(`Done in ${Math.round((Date.now() - t0) / 1000)}s.`); renderRun(s.result); $("#live-go").disabled = false; return; }
       if (s.state === "failed") throw new Error("The run failed (" + (s.detail || "unknown") + "). Please try again later.");
       liveStatus(`<span class="spinner"></span>${labels[s.state] || s.state}… ${Math.round((Date.now() - t0) / 1000)}s (usually 3–5 minutes)`);
       setTimeout(() => poll().catch(err => { liveStatus(err.message, true); $("#live-go").disabled = false; }), 10000);
